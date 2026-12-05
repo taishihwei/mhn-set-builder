@@ -1,8 +1,7 @@
 import { useMemo, useState } from "react";
-import { optimizeSkillBuilds } from "../lib/game";
+import { armorGradeOf, optimizeSkillBuilds, PARTS, weaponGradeOf } from "../lib/game";
 import WeaponPicker from "./WeaponPicker";
 import { elementStyle, thumb } from "../lib/ui";
-import { weaponGradeOf } from "../lib/game";
 import type { Build, GameData, SkillSearchOptions, SkillSearchResult, SkillSearchTarget } from "../types";
 
 interface Props {
@@ -67,14 +66,38 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
     setValidation("");
     setWeaponPickerOpen(false);
   };
-  const buildSummary = (result: SkillSearchResult) => {
-    const weapon = result.build.weapon ? data.weapons.find((entry) => entry.id === result.build.weapon?.id)?.name : "不納入武器技能";
-    const armor = Object.values(result.build.armor)
-      .filter(Boolean)
-      .map((selection) => data.armor.find((piece) => piece.id === selection?.id)?.name)
-      .filter(Boolean)
-      .join("／");
-    return `${weapon}・${armor}`;
+  const equipmentRows = (result: SkillSearchResult) => {
+    const rows: { key: string; label: string; name: string; meta: string; image: string; skills: string[] }[] = [];
+    const resultWeapon = result.build.weapon ? data.weapons.find((entry) => entry.id === result.build.weapon?.id) : null;
+    if (resultWeapon && result.build.weapon) {
+      const grade = weaponGradeOf(resultWeapon, result.build.weapon.grade);
+      rows.push({
+        key: "weapon",
+        label: "武器",
+        name: grade.name,
+        meta: `${resultWeapon.seriesName}・G${grade.g}・Lv${result.build.weapon.level}`,
+        image: resultWeapon.image,
+        skills: grade.skills.map(([id, level]) => `${skillName(id)} Lv${level}`),
+      });
+    }
+    PARTS.forEach((part) => {
+      const selection = result.build.armor[part];
+      const piece = selection ? data.armor.find((entry) => entry.id === selection.id) : null;
+      if (!piece || !selection) return;
+      const grade = armorGradeOf(piece, selection.grade);
+      rows.push({
+        key: part,
+        label: data.armorParts.find((entry) => entry.id === part)?.name ?? part,
+        name: piece.name,
+        meta: `${piece.seriesName}・G${grade.g}`,
+        image: piece.image,
+        skills: [
+          ...grade.skills.map(([id, level]) => `${skillName(id)} Lv${level}`),
+          ...selection.drifts.filter(Boolean).map((id) => `${skillName(id)}（漂移）`),
+        ],
+      });
+    });
+    return rows;
   };
 
   return (
@@ -214,31 +237,56 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
             <h3>最佳配裝結果</h3>
             <span>完成率由高到低</span>
           </div>
-          {results.map((result, index) => (
-            <article className="search-result" key={`${index}-${result.completion}`}>
-              <div className="result-rank">#{index + 1}</div>
-              <div className="result-main">
-                <div className="result-topline">
-                  <strong>{Math.round(result.completion * 100)}%</strong>
-                  <span>完成率</span>
-                  <button className="btn btn-ghost btn-sm" type="button" onClick={() => onApply(result.build)}>
+          {results.map((result, index) => {
+            const percent = Math.round(result.completion * 100);
+            return (
+              <article className="search-result" key={`${index}-${result.completion}`}>
+                <div className="result-header">
+                  <div className="result-rank">#{index + 1}</div>
+                  <div>
+                    <span className="result-kicker">推薦配裝</span>
+                    <strong className="result-percent">{percent}%</strong>
+                    <span className="result-percent-label">完成率</span>
+                  </div>
+                  <button className="btn btn-primary btn-sm result-apply" type="button" onClick={() => onApply(result.build)}>
                     套用此配裝
                   </button>
                 </div>
-                <div className="completion-track">
-                  <i style={{ width: `${Math.round(result.completion * 100)}%` }} />
-                </div>
-                <p>{buildSummary(result)}</p>
-                <div className="result-skills">
-                  {targets.map((target) => (
-                    <span className="chip skill" key={target.id}>
-                      {skillName(target.id)} {Math.min(result.achieved[target.id] ?? 0, target.level)}/{target.level}
-                    </span>
+                <div className="completion-track"><i style={{ width: `${percent}%` }} /></div>
+                <div className="result-equipment-list">
+                  {equipmentRows(result).map((row) => (
+                    <div className="result-equipment" key={row.key}>
+                      <span className="result-equipment-label">{row.label}</span>
+                      <img src={thumb(row.image, 96)} alt="" loading="lazy" />
+                      <div className="result-equipment-info">
+                        <strong>{row.name}</strong>
+                        <small>{row.meta}</small>
+                        <div className="result-equipment-skills">
+                          {row.skills.length ? row.skills.map((skill) => <span className="chip skill" key={skill}>{skill}</span>) : <span className="chip muted">無技能</span>}
+                        </div>
+                      </div>
+                    </div>
                   ))}
                 </div>
-              </div>
-            </article>
-          ))}
+                <div className="result-targets">
+                  <div className="result-targets-title">目標技能完成度</div>
+                  <div className="result-target-grid">
+                    {targets.map((target) => {
+                      const achieved = Math.min(result.achieved[target.id] ?? 0, target.level);
+                      return (
+                        <div className="result-target" key={target.id}>
+                          <div><span>{skillName(target.id)}</span><b>{achieved}/{target.level}</b></div>
+                          <div className="target-segments">
+                            {Array.from({ length: target.level }, (_, segment) => <i className={segment < achieved ? "on" : ""} key={segment} />)}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
 
