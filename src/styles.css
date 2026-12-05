@@ -1681,3 +1681,8 @@ a {
     justify-content: flex-start;
   }
 }
+
+.summary-only {
+  width: min(760px, 100%);
+  margin: 18px auto 0;
+}
