@@ -17,5 +17,5 @@
 - [x] 響應式狩獵風格介面：深色主題搭配屬性色標示，桌面與手機皆可流暢操作
 
 ## 交付
-- [ ] 專案上傳 GitHub 並以 GitHub Pages 公開網站
-- [ ] 保存網站檢查點
+- [x] 專案上傳 GitHub 並以 GitHub Pages 公開網站（https://taishihwei.github.io/mhn-set-builder/）
+- [x] 保存網站檢查點

@@ -3,3 +3,4 @@ dist/
 scripts/raw/
 *.tsbuildinfo
 .DS_Store
+shots/

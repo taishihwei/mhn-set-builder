@@ -61,6 +61,16 @@ WEAPON_TYPES = [
 
 PLACEHOLDER = re.compile(r"\{([a-z_]+?)_(\d+)\}")
 
+# The guide ships no SERIES_NAME_* strings for the starter bone weapons.
+BONE_SERIES = {
+    "SERIES_BONEWEAPON": "骨武器系列",
+    "SERIES_BONEWEAPONHUNTINGHORN": "骨武器系列",
+    "SERIES_BONEWEAPONGUNLANCE": "骨武器系列",
+    "SERIES_BONEWEAPONSWITCHAXE": "骨武器系列",
+    "SERIES_BONEWEAPONBONEINSECTGLAIVE": "骨武器系列",
+    "SERIES_BONEWEAPONHEAVYBOWGUN": "骨武器系列",
+}
+
 
 def load(name):
     return json.loads((RAW / name).read_text(encoding="utf-8"))
@@ -189,7 +199,10 @@ def build_weapons(page, skills, translations):
                 "type": weapon["category"],
                 "element": weapon["element"],
                 "series": weapon["series"],
-                "seriesName": tr.get(f"SERIES_NAME_{weapon['seriesId']}", weapon["series"]),
+                "seriesName": tr.get(
+                    f"SERIES_NAME_{weapon['seriesId']}",
+                    BONE_SERIES.get(weapon["series"], weapon["series"]),
+                ),
                 "image": weapon["grades"][0].get("imageUrl", ""),
                 "grades": grades,
             }

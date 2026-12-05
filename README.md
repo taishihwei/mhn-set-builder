@@ -1,5 +1,7 @@
 # MHN 配裝模擬器
 
+線上版本：<https://taishihwei.github.io/mhn-set-builder/>
+
 以《Monster Hunter Now》官方繁中網站（monsterhunternow.com/zh）的魔物、武器、防具、技能資料為基礎的配裝模擬器。可自由組合武器與頭、身、腕、腰、腳五部位防具，即時計算防禦力、攻擊力、屬性攻擊、會心率與技能總等級，並查詢魔物弱點作為配裝參考。
 
 ## 功能
