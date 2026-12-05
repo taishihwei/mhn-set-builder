@@ -1,0 +1,152 @@
+export type ElementCode =
+  | "NO_ELEMENT"
+  | "FIRE"
+  | "WATER"
+  | "THUNDER"
+  | "ICE"
+  | "DRAGON"
+  | "POISON"
+  | "PARALYSIS"
+  | "SLEEP"
+  | "BLAST";
+
+export interface ElementInfo {
+  name: string;
+  short: string;
+  color: string;
+}
+
+export interface SkillLevel {
+  lv: number;
+  desc: string;
+  effect: number[];
+}
+
+export interface Skill {
+  id: string;
+  name: string;
+  category: string;
+  max: number;
+  levels: SkillLevel[];
+}
+
+export interface ArmorGrade {
+  g: number;
+  def: number[];
+  slots: number;
+  skills: [string, number][];
+}
+
+export interface ArmorPiece {
+  id: string;
+  name: string;
+  part: string;
+  series: string;
+  seriesName: string;
+  image: string;
+  grades: ArmorGrade[];
+}
+
+export interface WeaponGrade {
+  g: number;
+  name: string;
+  levels: [number, number, number][];
+  skills: [string, number][];
+  sp: [string, number] | null;
+}
+
+export interface Weapon {
+  id: string;
+  name: string;
+  type: string;
+  element: ElementCode;
+  series: string;
+  seriesName: string;
+  image: string;
+  grades: WeaponGrade[];
+}
+
+export interface MonsterPart {
+  name: string;
+  break: string;
+}
+
+export interface MonsterItem {
+  name: string;
+  rarity: number;
+  image: string;
+}
+
+export interface Monster {
+  id: string;
+  name: string;
+  weakness: ElementCode[];
+  element: ElementCode[];
+  habitat: string[];
+  species: string;
+  size: string;
+  parts: MonsterPart[];
+  items: MonsterItem[];
+  description: string;
+  tips: string;
+  icon: string;
+  cover: string;
+  release: string;
+  order: number;
+}
+
+export interface Driftstone {
+  id: string;
+  name: string;
+  points: number;
+  image: string;
+  skills: [string, number, number][];
+}
+
+export interface NamedOption {
+  id: string;
+  name: string;
+  sp?: string;
+}
+
+export interface GameData {
+  meta: {
+    generatedAt: string;
+    source: string;
+    counts: Record<string, number>;
+  };
+  elements: Record<ElementCode, ElementInfo>;
+  skillCategories: NamedOption[];
+  armorParts: NamedOption[];
+  weaponTypes: NamedOption[];
+  skills: Skill[];
+  armor: ArmorPiece[];
+  weapons: Weapon[];
+  monsters: Monster[];
+  driftstones: Driftstone[];
+}
+
+export interface ArmorSelection {
+  id: string;
+  grade: number;
+  level: number;
+  drifts: string[];
+}
+
+export interface WeaponSelection {
+  id: string;
+  grade: number;
+  level: number;
+}
+
+export interface Build {
+  name: string;
+  weapon: WeaponSelection | null;
+  armor: Record<string, ArmorSelection | null>;
+  target: string | null;
+}
+
+export interface SavedBuild extends Build {
+  savedId: string;
+  updatedAt: number;
+}

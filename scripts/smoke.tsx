@@ -1,0 +1,85 @@
+/**
+ * Render every main view once with real data to catch runtime errors.
+ * Run with: node scripts/run-smoke.mjs (bundles this file through esbuild).
+ */
+import { renderToString } from "react-dom/server";
+import fs from "node:fs";
+import Builder from "../src/components/Builder";
+import MonsterGuide from "../src/components/MonsterGuide";
+import SkillGuide from "../src/components/SkillGuide";
+import AboutView from "../src/components/AboutView";
+import SavedDrawer from "../src/components/SavedDrawer";
+import StatsPanel from "../src/components/StatsPanel";
+import { computeStats } from "../src/lib/game";
+import type { Build, GameData } from "../src/types";
+
+const data = JSON.parse(fs.readFileSync("public/data/game.json", "utf8")) as GameData;
+
+const build: Build = {
+  name: "測試配裝",
+  weapon: { id: "GREATJAGRAS_SWORDSHIELD", grade: 10, level: 5 },
+  armor: {
+    HEAD: { id: "ORE_HEAD", grade: 10, level: 5, drifts: ["CRITICAL_EYE"] },
+    CHEST: { id: "GREATJAGRAS_CHEST", grade: 10, level: 5, drifts: [] },
+    ARMS: { id: "RATHALOS_ARMS", grade: 10, level: 5, drifts: ["ATTACK_BOOST"] },
+    TORSO: null,
+    LEGS: null,
+  },
+  target: "greatjagras",
+};
+
+const stats = computeStats(data, build);
+const noop = () => undefined;
+
+const views: Record<string, string> = {
+  builder: renderToString(
+    <Builder data={data} build={build} onChange={noop} onSave={noop} onShare={noop} onGoMonsters={noop} />,
+  ),
+  stats: renderToString(
+    <StatsPanel data={data} stats={stats} build={build} onName={noop} onSave={noop} onShare={noop} onClear={noop} />,
+  ),
+  monsters: renderToString(<MonsterGuide data={data} onTarget={noop} />),
+  skills: renderToString(<SkillGuide data={data} />),
+  about: renderToString(<AboutView data={data} counts={data.meta.counts} />),
+  saved: renderToString(
+    <SavedDrawer
+      data={data}
+      builds={[{ ...build, savedId: "1", updatedAt: Date.now() }]}
+      onClose={noop}
+      onLoad={noop}
+      onDelete={noop}
+    />,
+  ),
+};
+
+let failed = false;
+for (const [name, html] of Object.entries(views)) {
+  const ok = html.length > 200;
+  if (!ok) failed = true;
+  console.log(`${ok ? "ok" : "FAIL"} ${name}: ${html.length} chars`);
+}
+
+console.log("stats:", {
+  defense: stats.defense,
+  attack: stats.attack,
+  element: stats.element,
+  elementAttack: stats.elementAttack,
+  critical: stats.critical,
+  skills: stats.skills.length,
+  sp: stats.sp,
+});
+
+// spot-check a few values against the official data
+const assert = (condition: boolean, label: string) => {
+  console.log(`${condition ? "ok" : "FAIL"} ${label}`);
+  if (!condition) failed = true;
+};
+assert(html0Includes(views.builder, "凶豺龍棍棒"), "weapon grade name rendered");
+assert(stats.skills.some((skill) => skill.skill.id === "CRITICAL_EYE"), "drift skill counted");
+assert(stats.skills.some((skill) => skill.skill.id === "ATTACK_BOOST"), "armor skill counted");
+
+function html0Includes(html: string, text: string) {
+  return html.includes(text);
+}
+
+if (failed) process.exit(1);
