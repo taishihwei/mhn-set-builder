@@ -14,7 +14,7 @@ interface Props {
 export default function SkillSearch({ data, build, onApply, onChange }: Props) {
   const [selected, setSelected] = useState<Record<string, number>>({});
   const [query, setQuery] = useState("");
-  const [options, setOptions] = useState<SkillSearchOptions>({ includeWeaponSkills: true, includeDrifts: true });
+  const [options, setOptions] = useState<SkillSearchOptions>({ includeWeaponSkills: false, includeDrifts: false });
   const [results, setResults] = useState<SkillSearchResult[]>([]);
   const [searching, setSearching] = useState(false);
   const [weaponPickerOpen, setWeaponPickerOpen] = useState(false);
@@ -132,7 +132,6 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
           />
           <span>包含漂流石技能</span>
         </label>
-        <span className="search-note">選擇技能時預設目標為該技能最高等級</span>
       </div>
 
       {options.includeWeaponSkills && (
