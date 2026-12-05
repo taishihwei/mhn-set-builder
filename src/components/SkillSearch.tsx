@@ -1,19 +1,25 @@
 import { useMemo, useState } from "react";
 import { optimizeSkillBuilds } from "../lib/game";
+import WeaponPicker from "./WeaponPicker";
+import { elementStyle, thumb } from "../lib/ui";
+import { weaponGradeOf } from "../lib/game";
 import type { Build, GameData, SkillSearchOptions, SkillSearchResult, SkillSearchTarget } from "../types";
 
 interface Props {
   data: GameData;
   build: Build;
   onApply: (build: Build) => void;
+  onChange: (build: Build) => void;
 }
 
-export default function SkillSearch({ data, build, onApply }: Props) {
+export default function SkillSearch({ data, build, onApply, onChange }: Props) {
   const [selected, setSelected] = useState<Record<string, number>>({});
   const [query, setQuery] = useState("");
   const [options, setOptions] = useState<SkillSearchOptions>({ includeWeaponSkills: true, includeDrifts: true });
   const [results, setResults] = useState<SkillSearchResult[]>([]);
   const [searching, setSearching] = useState(false);
+  const [weaponPickerOpen, setWeaponPickerOpen] = useState(false);
+  const [validation, setValidation] = useState("");
 
   const skills = useMemo(
     () => data.skills.filter((skill) => skill.name.toLowerCase().includes(query.trim().toLowerCase())),
@@ -31,15 +37,36 @@ export default function SkillSearch({ data, build, onApply }: Props) {
   };
 
   const search = () => {
-    if (!targets.length) return;
+    if (!targets.length) {
+      setValidation("請先選擇至少一項技能，再開始搜尋。");
+      return;
+    }
+    if (options.includeWeaponSkills && !build.weapon) {
+      setValidation("已勾選包含武器技能，請先選擇武器。");
+      return;
+    }
+    setValidation("");
     setSearching(true);
     window.setTimeout(() => {
-      setResults(optimizeSkillBuilds(data, targets, options, build.target));
+      setResults(optimizeSkillBuilds(data, targets, options, build.target, build.weapon));
       setSearching(false);
     }, 20);
   };
 
   const skillName = (id: string) => data.skills.find((skill) => skill.id === id)?.name ?? id;
+  const weapon = build.weapon ? data.weapons.find((entry) => entry.id === build.weapon?.id) ?? null : null;
+  const weaponGrade = weapon && build.weapon ? weaponGradeOf(weapon, build.weapon.grade) : null;
+  const weaponElement = weapon ? data.elements[weapon.element] : null;
+  const selectWeapon = (id: string) => {
+    const found = data.weapons.find((entry) => entry.id === id);
+    if (!found) return;
+    onChange({
+      ...build,
+      weapon: { id, grade: found.grades[found.grades.length - 1].g, level: 1 },
+    });
+    setValidation("");
+    setWeaponPickerOpen(false);
+  };
   const buildSummary = (result: SkillSearchResult) => {
     const weapon = result.build.weapon ? data.weapons.find((entry) => entry.id === result.build.weapon?.id)?.name : "不納入武器技能";
     const armor = Object.values(result.build.armor)
@@ -66,7 +93,11 @@ export default function SkillSearch({ data, build, onApply }: Props) {
           <input
             type="checkbox"
             checked={options.includeWeaponSkills}
-            onChange={(event) => setOptions({ ...options, includeWeaponSkills: event.target.checked })}
+            onChange={(event) => {
+              setOptions({ ...options, includeWeaponSkills: event.target.checked });
+              setValidation("");
+              setResults([]);
+            }}
           />
           <span>包含武器技能</span>
         </label>
@@ -81,6 +112,48 @@ export default function SkillSearch({ data, build, onApply }: Props) {
         <span className="search-note">選擇技能時預設目標為該技能最高等級</span>
       </div>
 
+      {options.includeWeaponSkills && (
+        <div className={`search-weapon ${weapon ? "has-weapon" : "needs-weapon"}`}>
+          {weapon && weaponGrade && build.weapon ? (
+            <>
+              <img src={thumb(weapon.image, 120)} alt={weapon.name} />
+              <div className="search-weapon-info">
+                <span className="chip">{data.weaponTypes.find((entry) => entry.id === weapon.type)?.name ?? weapon.type}</span>
+                {weaponElement && <span className="chip element" style={elementStyle(weaponElement.color)}>{weaponElement.name}</span>}
+                <strong>{weaponGrade.name}</strong>
+                <small>{weapon.seriesName}・G{weaponGrade.g}・技能 {weaponGrade.skills.length ? weaponGrade.skills.map(([id, level]) => `${skillName(id)} Lv${level}`).join("、") : "無"}</small>
+              </div>
+              <div className="search-weapon-controls">
+                <select
+                  aria-label="武器級別"
+                  value={build.weapon.grade}
+                  onChange={(event) => onChange({ ...build, weapon: { ...build.weapon!, grade: Number(event.target.value) } })}
+                >
+                  {weapon.grades.map((grade) => <option key={grade.g} value={grade.g}>G{grade.g}</option>)}
+                </select>
+                <select
+                  aria-label="武器強化等級"
+                  value={build.weapon.level}
+                  onChange={(event) => onChange({ ...build, weapon: { ...build.weapon!, level: Number(event.target.value) } })}
+                >
+                  {[1, 2, 3, 4, 5].map((level) => <option key={level} value={level}>Lv{level}</option>)}
+                </select>
+                <button className="btn btn-ghost btn-sm" type="button" onClick={() => setWeaponPickerOpen(true)}>更換武器</button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="search-weapon-empty">＋</div>
+              <div>
+                <strong>請先選擇武器</strong>
+                <p>搜尋器會以這把武器的裝備技能計算完成率。</p>
+              </div>
+              <button className="btn btn-primary btn-sm" type="button" onClick={() => setWeaponPickerOpen(true)}>選擇武器</button>
+            </>
+          )}
+        </div>
+      )}
+
       <div className="skill-search-toolbar">
         <input
           className="search-input"
@@ -89,10 +162,13 @@ export default function SkillSearch({ data, build, onApply }: Props) {
           placeholder="搜尋技能名稱…"
           aria-label="搜尋技能名稱"
         />
-        <button className="btn btn-primary" type="button" onClick={search} disabled={!targets.length || searching}>
+        <button className="btn btn-primary" type="button" onClick={search} disabled={!targets.length || searching || (options.includeWeaponSkills && !build.weapon)}>
           {searching ? "搜尋中…" : "搜尋最佳配裝"}
         </button>
       </div>
+
+      {options.includeWeaponSkills && !build.weapon && <p className="search-validation">請先選擇武器，才能搜尋包含武器技能的組合。</p>}
+      {validation && <p className="search-validation">{validation}</p>}
 
       {targets.length > 0 && (
         <div className="selected-skills">
@@ -164,6 +240,15 @@ export default function SkillSearch({ data, build, onApply }: Props) {
             </article>
           ))}
         </div>
+      )}
+
+      {weaponPickerOpen && (
+        <WeaponPicker
+          data={data}
+          currentId={build.weapon?.id ?? null}
+          onSelect={selectWeapon}
+          onClose={() => setWeaponPickerOpen(false)}
+        />
       )}
     </section>
   );

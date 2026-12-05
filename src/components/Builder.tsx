@@ -1,11 +1,10 @@
 import { useMemo, useState } from "react";
 import ArmorPicker from "./ArmorPicker";
 import DriftPicker from "./DriftPicker";
-import WeaponPicker from "./WeaponPicker";
 import StatsPanel from "./StatsPanel";
 import SkillSearch from "./SkillSearch";
-import { PARTS, armorGradeOf, computeStats, emptyBuild, weaponGradeOf } from "../lib/game";
-import { elementStyle, thumb } from "../lib/ui";
+import { PARTS, armorGradeOf, computeStats, emptyBuild } from "../lib/game";
+import { thumb } from "../lib/ui";
 import type { Build, GameData } from "../types";
 
 interface Props {
@@ -17,7 +16,6 @@ interface Props {
 }
 
 type Picker =
-  | { type: "weapon" }
   | { type: "armor"; part: string }
   | { type: "drift"; part: string; slot: number }
   | null;
@@ -26,21 +24,7 @@ export default function Builder({ data, build, onChange, onSave, onShare }: Prop
   const [picker, setPicker] = useState<Picker>(null);
   const stats = useMemo(() => computeStats(data, build), [data, build]);
 
-  const weapon = build.weapon ? data.weapons.find((entry) => entry.id === build.weapon!.id) ?? null : null;
-  const weaponGrade = weapon && build.weapon ? weaponGradeOf(weapon, build.weapon.grade) : null;
-  const weaponLevel = weaponGrade && build.weapon ? weaponGrade.levels[Math.min(build.weapon.level, 5) - 1] : null;
-  const weaponType = data.weaponTypes.find((entry) => entry.id === weapon?.type);
   const skillName = (id: string) => data.skills.find((entry) => entry.id === id)?.name ?? id;
-
-  const selectWeapon = (id: string) => {
-    const found = data.weapons.find((entry) => entry.id === id);
-    if (!found) return;
-    onChange({
-      ...build,
-      weapon: { id, grade: found.grades[found.grades.length - 1].g, level: 1 },
-    });
-    setPicker(null);
-  };
 
   const selectArmor = (part: string, id: string) => {
     const found = data.armor.find((entry) => entry.id === id);
@@ -70,127 +54,17 @@ export default function Builder({ data, build, onChange, onSave, onShare }: Prop
     setPicker(null);
   };
 
-  const elementOf = (code: keyof typeof data.elements) => data.elements[code];
-  const weaponElement = weapon ? elementOf(weapon.element) : null;
-
   return (
     <div>
       <div className="page-intro">
         <h1>配裝模擬</h1>
-        <p>選擇技能搜尋最佳組合，或點選武器與任一部位防具進行手動微調。</p>
+        <p>在技能搜尋區設定技能與武器，再選擇任一部位防具進行手動微調。</p>
       </div>
 
-      <SkillSearch data={data} build={build} onApply={onChange} />
+      <SkillSearch data={data} build={build} onApply={onChange} onChange={onChange} />
 
       <div className="builder-layout">
         <div className="builder-main">
-          <section
-            className="card weapon-card"
-            onClick={() => setPicker({ type: "weapon" })}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(event) => event.key === "Enter" && setPicker({ type: "weapon" })}
-          >
-            {weapon && weaponGrade ? (
-              <>
-                <div className="equip-thumb">
-                  <img src={thumb(weapon.image, 300)} alt={weapon.name} />
-                </div>
-                <div>
-                  <span className="chip">{weaponType?.name ?? weapon.type}</span>{" "}
-                  {weaponElement && (
-                    <span className="chip element" style={elementStyle(weaponElement.color)}>
-                      {weaponElement.name}
-                    </span>
-                  )}
-                  <h2 className="equip-name">{weaponGrade.name}</h2>
-                  <div className="equip-meta">
-                    {weapon.seriesName}・G{weaponGrade.g}
-                  </div>
-                  <div className="equip-stats">
-                    <div className="mini-stat">
-                      <span>攻擊力</span>
-                      <strong>{weaponLevel?.[0] ?? 0}</strong>
-                    </div>
-                    <div className="mini-stat" style={elementStyle(weaponElement?.color ?? "#a8adb7")}>
-                      <span>屬性值</span>
-                      <strong className="element-value">{weaponLevel?.[1] ?? 0}</strong>
-                    </div>
-                    <div className="mini-stat">
-                      <span>會心率</span>
-                      <strong>{weaponLevel?.[2] ?? 0}%</strong>
-                    </div>
-                    {weaponGrade.sp && (
-                      <div className="mini-stat">
-                        <span>SP 技能</span>
-                        <strong style={{ fontSize: 15 }}>{weaponType?.sp || "特殊技能"} Lv{weaponGrade.sp[1]}</strong>
-                      </div>
-                    )}
-                  </div>
-                  <div className="weapon-skills">
-                    {weaponGrade.skills.length === 0 && <span className="chip muted">此級別無裝備技能</span>}
-                    {weaponGrade.skills.map(([id, level]) => (
-                      <span key={id} className="chip skill">
-                        {skillName(id)} Lv{level}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="level-controls" onClick={(event) => event.stopPropagation()}>
-                  <div>
-                    <label htmlFor="weapon-grade">級別</label>
-                    <select
-                      id="weapon-grade"
-                      value={build.weapon?.grade}
-                      onChange={(event) =>
-                        build.weapon &&
-                        onChange({ ...build, weapon: { ...build.weapon, grade: Number(event.target.value) } })
-                      }
-                    >
-                      {weapon.grades.map((grade) => (
-                        <option key={grade.g} value={grade.g}>
-                          G{grade.g}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label htmlFor="weapon-level">強化等級</label>
-                    <select
-                      id="weapon-level"
-                      value={build.weapon?.level}
-                      onChange={(event) =>
-                        build.weapon &&
-                        onChange({ ...build, weapon: { ...build.weapon, level: Number(event.target.value) } })
-                      }
-                    >
-                      {[1, 2, 3, 4, 5].map((level) => (
-                        <option key={level} value={level}>
-                          Lv{level}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <button
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => onChange({ ...build, weapon: null })}
-                    type="button"
-                  >
-                    卸下武器
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="equip-thumb empty">未選擇</div>
-                <div>
-                  <h2 className="equip-name">選擇武器</h2>
-                  <div className="equip-meta">從 14 種武器類型中挑選，設定級別與強化等級</div>
-                </div>
-              </>
-            )}
-          </section>
-
           <div className="armor-grid">
             {PARTS.map((part) => {
               const partName = data.armorParts.find((entry) => entry.id === part)?.name ?? part;
@@ -319,14 +193,6 @@ export default function Builder({ data, build, onChange, onSave, onShare }: Prop
         </aside>
       </div>
 
-      {picker?.type === "weapon" && (
-        <WeaponPicker
-          data={data}
-          currentId={build.weapon?.id ?? null}
-          onSelect={selectWeapon}
-          onClose={() => setPicker(null)}
-        />
-      )}
       {picker?.type === "armor" && (
         <ArmorPicker
           data={data}

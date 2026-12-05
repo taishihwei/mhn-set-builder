@@ -303,8 +303,10 @@ export function optimizeSkillBuilds(
   targets: SkillSearchTarget[],
   options: SkillSearchOptions,
   targetMonster: string | null = null,
+  fixedWeapon: WeaponSelection | null = null,
 ): SkillSearchResult[] {
   if (!targets.length) return [];
+  if (options.includeWeaponSkills && !fixedWeapon) return [];
   const beamWidth = 180;
   let beam: SearchState[] = [{ armor: {}, totals: {} }];
 
@@ -327,9 +329,10 @@ export function optimizeSkillBuilds(
     beam = expanded.slice(0, beamWidth);
   }
 
-  const weaponCandidates = data.weapons
+  const weaponPool = fixedWeapon ? data.weapons.filter((weapon) => weapon.id === fixedWeapon.id) : data.weapons;
+  const weaponCandidates = weaponPool
     .map((weapon) => {
-      const grade = weapon.grades[weapon.grades.length - 1];
+      const grade = fixedWeapon ? weaponGradeOf(weapon, fixedWeapon.grade) : weapon.grades[weapon.grades.length - 1];
       return { weapon, grade, totals: addSkillLevels({}, grade.skills) };
     })
     .sort((a, b) => targetScore(b.totals, targets) - targetScore(a.totals, targets))

@@ -1586,3 +1586,98 @@ a {
     align-self: flex-start;
   }
 }
+
+.search-weapon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  background: rgba(214, 178, 98, 0.07);
+}
+
+.search-weapon.needs-weapon {
+  border-color: rgba(224, 101, 69, 0.5);
+  background: rgba(224, 101, 69, 0.06);
+}
+
+.search-weapon img,
+.search-weapon-empty {
+  width: 58px;
+  height: 58px;
+  flex: none;
+  object-fit: contain;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.06), transparent 70%);
+}
+
+.search-weapon-empty {
+  color: var(--danger);
+  font-size: 26px;
+}
+
+.search-weapon-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.search-weapon-info .chip {
+  margin-right: 4px;
+}
+
+.search-weapon-info strong,
+.search-weapon-info small {
+  display: block;
+}
+
+.search-weapon-info strong {
+  margin-top: 4px;
+  font-family: "Noto Serif TC", serif;
+  font-size: 16px;
+}
+
+.search-weapon-info small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-weapon-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.search-weapon-controls select {
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+  padding: 6px 7px;
+  font-size: 11px;
+}
+
+.search-validation {
+  margin: 7px 0 0;
+  color: #f0a18b;
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .search-weapon {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .search-weapon-info {
+    flex: 1 1 calc(100% - 80px);
+  }
+  .search-weapon-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
