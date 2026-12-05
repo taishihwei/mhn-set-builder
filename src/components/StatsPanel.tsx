@@ -96,7 +96,7 @@ export default function StatsPanel({ data, stats, build, onName, onSave, onShare
                 </div>
                 <div className="skill-bar">
                   {Array.from({ length: total.skill.max }).map((_, index) => (
-                    <i key={index} className={index < shown ? (index < total.level - total.skill.max ? "over" : "on") : ""} />
+                    <i key={index} className={index < shown ? "on" : ""} />
                   ))}
                 </div>
                 <div className="skill-desc">{level?.desc}</div>

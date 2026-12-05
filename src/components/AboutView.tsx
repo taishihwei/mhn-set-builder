@@ -34,6 +34,14 @@ export default function AboutView({ data, counts }: Props) {
                 <b>{formatDate(data.meta.generatedAt)}</b>
               </li>
               <li>
+                <span>網站原始碼</span>
+                <b>
+                  <a href="https://github.com/taishihwei/mhn-set-builder" target="_blank" rel="noreferrer">
+                    GitHub・mhn-set-builder
+                  </a>
+                </b>
+              </li>
+              <li>
                 <span>防具</span>
                 <b>{counts.armor ?? 0} 件</b>
               </li>
