@@ -6,6 +6,9 @@ import type {
   Monster,
   SavedBuild,
   Skill,
+  SkillSearchOptions,
+  SkillSearchResult,
+  SkillSearchTarget,
   Weapon,
   WeaponSelection,
 } from "../types";
@@ -238,4 +241,129 @@ export function describeWeapon(weapon: WeaponSelection | null, data: GameData) {
   const found = data.weapons.find((entry) => entry.id === weapon.id);
   if (!found) return "未選擇武器";
   return `${found.name} G${weapon.grade}・Lv${weapon.level}`;
+}
+
+/* -------------------------------------------------------- skill optimizer */
+
+type SearchState = {
+  armor: Record<string, ArmorSelection>;
+  totals: Record<string, number>;
+};
+
+function targetScore(totals: Record<string, number>, targets: SkillSearchTarget[]) {
+  const wanted = targets.reduce((sum, target) => sum + target.level, 0);
+  if (!wanted) return 0;
+  return targets.reduce((sum, target) => sum + Math.min(target.level, totals[target.id] ?? 0), 0) / wanted;
+}
+
+function addSkillLevels(totals: Record<string, number>, skills: [string, number][]) {
+  const next = { ...totals };
+  skills.forEach(([id, level]) => {
+    next[id] = (next[id] ?? 0) + level;
+  });
+  return next;
+}
+
+function bestDrifts(
+  data: GameData,
+  armor: Record<string, ArmorSelection>,
+  totals: Record<string, number>,
+  targets: SkillSearchTarget[],
+) {
+  const available = new Set(data.driftstones.flatMap((stone) => stone.skills.map(([id]) => id)));
+  const nextTotals = { ...totals };
+  const result: Record<string, string[]> = {};
+  const slots: { part: string; index: number }[] = [];
+  Object.entries(armor).forEach(([part, selection]) => {
+    const piece = data.armor.find((entry) => entry.id === selection.id);
+    const grade = piece ? armorGradeOf(piece, selection.grade) : null;
+    for (let index = 0; index < (grade?.slots ?? 0); index += 1) slots.push({ part, index });
+  });
+  const ranked = [...targets].sort(
+    (a, b) => (b.level - (nextTotals[b.id] ?? 0)) - (a.level - (nextTotals[a.id] ?? 0)),
+  );
+  slots.forEach(({ part, index }) => {
+    const choice = ranked.find((target) => available.has(target.id) && (nextTotals[target.id] ?? 0) < target.level);
+    if (!choice) return;
+    result[part] ??= [];
+    while (result[part].length <= index) result[part].push("");
+    result[part][index] = choice.id;
+    nextTotals[choice.id] = (nextTotals[choice.id] ?? 0) + 1;
+  });
+  return { drifts: result, totals: nextTotals };
+}
+
+/**
+ * Finds five high-scoring combinations with a bounded beam search. It scores
+ * the requested skill levels, so a target at Lv5 counts five times as much as
+ * a target at Lv1. Highest available grade is used for every candidate.
+ */
+export function optimizeSkillBuilds(
+  data: GameData,
+  targets: SkillSearchTarget[],
+  options: SkillSearchOptions,
+  targetMonster: string | null = null,
+): SkillSearchResult[] {
+  if (!targets.length) return [];
+  const beamWidth = 180;
+  let beam: SearchState[] = [{ armor: {}, totals: {} }];
+
+  for (const part of PARTS) {
+    const pieces = data.armor.filter((piece) => piece.part === part);
+    const expanded: SearchState[] = [];
+    beam.forEach((state) => {
+      pieces.forEach((piece) => {
+        const grade = piece.grades[piece.grades.length - 1];
+        expanded.push({
+          armor: {
+            ...state.armor,
+            [part]: { id: piece.id, grade: grade.g, level: 1, drifts: [] },
+          },
+          totals: addSkillLevels(state.totals, grade.skills),
+        });
+      });
+    });
+    expanded.sort((a, b) => targetScore(b.totals, targets) - targetScore(a.totals, targets));
+    beam = expanded.slice(0, beamWidth);
+  }
+
+  const weaponCandidates = data.weapons
+    .map((weapon) => {
+      const grade = weapon.grades[weapon.grades.length - 1];
+      return { weapon, grade, totals: addSkillLevels({}, grade.skills) };
+    })
+    .sort((a, b) => targetScore(b.totals, targets) - targetScore(a.totals, targets))
+    .slice(0, 120);
+  const results: SkillSearchResult[] = [];
+
+  beam.forEach((state) => {
+    const weaponOptions = options.includeWeaponSkills ? weaponCandidates : [null];
+    weaponOptions.forEach((weaponOption) => {
+      const weaponTotals = weaponOption ? addSkillLevels(state.totals, weaponOption.grade.skills) : state.totals;
+      const driftResult = options.includeDrifts
+        ? bestDrifts(data, state.armor, weaponTotals, targets)
+        : { drifts: {}, totals: weaponTotals };
+      const armor: Record<string, ArmorSelection | null> = {};
+      PARTS.forEach((part) => {
+        const selection = state.armor[part];
+        armor[part] = selection ? { ...selection, drifts: driftResult.drifts[part] ?? [] } : null;
+      });
+      const build: Build = {
+        name: "",
+        target: targetMonster,
+        weapon: weaponOption ? { id: weaponOption.weapon.id, grade: weaponOption.grade.g, level: 1 } : null,
+        armor,
+      };
+      results.push({ build, completion: targetScore(driftResult.totals, targets), achieved: driftResult.totals });
+    });
+  });
+
+  const unique = new Map<string, SkillSearchResult>();
+  results
+    .sort((a, b) => b.completion - a.completion)
+    .forEach((result) => {
+      const key = `${result.build.weapon?.id ?? "none"}|${PARTS.map((part) => result.build.armor[part]?.id).join(",")}|${PARTS.map((part) => result.build.armor[part]?.drifts.join(".")).join(",")}`;
+      if (!unique.has(key)) unique.set(key, result);
+    });
+  return [...unique.values()].slice(0, 5);
 }

@@ -3,6 +3,7 @@ import ArmorPicker from "./ArmorPicker";
 import DriftPicker from "./DriftPicker";
 import WeaponPicker from "./WeaponPicker";
 import StatsPanel from "./StatsPanel";
+import SkillSearch from "./SkillSearch";
 import { PARTS, armorGradeOf, computeStats, emptyBuild, weaponGradeOf } from "../lib/game";
 import { elementStyle, thumb } from "../lib/ui";
 import type { Build, GameData } from "../types";
@@ -87,8 +88,10 @@ export default function Builder({ data, build, onChange, onSave, onShare, onGoMo
     <div>
       <div className="page-intro">
         <h1>配裝模擬</h1>
-        <p>點選武器或任一部位防具進行替換，右側會即時結算防禦力、攻擊力、屬性值與技能等級。</p>
+        <p>選擇技能搜尋最佳組合，或點選武器與任一部位防具進行手動微調。</p>
       </div>
+
+      <SkillSearch data={data} build={build} onApply={onChange} />
 
       <div className="target-strip panel" style={{ marginBottom: 18 }}>
         <label htmlFor="target">狩獵目標</label>

@@ -150,3 +150,19 @@ export interface SavedBuild extends Build {
   savedId: string;
   updatedAt: number;
 }
+
+export interface SkillSearchTarget {
+  id: string;
+  level: number;
+}
+
+export interface SkillSearchOptions {
+  includeWeaponSkills: boolean;
+  includeDrifts: boolean;
+}
+
+export interface SkillSearchResult {
+  build: Build;
+  completion: number;
+  achieved: Record<string, number>;
+}
