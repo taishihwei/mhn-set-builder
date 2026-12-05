@@ -131,7 +131,6 @@ export default function App() {
             onChange={setBuild}
             onSave={saveBuild}
             onShare={shareBuild}
-            onGoMonsters={() => setView("monsters")}
           />
         )}
         {view === "monsters" && (

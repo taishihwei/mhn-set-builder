@@ -14,7 +14,6 @@ interface Props {
   onChange: (build: Build) => void;
   onSave: (name: string) => void;
   onShare: () => void;
-  onGoMonsters: () => void;
 }
 
 type Picker =
@@ -23,7 +22,7 @@ type Picker =
   | { type: "drift"; part: string; slot: number }
   | null;
 
-export default function Builder({ data, build, onChange, onSave, onShare, onGoMonsters }: Props) {
+export default function Builder({ data, build, onChange, onSave, onShare }: Props) {
   const [picker, setPicker] = useState<Picker>(null);
   const stats = useMemo(() => computeStats(data, build), [data, build]);
 
@@ -31,8 +30,6 @@ export default function Builder({ data, build, onChange, onSave, onShare, onGoMo
   const weaponGrade = weapon && build.weapon ? weaponGradeOf(weapon, build.weapon.grade) : null;
   const weaponLevel = weaponGrade && build.weapon ? weaponGrade.levels[Math.min(build.weapon.level, 5) - 1] : null;
   const weaponType = data.weaponTypes.find((entry) => entry.id === weapon?.type);
-  const target = build.target ? data.monsters.find((monster) => monster.id === build.target) ?? null : null;
-
   const skillName = (id: string) => data.skills.find((entry) => entry.id === id)?.name ?? id;
 
   const selectWeapon = (id: string) => {
@@ -76,14 +73,6 @@ export default function Builder({ data, build, onChange, onSave, onShare, onGoMo
   const elementOf = (code: keyof typeof data.elements) => data.elements[code];
   const weaponElement = weapon ? elementOf(weapon.element) : null;
 
-  const compatibility = (() => {
-    if (!target) return null;
-    if (!weapon) return { hit: false, text: "尚未選擇武器" };
-    if (weapon.element === "NO_ELEMENT") return { hit: false, text: "無屬性武器，不受弱點屬性影響" };
-    if (target.weakness.includes(weapon.element)) return { hit: true, text: `屬性相性良好：${weaponElement?.name}命中弱點` };
-    return { hit: false, text: `此魔物不怕${weaponElement?.name}，可考慮更換武器` };
-  })();
-
   return (
     <div>
       <div className="page-intro">
@@ -92,37 +81,6 @@ export default function Builder({ data, build, onChange, onSave, onShare, onGoMo
       </div>
 
       <SkillSearch data={data} build={build} onApply={onChange} />
-
-      <div className="target-strip panel" style={{ marginBottom: 18 }}>
-        <label htmlFor="target">狩獵目標</label>
-        <select
-          id="target"
-          value={build.target ?? ""}
-          onChange={(event) => onChange({ ...build, target: event.target.value || null })}
-        >
-          <option value="">未指定魔物</option>
-          {data.monsters.map((monster) => (
-            <option key={monster.id} value={monster.id}>
-              {monster.name}
-            </option>
-          ))}
-        </select>
-        {target && (
-          <>
-            {target.weakness.map((code) => (
-              <span key={code} className="chip weakness" style={elementStyle(elementOf(code).color)}>
-                弱點 {elementOf(code).short}
-              </span>
-            ))}
-            {compatibility && <span className={`compat ${compatibility.hit ? "hit" : "miss"}`}>{compatibility.text}</span>}
-          </>
-        )}
-        {!target && (
-          <button className="btn btn-ghost btn-sm" onClick={onGoMonsters}>
-            從魔物圖鑑挑選
-          </button>
-        )}
-      </div>
 
       <div className="builder-layout">
         <div className="builder-main">
