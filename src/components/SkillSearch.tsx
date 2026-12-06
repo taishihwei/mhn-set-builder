@@ -57,6 +57,7 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
   const clearSearch = () => {
     setSelected({});
     setQuery("");
+    setOptions({ includeWeaponSkills: false, includeDrifts: false });
     setResults([]);
     setValidation("");
   };
