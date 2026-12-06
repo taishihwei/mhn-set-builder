@@ -133,8 +133,6 @@ export default function App() {
             data={data}
             build={build}
             onChange={setBuild}
-            onSave={saveBuild}
-            onShare={shareBuild}
             onSaveBuild={saveSearchResult}
             onShareBuild={shareBuild}
           />
