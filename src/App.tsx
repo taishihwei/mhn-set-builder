@@ -52,10 +52,10 @@ export default function App() {
   }, [notify]);
 
   const saveBuild = useCallback(
-    (name: string) => {
+    (name: string, sourceBuild: Build = build) => {
       const trimmed = name.trim() || "未命名配裝";
       const entry: SavedBuild = {
-        ...build,
+        ...sourceBuild,
         name: trimmed,
         savedId: `${Date.now()}`,
         updatedAt: Date.now(),
@@ -63,7 +63,7 @@ export default function App() {
       const next = [entry, ...saved.filter((item) => item.name !== trimmed)].slice(0, 50);
       setSaved(next);
       persistSavedBuilds(next);
-      setBuild((current) => ({ ...current, name: trimmed }));
+      if (sourceBuild === build) setBuild((current) => ({ ...current, name: trimmed }));
       notify(`已儲存「${trimmed}」`);
     },
     [build, notify, saved],
@@ -78,8 +78,12 @@ export default function App() {
     [saved],
   );
 
-  const shareBuild = useCallback(async () => {
-    const url = `${window.location.origin}${window.location.pathname}#b=${encodeBuild(build)}`;
+  const saveSearchResult = useCallback((resultBuild: Build) => {
+    saveBuild(resultBuild.name || "搜尋結果配裝", resultBuild);
+  }, [saveBuild]);
+
+  const shareBuild = useCallback(async (sourceBuild: Build = build) => {
+    const url = `${window.location.origin}${window.location.pathname}#b=${encodeBuild(sourceBuild)}`;
     try {
       await navigator.clipboard.writeText(url);
       notify("分享連結已複製");
@@ -131,6 +135,8 @@ export default function App() {
             onChange={setBuild}
             onSave={saveBuild}
             onShare={shareBuild}
+            onSaveBuild={saveSearchResult}
+            onShareBuild={shareBuild}
           />
         )}
         {view === "monsters" && (

@@ -1714,13 +1714,6 @@ a {
   font-size: 17px;
 }
 
-.result-kicker {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-}
-
 .result-percent {
   color: var(--gold-bright);
   font-family: "Noto Serif TC", serif;
@@ -1734,8 +1727,12 @@ a {
   margin-left: 6px;
 }
 
-.result-apply {
+.result-actions {
   margin-left: auto;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .result-equipment-list {
@@ -1826,6 +1823,17 @@ a {
   gap: 8px 16px;
 }
 
+.result-actual-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.result-actual-skills .chip {
+  padding: 3px 7px;
+  font-size: 11px;
+}
+
 .result-target > div:first-child {
   display: flex;
   justify-content: space-between;
@@ -1863,7 +1871,7 @@ a {
   .result-header {
     align-items: flex-start;
   }
-  .result-apply {
+  .result-actions {
     align-self: center;
   }
 }

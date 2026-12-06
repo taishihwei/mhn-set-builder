@@ -126,7 +126,7 @@ export default function StatsPanel({ data, stats, build, onName, onSave, onShare
               儲存配裝
             </button>
             <button className="btn" style={{ flex: 1 }} onClick={onShare}>
-              複製連結
+              分享配裝
             </button>
           </div>
           <button className="btn btn-ghost btn-sm" onClick={onClear}>

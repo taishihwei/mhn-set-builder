@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { armorGradeOf, optimizeSkillBuilds, PARTS, weaponGradeOf } from "../lib/game";
+import { armorGradeOf, computeStats, optimizeSkillBuilds, PARTS, weaponGradeOf } from "../lib/game";
 import WeaponPicker from "./WeaponPicker";
 import { elementStyle, thumb } from "../lib/ui";
 import type { Build, GameData, SkillSearchOptions, SkillSearchResult, SkillSearchTarget } from "../types";
@@ -9,9 +9,11 @@ interface Props {
   build: Build;
   onApply: (build: Build) => void;
   onChange: (build: Build) => void;
+  onSaveBuild: (build: Build) => void;
+  onShareBuild: (build: Build) => void;
 }
 
-export default function SkillSearch({ data, build, onApply, onChange }: Props) {
+export default function SkillSearch({ data, build, onChange, onSaveBuild, onShareBuild }: Props) {
   const [selected, setSelected] = useState<Record<string, number>>({});
   const [query, setQuery] = useState("");
   const [options, setOptions] = useState<SkillSearchOptions>({ includeWeaponSkills: false, includeDrifts: false });
@@ -75,7 +77,7 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
         key: "weapon",
         label: "武器",
         name: grade.name,
-        meta: `${resultWeapon.seriesName}・G${grade.g}・Lv${result.build.weapon.level}`,
+        meta: `Lv${result.build.weapon.level}`,
         image: resultWeapon.image,
         skills: grade.skills.map(([id, level]) => `${skillName(id)} Lv${level}`),
       });
@@ -89,7 +91,7 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
         key: part,
         label: data.armorParts.find((entry) => entry.id === part)?.name ?? part,
         name: piece.name,
-        meta: `${piece.seriesName}・G${grade.g}`,
+        meta: "",
         image: piece.image,
         skills: [
           ...grade.skills.map(([id, level]) => `${skillName(id)} Lv${level}`),
@@ -243,13 +245,17 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
                 <div className="result-header">
                   <div className="result-rank">#{index + 1}</div>
                   <div>
-                    <span className="result-kicker">推薦配裝</span>
                     <strong className="result-percent">{percent}%</strong>
                     <span className="result-percent-label">完成率</span>
                   </div>
-                  <button className="btn btn-primary btn-sm result-apply" type="button" onClick={() => onApply(result.build)}>
-                    套用此配裝
-                  </button>
+                  <div className="result-actions">
+                    <button className="btn btn-primary btn-sm" type="button" onClick={() => onSaveBuild(result.build)}>
+                      儲存配裝
+                    </button>
+                    <button className="btn btn-ghost btn-sm" type="button" onClick={() => onShareBuild(result.build)}>
+                      分享配裝
+                    </button>
+                  </div>
                 </div>
                 <div className="completion-track"><i style={{ width: `${percent}%` }} /></div>
                 <div className="result-equipment-list">
@@ -259,7 +265,7 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
                       <img src={thumb(row.image, 96)} alt="" loading="lazy" />
                       <div className="result-equipment-info">
                         <strong>{row.name}</strong>
-                        <small>{row.meta}</small>
+                        {row.meta && <small>{row.meta}</small>}
                         <div className="result-equipment-skills">
                           {row.skills.length ? row.skills.map((skill) => <span className="chip skill" key={skill}>{skill}</span>) : <span className="chip muted">無技能</span>}
                         </div>
@@ -268,19 +274,11 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
                   ))}
                 </div>
                 <div className="result-targets">
-                  <div className="result-targets-title">目標技能完成度</div>
-                  <div className="result-target-grid">
-                    {targets.map((target) => {
-                      const achieved = Math.min(result.achieved[target.id] ?? 0, target.level);
-                      return (
-                        <div className="result-target" key={target.id}>
-                          <div><span>{skillName(target.id)}</span><b>{achieved}/{target.level}</b></div>
-                          <div className="target-segments">
-                            {Array.from({ length: target.level }, (_, segment) => <i className={segment < achieved ? "on" : ""} key={segment} />)}
-                          </div>
-                        </div>
-                      );
-                    })}
+                  <div className="result-targets-title">目前技能</div>
+                  <div className="result-actual-skills">
+                    {computeStats(data, result.build).skills.map((total) => (
+                      <span className="chip skill" key={total.skill.id}>{total.skill.name} Lv{Math.min(total.level, total.skill.max)}</span>
+                    ))}
                   </div>
                 </div>
               </article>
