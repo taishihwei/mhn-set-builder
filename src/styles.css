@@ -2038,3 +2038,65 @@ a {
     width: 100%;
   }
 }
+
+/* narrow-screen safeguards */
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 420px) {
+  .site-header {
+    padding-inline: 12px;
+  }
+
+  .brand,
+  .header-actions,
+  .modal-head {
+    min-width: 0;
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-text strong {
+    font-size: 15px;
+  }
+
+  .brand-text small {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .header-actions .btn {
+    min-height: 44px;
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+
+  .nav {
+    gap: 2px;
+  }
+
+  .nav button {
+    padding-inline: 12px;
+  }
+
+  .result-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modal-head h2 {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
