@@ -68,10 +68,14 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
   const selectWeapon = (id: string) => {
     const found = data.weapons.find((entry) => entry.id === id);
     if (!found) return;
-    onChange({
-      ...build,
-      weapon: { id, grade: found.grades[found.grades.length - 1].g, level: 1 },
-    });
+      onChange({
+        ...build,
+        weapon: {
+          id,
+          grade: found.grades[found.grades.length - 1].g,
+          level: found.grades[found.grades.length - 1].levels.length,
+        },
+      });
     setValidation("");
     setWeaponPickerOpen(false);
   };
@@ -84,7 +88,7 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
         key: "weapon",
         label: "武器",
         name: grade.name,
-        meta: `Lv${result.build.weapon.level}`,
+        meta: "",
         image: resultWeapon.image,
         skills: grade.skills.map(([id, level]) => `${skillName(id)} Lv${level}`),
       });
@@ -152,24 +156,9 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
                 <span className="chip">{data.weaponTypes.find((entry) => entry.id === weapon.type)?.name ?? weapon.type}</span>
                 {weaponElement && <span className="chip element" style={elementStyle(weaponElement.color)}>{weaponElement.name}</span>}
                 <strong>{weaponGrade.name}</strong>
-                <small>{weapon.seriesName}・G{weaponGrade.g}・技能 {weaponGrade.skills.length ? weaponGrade.skills.map(([id, level]) => `${skillName(id)} Lv${level}`).join("、") : "無"}</small>
               </div>
               <div className="search-weapon-controls">
-                <select
-                  aria-label="武器級別"
-                  value={build.weapon.grade}
-                  onChange={(event) => onChange({ ...build, weapon: { ...build.weapon!, grade: Number(event.target.value) } })}
-                >
-                  {weapon.grades.map((grade) => <option key={grade.g} value={grade.g}>G{grade.g}</option>)}
-                </select>
-                <select
-                  aria-label="武器強化等級"
-                  value={build.weapon.level}
-                  onChange={(event) => onChange({ ...build, weapon: { ...build.weapon!, level: Number(event.target.value) } })}
-                >
-                  {[1, 2, 3, 4, 5].map((level) => <option key={level} value={level}>Lv{level}</option>)}
-                </select>
-                <button className="btn btn-ghost btn-sm" type="button" onClick={() => setWeaponPickerOpen(true)}>更換武器</button>
+                <button className="btn btn-ghost btn-sm" type="button" onClick={() => onChange({ ...build, weapon: null })}>卸下武器</button>
               </div>
             </>
           ) : (
