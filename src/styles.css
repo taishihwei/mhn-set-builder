@@ -1566,12 +1566,35 @@ a {
 }
 
 @media (max-width: 720px) {
+  .skill-search {
+    padding: 14px;
+  }
   .section-heading,
   .search-options,
   .skill-search-toolbar,
   .result-topline {
     align-items: stretch;
     flex-direction: column;
+  }
+  .section-heading {
+    gap: 8px;
+  }
+  .search-count {
+    align-self: flex-start;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+  }
+  .search-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px;
+  }
+  .check-label {
+    min-height: 44px;
+    padding: 8px 7px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.025);
   }
   .search-note {
     line-height: 1.5;
@@ -1584,6 +1607,32 @@ a {
   }
   .result-topline .btn {
     align-self: flex-start;
+  }
+  .skill-search-list {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: 300px;
+    gap: 4px;
+    padding: 6px;
+  }
+  .skill-option {
+    min-height: 52px;
+    padding: 10px 9px;
+  }
+  .skill-option input {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .selected-skills {
+    gap: 7px;
+    padding: 2px 0;
+  }
+  .selected-skill {
+    min-height: 38px;
+    padding: 5px 7px 5px 9px;
+  }
+  .selected-skill select {
+    min-height: 30px;
   }
 }
 
@@ -1872,6 +1921,12 @@ a {
     align-items: flex-start;
   }
   .result-actions {
-    align-self: center;
+    width: 100%;
+    margin-left: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .result-actions .btn {
+    width: 100%;
   }
 }
