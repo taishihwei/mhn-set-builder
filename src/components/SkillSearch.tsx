@@ -115,15 +115,6 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
 
   return (
     <section className="skill-search panel">
-      <div className="section-heading">
-        <div>
-          <span className="eyebrow">BUILD SEARCH</span>
-          <h2>技能配裝搜尋</h2>
-          <p>選擇複數技能後，搜尋器會以技能達成比例找出 5 組最佳組合。</p>
-        </div>
-        <span className="search-count">已選 {targets.length} 項</span>
-      </div>
-
       <div className="search-options">
         <label className="check-label">
           <input
@@ -156,6 +147,9 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
                 <span className="chip">{data.weaponTypes.find((entry) => entry.id === weapon.type)?.name ?? weapon.type}</span>
                 {weaponElement && <span className="chip element" style={elementStyle(weaponElement.color)}>{weaponElement.name}</span>}
                 <strong>{weaponGrade.name}</strong>
+                <div className="weapon-skills search-weapon-skills">
+                  {weaponGrade.skills.map(([id, level]) => <span className="chip" key={id}>{skillName(id)} Lv{level}</span>)}
+                </div>
               </div>
               <div className="search-weapon-controls">
                 <button className="btn btn-ghost btn-sm" type="button" onClick={() => onChange({ ...build, weapon: null })}>卸下武器</button>
@@ -163,12 +157,17 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
             </>
           ) : (
             <>
-              <div className="search-weapon-empty">＋</div>
+              <button
+                className="search-weapon-empty"
+                type="button"
+                aria-label="選擇武器"
+                onClick={() => setWeaponPickerOpen(true)}
+              >
+                ＋
+              </button>
               <div>
                 <strong>請先選擇武器</strong>
-                <p>搜尋器會以這把武器的裝備技能計算完成率。</p>
               </div>
-              <button className="btn btn-primary btn-sm" type="button" onClick={() => setWeaponPickerOpen(true)}>選擇武器</button>
             </>
           )}
         </div>

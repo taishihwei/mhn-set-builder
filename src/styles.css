@@ -1707,6 +1707,15 @@ a {
 .search-weapon-empty {
   color: var(--danger);
   font-size: 26px;
+  padding: 0;
+  cursor: pointer;
+  appearance: none;
+}
+
+.search-weapon-empty:hover,
+.search-weapon-empty:focus-visible {
+  border-color: var(--danger);
+  background: rgba(224, 101, 69, 0.12);
 }
 
 .search-weapon-info {
@@ -1769,6 +1778,10 @@ a {
   .search-weapon-controls {
     width: 100%;
     justify-content: flex-start;
+  }
+  .search-weapon-empty {
+    min-width: 58px;
+    min-height: 58px;
   }
 }
 

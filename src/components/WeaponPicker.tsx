@@ -15,6 +15,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
   const [query, setQuery] = useState("");
   const [series, setSeries] = useState("ALL");
   const [element, setElement] = useState("ALL");
+  const skillName = (id: string) => data.skills.find((skill) => skill.id === id)?.name ?? id;
 
   const seriesOptions = useMemo(() => {
     const pool = type === "ALL" ? data.weapons : data.weapons.filter((weapon) => weapon.type === type);
@@ -81,6 +82,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
       <div className="pick-grid weapon-picker-grid">
         {results.map((weapon) => {
           const elementInfo = data.elements[weapon.element];
+          const highestGrade = weapon.grades[weapon.grades.length - 1];
           return (
             <button
               key={weapon.id}
@@ -94,6 +96,11 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
                   <span className="chip element" style={elementStyle(elementInfo.color)}>
                     {elementInfo.name}
                   </span>
+                  {highestGrade.skills.map(([id, level]) => (
+                    <span className="chip" key={id}>
+                      {skillName(id)} Lv{level}
+                    </span>
+                  ))}
                 </span>
               </span>
             </button>
