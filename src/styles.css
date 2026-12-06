@@ -1927,6 +1927,60 @@ a {
 }
 
 @media (max-width: 720px) {
+  .weapon-picker-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -2px 14px;
+    padding: 2px;
+    scrollbar-width: none;
+  }
+  .weapon-picker-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .weapon-picker-tabs button {
+    flex: 0 0 auto;
+    min-height: 46px;
+    padding: 8px 16px;
+  }
+  .weapon-picker-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .weapon-picker-filters .search-input,
+  .weapon-picker-filters select {
+    width: 100%;
+    max-width: none;
+    min-height: 48px;
+  }
+  .weapon-picker-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .weapon-picker-grid .pick-item {
+    min-height: 86px;
+    padding: 12px;
+    gap: 14px;
+  }
+  .weapon-picker-grid .pick-item img {
+    width: 64px;
+    height: 64px;
+  }
+  .weapon-picker-grid .pick-name {
+    font-size: 15px;
+  }
+  .weapon-picker-grid .pick-meta {
+    margin-top: 7px;
+  }
+}
+
+@media (min-width: 721px) {
+  .weapon-picker-grid .pick-item {
+    min-height: 82px;
+  }
+}
+
+@media (max-width: 720px) {
   .result-equipment-list,
   .result-target-grid {
     grid-template-columns: minmax(0, 1fr);

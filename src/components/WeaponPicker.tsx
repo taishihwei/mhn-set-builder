@@ -38,11 +38,9 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
     });
   }, [data.weapons, element, query, series, type]);
 
-  const typeName = (id: string) => data.weaponTypes.find((entry) => entry.id === id)?.name ?? id;
-
   return (
     <Modal title="選擇武器" onClose={onClose}>
-      <div className="tabs">
+      <div className="tabs weapon-picker-tabs">
         <button className={type === "ALL" ? "active" : ""} onClick={() => setType("ALL")}>
           全部
         </button>
@@ -53,7 +51,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
         ))}
       </div>
 
-      <div className="filters">
+      <div className="filters weapon-picker-filters">
         <input
           className="search-input"
           placeholder="搜尋武器或系列名稱…"
@@ -80,11 +78,9 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
 
       <div className="result-count">共 {results.length} 把武器</div>
 
-      <div className="pick-grid">
+      <div className="pick-grid weapon-picker-grid">
         {results.map((weapon) => {
           const elementInfo = data.elements[weapon.element];
-          const first = weapon.grades[0];
-          const last = weapon.grades[weapon.grades.length - 1];
           return (
             <button
               key={weapon.id}
@@ -95,16 +91,8 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
               <span style={{ minWidth: 0 }}>
                 <span className="pick-name">{weapon.name}</span>
                 <span className="pick-meta">
-                  <span>{typeName(weapon.type)}</span>
-                  <span>・</span>
-                  <span>{weapon.seriesName}</span>
-                </span>
-                <span className="pick-meta">
                   <span className="chip element" style={elementStyle(elementInfo.color)}>
                     {elementInfo.name}
-                  </span>
-                  <span className="chip muted">
-                    G{first.g}–G{last.g}
                   </span>
                 </span>
               </span>
