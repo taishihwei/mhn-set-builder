@@ -1412,6 +1412,16 @@ a {
   gap: 8px;
 }
 
+.search-actions {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.search-actions .btn {
+  white-space: nowrap;
+}
+
 .selected-skills {
   display: flex;
   flex-wrap: wrap;
@@ -1599,7 +1609,11 @@ a {
   .search-note {
     line-height: 1.5;
   }
-  .skill-search-toolbar .btn {
+  .search-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(88px, 0.36fr);
+  }
+  .search-actions .btn {
     width: 100%;
   }
   .result-topline > span {

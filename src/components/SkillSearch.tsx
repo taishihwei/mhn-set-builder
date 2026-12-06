@@ -54,6 +54,13 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
     }, 20);
   };
 
+  const clearSearch = () => {
+    setSelected({});
+    setQuery("");
+    setResults([]);
+    setValidation("");
+  };
+
   const skillName = (id: string) => data.skills.find((skill) => skill.id === id)?.name ?? id;
   const weapon = build.weapon ? data.weapons.find((entry) => entry.id === build.weapon?.id) ?? null : null;
   const weaponGrade = weapon && build.weapon ? weaponGradeOf(weapon, build.weapon.grade) : null;
@@ -186,9 +193,14 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
           placeholder="搜尋技能名稱…"
           aria-label="搜尋技能名稱"
         />
-        <button className="btn btn-primary" type="button" onClick={search} disabled={!targets.length || searching || (options.includeWeaponSkills && !build.weapon)}>
-          {searching ? "搜尋中…" : "搜尋最佳配裝"}
-        </button>
+        <div className="search-actions">
+          <button className="btn btn-primary" type="button" onClick={search} disabled={!targets.length || searching || (options.includeWeaponSkills && !build.weapon)}>
+            {searching ? "搜尋中…" : "搜尋最佳配裝"}
+          </button>
+          <button className="btn btn-ghost" type="button" onClick={clearSearch} disabled={!targets.length && !query && !results.length}>
+            清除
+          </button>
+        </div>
       </div>
 
       {options.includeWeaponSkills && !build.weapon && <p className="search-validation">請先選擇武器，才能搜尋包含武器技能的組合。</p>}
