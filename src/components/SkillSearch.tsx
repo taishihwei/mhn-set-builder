@@ -60,6 +60,7 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
     setOptions({ includeWeaponSkills: false, includeDrifts: false });
     setResults([]);
     setValidation("");
+    if (build.weapon) onChange({ ...build, weapon: null });
   };
 
   const skillName = (id: string) => data.skills.find((skill) => skill.id === id)?.name ?? id;
@@ -186,7 +187,12 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
           <button className="btn btn-primary" type="button" onClick={search} disabled={!targets.length || searching || (options.includeWeaponSkills && !build.weapon)}>
             {searching ? "搜尋中…" : "搜尋最佳配裝"}
           </button>
-          <button className="btn btn-ghost" type="button" onClick={clearSearch} disabled={!targets.length && !query && !results.length}>
+          <button
+            className="btn btn-ghost"
+            type="button"
+            onClick={clearSearch}
+            disabled={!targets.length && !query && !results.length && !options.includeWeaponSkills && !options.includeDrifts && !build.weapon}
+          >
             清除
           </button>
         </div>
