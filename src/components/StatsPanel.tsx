@@ -113,7 +113,9 @@ export default function StatsPanel({ data, stats, build, onName, onSave, onShare
         <div className="panel-body" style={{ display: "grid", gap: 8 }}>
           <input
             className="search-input"
+            type="text"
             inputMode="text"
+            enterKeyHint="done"
             placeholder="配裝名稱，例如：火屬性泛用"
             value={name}
             maxLength={24}

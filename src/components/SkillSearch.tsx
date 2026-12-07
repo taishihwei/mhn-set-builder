@@ -178,7 +178,9 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
       <div className="skill-search-toolbar">
         <input
           className="search-input"
+          type="search"
           inputMode="search"
+          enterKeyHint="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="搜尋技能名稱…"

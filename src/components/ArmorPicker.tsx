@@ -70,7 +70,9 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
       <div className="filters">
         <input
           className="search-input"
+          type="search"
           inputMode="search"
+          enterKeyHint="search"
           placeholder="搜尋防具或系列名稱…"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
