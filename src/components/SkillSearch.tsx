@@ -15,8 +15,9 @@ interface Props {
 
 export default function SkillSearch({ data, build, onChange, onSaveBuild, onShareBuild }: Props) {
   const [selected, setSelected] = useState<Record<string, number>>({});
+  const [lockedSkills, setLockedSkills] = useState<Set<string>>(new Set());
   const [query, setQuery] = useState("");
-  const [options, setOptions] = useState<SkillSearchOptions>({ includeWeaponSkills: false, includeDrifts: false });
+  const [options, setOptions] = useState<SkillSearchOptions>({ includeLockedSkills: true, includeWeaponSkills: false, includeDrifts: false });
   const [results, setResults] = useState<SkillSearchResult[]>([]);
   const [searching, setSearching] = useState(false);
   const [weaponPickerOpen, setWeaponPickerOpen] = useState(false);
@@ -26,13 +27,24 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
     () => data.skills.filter((skill) => skill.name.toLowerCase().includes(query.trim().toLowerCase())),
     [data.skills, query],
   );
-  const targets = Object.entries(selected).map(([id, level]) => ({ id, level } satisfies SkillSearchTarget));
+  const targets = Object.entries(selected).map(([id, level]) => ({
+    id,
+    level,
+    locked: options.includeLockedSkills && lockedSkills.has(id),
+  } satisfies SkillSearchTarget));
 
   const toggleSkill = (id: string, max: number) => {
+    const wasSelected = Boolean(selected[id]);
     setSelected((current) => {
       const next = { ...current };
       if (next[id]) delete next[id];
       else next[id] = max;
+      return next;
+    });
+    setLockedSkills((locked) => {
+      const next = new Set(locked);
+      if (wasSelected) next.delete(id);
+      else if (options.includeLockedSkills) next.add(id);
       return next;
     });
   };
@@ -56,8 +68,9 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
 
   const clearSearch = () => {
     setSelected({});
+    setLockedSkills(new Set());
     setQuery("");
-    setOptions({ includeWeaponSkills: false, includeDrifts: false });
+    setOptions({ includeLockedSkills: true, includeWeaponSkills: false, includeDrifts: false });
     setResults([]);
     setValidation("");
     if (build.weapon) onChange({ ...build, weapon: null });
@@ -118,6 +131,20 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
   return (
     <section className="skill-search panel">
       <div className="search-options">
+        <label className="check-label">
+          <input
+            type="checkbox"
+            checked={options.includeLockedSkills}
+            onChange={(event) => {
+              const includeLockedSkills = event.target.checked;
+              setOptions({ ...options, includeLockedSkills });
+              setLockedSkills(includeLockedSkills ? new Set(Object.keys(selected)) : new Set());
+              setValidation("");
+              setResults([]);
+            }}
+          />
+          <span>包含技能名稱鎖定</span>
+        </label>
         <label className="check-label">
           <input
             type="checkbox"
@@ -222,6 +249,25 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
                   ),
                 )}
               </select>
+              {options.includeLockedSkills && (
+                <button
+                  className={`skill-lock ${lockedSkills.has(target.id) ? "active" : ""}`}
+                  type="button"
+                  aria-pressed={lockedSkills.has(target.id)}
+                  aria-label={`${lockedSkills.has(target.id) ? "解除" : "鎖定"}${skillName(target.id)}`}
+                  onClick={() => {
+                    setLockedSkills((current) => {
+                      const next = new Set(current);
+                      if (next.has(target.id)) next.delete(target.id);
+                      else next.add(target.id);
+                      return next;
+                    });
+                    setResults([]);
+                  }}
+                >
+                  {lockedSkills.has(target.id) ? "已鎖定" : "鎖定"}
+                </button>
+              )}
               <button type="button" onClick={() => toggleSkill(target.id, target.level)} aria-label={`移除${skillName(target.id)}`}>
                 ×
               </button>
