@@ -2100,3 +2100,179 @@ body {
     white-space: nowrap;
   }
 }
+
+/* ---------------------------------------------------------------- mobile-first demo layer */
+
+:root {
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 0;
+}
+
+.app-shell {
+  min-height: 100svh;
+}
+
+.page {
+  padding-bottom: calc(48px + var(--safe-bottom));
+}
+
+.footer {
+  padding-bottom: calc(22px + var(--safe-bottom));
+}
+
+/* Mobile is the default: every major multi-column region starts as one column. */
+.builder-layout,
+.monster-detail,
+.weapon-card,
+.armor-grid,
+.pick-grid,
+.skill-search-list,
+.result-equipment-list,
+.result-target-grid {
+  min-width: 0;
+}
+
+.builder-layout,
+.monster-detail,
+.armor-grid,
+.pick-grid,
+.skill-search-list,
+.result-equipment-list,
+.result-target-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.weapon-card {
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+
+.skill-search-toolbar {
+  flex-direction: column;
+}
+
+.search-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.search-actions,
+.result-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .btn:hover,
+  .weapon-card:hover,
+  .armor-card:hover,
+  .monster-card:hover,
+  .pick-item:hover,
+  .nav button:hover {
+    transform: none;
+  }
+
+  .btn:active,
+  .pick-item:active,
+  .nav button:active {
+    transform: scale(0.98);
+  }
+
+  .btn:active,
+  .pick-item:active {
+    background: rgba(214, 178, 98, 0.14);
+  }
+}
+
+@media (min-width: 721px) {
+  .builder-layout {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+
+  .monster-detail {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .weapon-card {
+    grid-template-columns: 150px minmax(0, 1fr) auto;
+  }
+
+  .armor-grid {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+
+  .pick-grid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+
+  .skill-search-list {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+
+  .result-equipment-list,
+  .result-target-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-search-toolbar {
+    flex-direction: row;
+  }
+
+  .search-options {
+    display: flex;
+    grid-template-columns: none;
+  }
+
+  .search-actions,
+  .result-actions {
+    display: flex;
+    grid-template-columns: none;
+  }
+
+  .tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+@media (min-width: 1081px) {
+  .builder-layout {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+}

@@ -55,6 +55,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
       <div className="filters weapon-picker-filters">
         <input
           className="search-input"
+          inputMode="search"
           placeholder="搜尋武器或系列名稱…"
           value={query}
           onChange={(event) => setQuery(event.target.value)}

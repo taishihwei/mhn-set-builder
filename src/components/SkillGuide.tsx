@@ -57,6 +57,7 @@ export default function SkillGuide({ data }: Props) {
       <div className="filters">
         <input
           className="search-input"
+          inputMode="search"
           placeholder="搜尋技能名稱或效果，例如：攻擊力、會心率…"
           value={query}
           onChange={(event) => setQuery(event.target.value)}

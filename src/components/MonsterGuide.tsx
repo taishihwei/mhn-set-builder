@@ -32,6 +32,7 @@ export default function MonsterGuide({ data, onTarget }: Props) {
       <div className="filters">
         <input
           className="search-input"
+          inputMode="search"
           placeholder="搜尋魔物名稱…"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
