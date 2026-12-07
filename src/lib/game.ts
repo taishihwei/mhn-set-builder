@@ -256,16 +256,6 @@ function targetScore(totals: Record<string, number>, targets: SkillSearchTarget[
   return targets.reduce((sum, target) => sum + Math.min(target.level, totals[target.id] ?? 0), 0) / wanted;
 }
 
-function lockedScore(totals: Record<string, number>, targets: SkillSearchTarget[]) {
-  const locked = targets.filter((target) => target.locked);
-  if (!locked.length) return 1;
-  return locked.reduce((sum, target) => sum + Math.min(target.level, totals[target.id] ?? 0) / target.level, 0) / locked.length;
-}
-
-function rankingScore(totals: Record<string, number>, targets: SkillSearchTarget[]) {
-  return targetScore(totals, targets) + lockedScore(totals, targets) * 2;
-}
-
 function addSkillLevels(totals: Record<string, number>, skills: [string, number][]) {
   const next = { ...totals };
   skills.forEach(([id, level]) => {
@@ -335,7 +325,7 @@ export function optimizeSkillBuilds(
         });
       });
     });
-    expanded.sort((a, b) => rankingScore(b.totals, targets) - rankingScore(a.totals, targets));
+    expanded.sort((a, b) => targetScore(b.totals, targets) - targetScore(a.totals, targets));
     beam = expanded.slice(0, beamWidth);
   }
 
@@ -345,7 +335,7 @@ export function optimizeSkillBuilds(
       const grade = fixedWeapon ? weaponGradeOf(weapon, fixedWeapon.grade) : weapon.grades[weapon.grades.length - 1];
       return { weapon, grade, totals: addSkillLevels({}, grade.skills) };
     })
-    .sort((a, b) => rankingScore(b.totals, targets) - rankingScore(a.totals, targets))
+    .sort((a, b) => targetScore(b.totals, targets) - targetScore(a.totals, targets))
     .slice(0, 120);
   const results: SkillSearchResult[] = [];
 
@@ -373,10 +363,7 @@ export function optimizeSkillBuilds(
 
   const unique = new Map<string, SkillSearchResult>();
   results
-    .sort((a, b) => {
-      const lockedDifference = lockedScore(b.achieved, targets) - lockedScore(a.achieved, targets);
-      return lockedDifference || b.completion - a.completion;
-    })
+    .sort((a, b) => b.completion - a.completion)
     .forEach((result) => {
       const key = `${result.build.weapon?.id ?? "none"}|${PARTS.map((part) => result.build.armor[part]?.id).join(",")}|${PARTS.map((part) => result.build.armor[part]?.drifts.join(".")).join(",")}`;
       if (!unique.has(key)) unique.set(key, result);

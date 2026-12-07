@@ -154,11 +154,9 @@ export interface SavedBuild extends Build {
 export interface SkillSearchTarget {
   id: string;
   level: number;
-  locked?: boolean;
 }
 
 export interface SkillSearchOptions {
-  includeLockedSkills: boolean;
   includeWeaponSkills: boolean;
   includeDrifts: boolean;
 }

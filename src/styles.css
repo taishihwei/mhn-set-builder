@@ -1477,20 +1477,6 @@ a {
   padding: 0 2px;
 }
 
-.selected-skill .skill-lock {
-  min-height: 28px;
-  padding: 3px 7px;
-  border: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.selected-skill .skill-lock.active {
-  border-color: var(--gold);
-  color: var(--gold-bright);
-  background: rgba(214, 178, 98, 0.14);
-}
-
 .skill-search-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -1688,9 +1674,6 @@ a {
   .selected-skill {
     min-height: 38px;
     padding: 5px 7px 5px 9px;
-  }
-  .selected-skill .skill-lock {
-    min-height: 32px;
   }
   .selected-skill select {
     min-height: 30px;
