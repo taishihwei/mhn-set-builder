@@ -236,7 +236,7 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
             <input type="checkbox" checked={Boolean(selected[skill.id])} onChange={() => toggleSkill(skill.id, skill.max)} />
             <span>
               <strong>{skill.name}</strong>
-              <small>{skill.category}・最高 Lv{skill.max}</small>
+              <small>最高 Lv{skill.max}</small>
             </span>
           </label>
         ))}
