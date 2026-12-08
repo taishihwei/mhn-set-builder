@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { armorGradeOf, computeStats, optimizeSkillBuilds, PARTS, weaponGradeOf } from "../lib/game";
 import WeaponPicker from "./WeaponPicker";
-import ArmorPartIcon, { type ArmorPart } from "./ArmorPartIcon";
 import { elementStyle, thumb } from "../lib/ui";
 import type { Build, GameData, SkillSearchOptions, SkillSearchResult, SkillSearchTarget } from "../types";
 
@@ -14,11 +13,26 @@ interface Props {
   onShareBuild: (build: Build) => void;
 }
 
-type ResultPart = "weapon" | ArmorPart;
+type ResultPart = "weapon" | "HEAD" | "CHEST" | "ARMS" | "TORSO" | "LEGS";
 
-function WeaponPartIcon() {
+function ResultPartIcon({ part }: { part: ResultPart }) {
   const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  return <svg viewBox="0 0 32 32" aria-hidden="true"><path {...common} d="M8 24 23 9M18 8l6 6M7 25l3-1-2-2-1 3Z" /></svg>;
+  if (part === "weapon") {
+    return <svg viewBox="0 0 32 32" aria-hidden="true"><path {...common} d="M8 24 23 9M18 8l6 6M7 25l3-1-2-2-1 3Z" /></svg>;
+  }
+  if (part === "HEAD") {
+    return <svg viewBox="0 0 32 32" aria-hidden="true"><path {...common} d="M8 23v-8a8 8 0 0 1 16 0v8M8 18h16M12 13v5M20 13v5M7 23h18" /></svg>;
+  }
+  if (part === "CHEST") {
+    return <svg viewBox="0 0 32 32" aria-hidden="true"><path {...common} d="m11 8 5 3 5-3 4 4-2 5v8H9v-8l-2-5 4-4ZM16 11v14M10 17h12" /></svg>;
+  }
+  if (part === "ARMS") {
+    return <svg viewBox="0 0 32 32" aria-hidden="true"><path {...common} d="M11 9 7 12l3 8 3-1-1-5 2-2M21 9l4 3-3 8-3-1 1-5-2-2M12 21l-1 4h4l1-4 1 4h4l-1-4" /></svg>;
+  }
+  if (part === "TORSO") {
+    return <svg viewBox="0 0 32 32" aria-hidden="true"><path {...common} d="M7 11h18l-2 13H9L7 11ZM8 15h16M10 19h12M12 11V8h8v3" /></svg>;
+  }
+  return <svg viewBox="0 0 32 32" aria-hidden="true"><path {...common} d="M10 7h5v11l-2 4 4 2v3H7v-3l3-3V7ZM17 7h5v11l-2 4 4 2v3h-10v-3l3-3V7ZM9 7h7M16 7h7" /></svg>;
 }
 
 function ResultActionIcon({ action }: { action: "save" | "share" }) {
@@ -315,7 +329,7 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
                   {equipmentRows(result).map((row) => (
                     <div className="result-equipment" key={row.key}>
                       <span className="result-equipment-label" aria-label={row.label} title={row.label}>
-                        {row.part === "weapon" ? <WeaponPartIcon /> : <ArmorPartIcon part={row.part} label={row.label} />}
+                        <ResultPartIcon part={row.part} />
                       </span>
                       <span className="result-equipment-monster" title={row.monsterName}>
                         <img src={thumb(row.monsterIcon, 96)} alt={row.monsterName} loading="lazy" />
