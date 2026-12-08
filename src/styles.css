@@ -1863,7 +1863,7 @@ a {
 
 .result-equipment {
   display: grid;
-  grid-template-columns: 42px 48px minmax(0, 1fr);
+  grid-template-columns: 38px 56px minmax(0, 1fr);
   align-items: center;
   gap: 8px;
   min-width: 0;
@@ -1873,13 +1873,32 @@ a {
 }
 
 .result-equipment-label {
-  color: var(--gold);
-  font-size: 11px;
-  writing-mode: vertical-rl;
-  text-align: center;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 42px;
+  color: #ef6660;
+  border: 1px solid rgba(239, 102, 96, 0.82);
+  background: linear-gradient(145deg, rgba(239, 102, 96, 0.17), rgba(45, 8, 10, 0.2));
 }
 
-.result-equipment img {
+.result-equipment-label svg {
+  width: 26px;
+  height: 26px;
+}
+
+.result-equipment-monster {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  overflow: hidden;
+  border: 1px solid rgba(113, 194, 112, 0.84);
+  border-radius: 4px;
+  background: linear-gradient(145deg, rgba(113, 194, 112, 0.2), rgba(8, 35, 15, 0.28));
+}
+
+.result-equipment-monster img {
   width: 48px;
   height: 48px;
   object-fit: contain;
