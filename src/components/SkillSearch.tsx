@@ -16,6 +16,7 @@ interface Props {
 export default function SkillSearch({ data, build, onChange, onSaveBuild, onShareBuild }: Props) {
   const [selected, setSelected] = useState<Record<string, number>>({});
   const [query, setQuery] = useState("");
+  const [skillListOpen, setSkillListOpen] = useState(false);
   const [options, setOptions] = useState<SkillSearchOptions>({ includeWeaponSkills: false, includeDrifts: false });
   const [results, setResults] = useState<SkillSearchResult[]>([]);
   const [searching, setSearching] = useState(false);
@@ -175,6 +176,14 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
         </div>
       )}
 
+      <div
+        className={`skill-picker ${skillListOpen ? "is-open" : ""}`}
+        onFocusCapture={() => setSkillListOpen(true)}
+        onBlurCapture={(event) => {
+          const next = event.relatedTarget;
+          if (!(next instanceof Node) || !event.currentTarget.contains(next)) setSkillListOpen(false);
+        }}
+      >
       <div className="skill-search-toolbar">
         <input
           className="search-input"
@@ -240,6 +249,7 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
             </span>
           </label>
         ))}
+      </div>
       </div>
 
       {results.length > 0 && (

@@ -1433,6 +1433,14 @@ a {
   gap: 8px;
 }
 
+.skill-picker .skill-search-list {
+  display: none;
+}
+
+.skill-picker.is-open .skill-search-list {
+  display: grid;
+}
+
 .search-actions {
   display: flex;
   gap: 8px;
