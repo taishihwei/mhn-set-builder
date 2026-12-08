@@ -26,6 +26,7 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
     () => data.skills.filter((skill) => skill.name.toLowerCase().includes(query.trim().toLowerCase())),
     [data.skills, query],
   );
+  const hasSkillQuery = query.trim().length > 0;
   const targets = Object.entries(selected).map(([id, level]) => ({ id, level } satisfies SkillSearchTarget));
 
   const toggleSkill = (id: string, max: number) => {
@@ -117,6 +118,69 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
 
   return (
     <section className="skill-search panel">
+      <div className="skill-query">
+        <input
+          className="search-input"
+          type="search"
+          inputMode="search"
+          enterKeyHint="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="搜尋技能名稱…"
+          aria-label="搜尋技能名稱"
+        />
+      </div>
+
+      {options.includeWeaponSkills && !build.weapon && <p className="search-validation">請先選擇武器，才能搜尋包含武器技能的組合。</p>}
+      {validation && <p className="search-validation">{validation}</p>}
+
+      {targets.length > 0 && (
+        <div className="selected-skills">
+          {targets.map((target) => (
+            <span className="selected-skill" key={target.id}>
+              {skillName(target.id)}
+              <select
+                value={target.level}
+                aria-label={`${skillName(target.id)}目標等級`}
+                onChange={(event) => setSelected({ ...selected, [target.id]: Number(event.target.value) })}
+              >
+                {Array.from({ length: data.skills.find((skill) => skill.id === target.id)?.max ?? target.level }, (_, i) => i + 1).map(
+                  (level) => (
+                    <option key={level} value={level}>
+                      Lv{level}
+                    </option>
+                  ),
+                )}
+              </select>
+              <button type="button" onClick={() => toggleSkill(target.id, target.level)} aria-label={`移除${skillName(target.id)}`}>
+                ×
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+
+      {hasSkillQuery && (
+        <>
+          <div className="result-count skill-result-count">符合 {skills.length} 項技能</div>
+          {skills.length > 0 ? (
+            <div className="skill-search-list">
+              {skills.map((skill) => (
+                <label className={`skill-option ${selected[skill.id] ? "selected" : ""}`} key={skill.id}>
+                  <input type="checkbox" checked={Boolean(selected[skill.id])} onChange={() => toggleSkill(skill.id, skill.max)} />
+                  <span>
+                    <strong>{skill.name}</strong>
+                    <small>最高 Lv{skill.max}</small>
+                  </span>
+                </label>
+              ))}
+            </div>
+          ) : (
+            <div className="empty-hint skill-empty-hint">找不到符合「{query}」的技能</div>
+          )}
+        </>
+      )}
+
       <div className="search-options">
         <label className="check-label">
           <input
@@ -175,17 +239,7 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
         </div>
       )}
 
-      <div className="skill-search-toolbar">
-        <input
-          className="search-input"
-          type="search"
-          inputMode="search"
-          enterKeyHint="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="搜尋技能名稱…"
-          aria-label="搜尋技能名稱"
-        />
+      <div className="skill-search-toolbar skill-search-actions">
         <div className="search-actions">
           <button className="btn btn-primary" type="button" onClick={search} disabled={!targets.length || searching || (options.includeWeaponSkills && !build.weapon)}>
             {searching ? "搜尋中…" : "搜尋最佳配裝"}
@@ -203,44 +257,6 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
 
       {options.includeWeaponSkills && !build.weapon && <p className="search-validation">請先選擇武器，才能搜尋包含武器技能的組合。</p>}
       {validation && <p className="search-validation">{validation}</p>}
-
-      {targets.length > 0 && (
-        <div className="selected-skills">
-          {targets.map((target) => (
-            <span className="selected-skill" key={target.id}>
-              {skillName(target.id)}
-              <select
-                value={target.level}
-                aria-label={`${skillName(target.id)}目標等級`}
-                onChange={(event) => setSelected({ ...selected, [target.id]: Number(event.target.value) })}
-              >
-                {Array.from({ length: data.skills.find((skill) => skill.id === target.id)?.max ?? target.level }, (_, i) => i + 1).map(
-                  (level) => (
-                    <option key={level} value={level}>
-                      Lv{level}
-                    </option>
-                  ),
-                )}
-              </select>
-              <button type="button" onClick={() => toggleSkill(target.id, target.level)} aria-label={`移除${skillName(target.id)}`}>
-                ×
-              </button>
-            </span>
-          ))}
-        </div>
-      )}
-
-      <div className="skill-search-list">
-        {skills.map((skill) => (
-          <label className={`skill-option ${selected[skill.id] ? "selected" : ""}`} key={skill.id}>
-            <input type="checkbox" checked={Boolean(selected[skill.id])} onChange={() => toggleSkill(skill.id, skill.max)} />
-            <span>
-              <strong>{skill.name}</strong>
-              <small>最高 Lv{skill.max}</small>
-            </span>
-          </label>
-        ))}
-      </div>
 
       {results.length > 0 && (
         <div className="search-results">

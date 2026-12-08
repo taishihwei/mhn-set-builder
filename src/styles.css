@@ -1433,6 +1433,19 @@ a {
   gap: 8px;
 }
 
+.skill-query .search-input {
+  width: 100%;
+  min-width: 0;
+}
+
+.skill-search-actions {
+  margin-top: 12px;
+}
+
+.skill-result-count {
+  margin-top: 10px;
+}
+
 .search-actions {
   display: flex;
   gap: 8px;
