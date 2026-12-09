@@ -41,7 +41,7 @@ function ResultPartIcon({ part }: { part: ResultPart }) {
 export default function SkillSearch({ data, build, onChange }: Props) {
   const [selected, setSelected] = useState<Record<string, number>>({});
   const [query, setQuery] = useState("");
-  const [options, setOptions] = useState<SkillSearchOptions>({ includeWeaponSkills: false, includeDrifts: false });
+  const [options, setOptions] = useState<SkillSearchOptions>({ includeWeaponSkills: false, includeDrifts: true });
   const [results, setResults] = useState<SkillSearchResult[]>([]);
   const [searching, setSearching] = useState(false);
   const [weaponPickerOpen, setWeaponPickerOpen] = useState(false);
@@ -84,7 +84,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
   const clearSearch = () => {
     setSelected({});
     setQuery("");
-    setOptions({ includeWeaponSkills: false, includeDrifts: false });
+    setOptions({ includeWeaponSkills: false, includeDrifts: true });
     setResults([]);
     setValidation("");
     if (build.weapon) onChange({ ...build, weapon: null });
