@@ -5,16 +5,18 @@ import MonsterGuide from "./components/MonsterGuide";
 import SkillGuide from "./components/SkillGuide";
 import AboutView from "./components/AboutView";
 import SavedDrawer from "./components/SavedDrawer";
-import { buildFromLocation, emptyBuild, encodeBuild, loadGameData, loadSavedBuilds, persistSavedBuilds } from "./lib/game";
-import type { Build, GameData, SavedBuild } from "./types";
+import { emptyBuild, encodeBuild, loadGameData, loadSavedBuilds, persistSavedBuilds, sharedBuildFromLocation } from "./lib/game";
+import type { Build, BuildShareSearch, GameData, SavedBuild, ShareResult } from "./types";
 
 export type View = "builder" | "monsters" | "skills" | "about";
 
 export default function App() {
+  const [initialShared] = useState(() => sharedBuildFromLocation());
   const [data, setData] = useState<GameData | null>(null);
   const [error, setError] = useState("");
   const [view, setView] = useState<View>("builder");
-  const [build, setBuild] = useState<Build>(() => buildFromLocation() ?? emptyBuild());
+  const [build, setBuild] = useState<Build>(() => initialShared?.build ?? emptyBuild());
+  const [sharedSearch, setSharedSearch] = useState<BuildShareSearch | null>(() => initialShared?.search ?? null);
   const [saved, setSaved] = useState<SavedBuild[]>(() => loadSavedBuilds());
   const [savedOpen, setSavedOpen] = useState(false);
   const [toast, setToast] = useState("");
@@ -34,15 +36,16 @@ export default function App() {
 
   // Keep the URL in sync so a build can be shared simply by copying the link.
   useEffect(() => {
-    const hash = build.weapon || Object.values(build.armor).some(Boolean) ? `#b=${encodeBuild(build)}` : "";
+    const hash = build.weapon || Object.values(build.armor).some(Boolean) ? `#b=${encodeBuild(build, sharedSearch ?? undefined)}` : "";
     window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${hash}`);
-  }, [build]);
+  }, [build, sharedSearch]);
 
   useEffect(() => {
     const onHashChange = () => {
-      const shared = buildFromLocation();
+      const shared = sharedBuildFromLocation();
       if (shared) {
-        setBuild(shared);
+        setBuild(shared.build);
+        setSharedSearch(shared.search);
         setView("builder");
         notify("已載入分享的配裝");
       }
@@ -82,13 +85,34 @@ export default function App() {
     saveBuild(resultBuild.name || "搜尋結果配裝", resultBuild);
   }, [saveBuild]);
 
-  const shareBuild = useCallback(async (sourceBuild: Build = build) => {
-    const url = `${window.location.origin}${window.location.pathname}#b=${encodeBuild(sourceBuild)}`;
+  const shareBuild = useCallback(async (sourceBuild: Build = build, search?: BuildShareSearch): Promise<ShareResult> => {
+    const url = `${window.location.origin}${window.location.pathname}#b=${encodeBuild(sourceBuild, search)}`;
+    const shareData = {
+      title: "MHN 配裝模擬器",
+      text: "分享一套 Monster Hunter Now 配裝",
+      url,
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        setSharedSearch(search ?? null);
+        notify("分享面板已完成");
+        return "shared";
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return "cancelled";
+      }
+    }
     try {
       await navigator.clipboard.writeText(url);
+      setSharedSearch(search ?? null);
       notify("分享連結已複製");
+      return "shared";
     } catch {
-      window.prompt("複製此連結分享配裝", url);
+      const copied = window.prompt("複製此連結分享配裝", url);
+      if (copied === null) return "cancelled";
+      setSharedSearch(search ?? null);
+      notify("請使用視窗中的連結分享配裝");
+      return "shared";
     }
   }, [build, notify]);
 
@@ -132,6 +156,7 @@ export default function App() {
           <Builder
             data={data}
             build={build}
+            sharedSearch={sharedSearch}
             onChange={setBuild}
             onSaveBuild={saveSearchResult}
             onShareBuild={shareBuild}

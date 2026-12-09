@@ -161,6 +161,13 @@ export interface SkillSearchOptions {
   includeDrifts: boolean;
 }
 
+export interface BuildShareSearch {
+  targets: SkillSearchTarget[];
+  options: SkillSearchOptions;
+}
+
+export type ShareResult = "shared" | "cancelled";
+
 export interface SkillSearchResult {
   build: Build;
   completion: number;

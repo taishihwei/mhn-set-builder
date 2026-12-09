@@ -1868,6 +1868,10 @@ a {
   height: 20px;
 }
 
+.result-icon-button.shared {
+  color: #9ee6ae;
+}
+
 .result-equipment-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

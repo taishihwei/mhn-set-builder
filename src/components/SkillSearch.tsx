@@ -1,16 +1,17 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { armorGradeOf, computeStats, optimizeSkillBuilds, PARTS, weaponGradeOf } from "../lib/game";
 import WeaponPicker from "./WeaponPicker";
 import { elementStyle, thumb } from "../lib/ui";
-import type { Build, GameData, SkillSearchOptions, SkillSearchResult, SkillSearchTarget } from "../types";
+import type { Build, BuildShareSearch, GameData, SkillSearchOptions, SkillSearchResult, SkillSearchTarget, ShareResult } from "../types";
 
 interface Props {
   data: GameData;
   build: Build;
+  sharedSearch: BuildShareSearch | null;
   onApply: (build: Build) => void;
   onChange: (build: Build) => void;
   onSaveBuild: (build: Build) => void;
-  onShareBuild: (build: Build) => void;
+  onShareBuild: (build: Build, search: BuildShareSearch) => Promise<ShareResult>;
 }
 
 type ResultPart = "weapon" | "HEAD" | "CHEST" | "ARMS" | "TORSO" | "LEGS";
@@ -40,21 +41,33 @@ function ResultPartIcon({ part }: { part: ResultPart }) {
   return <img src={`${import.meta.env.BASE_URL}assets/armor-parts/${iconName}.svg`} alt={armorPartLabels[part]} />;
 }
 
-function ResultActionIcon({ action }: { action: "save" | "share" }) {
+function ResultActionIcon({ action }: { action: "save" | "share" | "shared" }) {
   if (action === "save") {
     return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11.5L19 7v13H5v-15.5Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /><path d="M8 4.5v5h7v-5M8 20v-5h8v5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>;
+  }
+  if (action === "shared") {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
   }
   return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="6" cy="12" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="18" cy="18.5" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="m8 11 7.8-4.2M8 13l7.8 4.2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>;
 }
 
-export default function SkillSearch({ data, build, onChange, onSaveBuild, onShareBuild }: Props) {
-  const [selected, setSelected] = useState<Record<string, number>>({});
+export default function SkillSearch({ data, build, sharedSearch, onChange, onSaveBuild, onShareBuild }: Props) {
+  const [selected, setSelected] = useState<Record<string, number>>(() => Object.fromEntries(sharedSearch?.targets.map((target) => [target.id, target.level]) ?? []));
   const [query, setQuery] = useState("");
-  const [options, setOptions] = useState<SkillSearchOptions>({ includeWeaponSkills: false, includeDrifts: false });
+  const [options, setOptions] = useState<SkillSearchOptions>(() => sharedSearch?.options ?? { includeWeaponSkills: false, includeDrifts: false });
   const [results, setResults] = useState<SkillSearchResult[]>([]);
   const [searching, setSearching] = useState(false);
   const [weaponPickerOpen, setWeaponPickerOpen] = useState(false);
   const [validation, setValidation] = useState("");
+  const [sharedResultKey, setSharedResultKey] = useState("");
+  const shareTimer = useRef<number>();
+
+  useEffect(() => {
+    setSelected(Object.fromEntries(sharedSearch?.targets.map((target) => [target.id, target.level]) ?? []));
+    setOptions(sharedSearch?.options ?? { includeWeaponSkills: false, includeDrifts: false });
+    setQuery("");
+    setResults([]);
+  }, [sharedSearch]);
 
   const skills = useMemo(
     () => data.skills.filter((skill) => skill.name.toLowerCase().includes(query.trim().toLowerCase())),
@@ -97,6 +110,14 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
     setResults([]);
     setValidation("");
     if (build.weapon) onChange({ ...build, weapon: null });
+  };
+
+  const shareResult = async (resultBuild: Build, resultKey: string) => {
+    const result = await onShareBuild(resultBuild, { targets, options });
+    if (result !== "shared") return;
+    setSharedResultKey(resultKey);
+    window.clearTimeout(shareTimer.current);
+    shareTimer.current = window.setTimeout(() => setSharedResultKey(""), 1600);
   };
 
   const skillName = (id: string) => data.skills.find((skill) => skill.id === id)?.name ?? id;
@@ -325,8 +346,8 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
                     <button className="btn btn-primary btn-sm result-icon-button" type="button" aria-label="儲存配裝" title="儲存配裝" onClick={() => onSaveBuild(result.build)}>
                       <ResultActionIcon action="save" />
                     </button>
-                    <button className="btn btn-ghost btn-sm result-icon-button" type="button" aria-label="分享配裝" title="分享配裝" onClick={() => onShareBuild(result.build)}>
-                      <ResultActionIcon action="share" />
+                    <button className={`btn btn-ghost btn-sm result-icon-button ${sharedResultKey === `${index}-${result.completion}` ? "shared" : ""}`} type="button" aria-label="分享配裝" title="分享配裝" onClick={() => void shareResult(result.build, `${index}-${result.completion}`)}>
+                      <ResultActionIcon action={sharedResultKey === `${index}-${result.completion}` ? "shared" : "share"} />
                     </button>
                   </div>
                 </div>
