@@ -4,9 +4,8 @@ import Builder from "./components/Builder";
 import MonsterGuide from "./components/MonsterGuide";
 import SkillGuide from "./components/SkillGuide";
 import AboutView from "./components/AboutView";
-import SavedDrawer from "./components/SavedDrawer";
-import { buildFromLocation, emptyBuild, encodeBuild, loadGameData, loadSavedBuilds, persistSavedBuilds } from "./lib/game";
-import type { Build, GameData, SavedBuild } from "./types";
+import { buildFromLocation, emptyBuild, encodeBuild, loadGameData } from "./lib/game";
+import type { Build, GameData } from "./types";
 
 export type View = "builder" | "monsters" | "skills" | "about";
 
@@ -15,8 +14,6 @@ export default function App() {
   const [error, setError] = useState("");
   const [view, setView] = useState<View>("builder");
   const [build, setBuild] = useState<Build>(() => buildFromLocation() ?? emptyBuild());
-  const [saved, setSaved] = useState<SavedBuild[]>(() => loadSavedBuilds());
-  const [savedOpen, setSavedOpen] = useState(false);
   const [toast, setToast] = useState("");
   const toastTimer = useRef<number>();
 
@@ -51,47 +48,6 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, [notify]);
 
-  const saveBuild = useCallback(
-    (name: string, sourceBuild: Build = build) => {
-      const trimmed = name.trim() || "未命名配裝";
-      const entry: SavedBuild = {
-        ...sourceBuild,
-        name: trimmed,
-        savedId: `${Date.now()}`,
-        updatedAt: Date.now(),
-      };
-      const next = [entry, ...saved.filter((item) => item.name !== trimmed)].slice(0, 50);
-      setSaved(next);
-      persistSavedBuilds(next);
-      if (sourceBuild === build) setBuild((current) => ({ ...current, name: trimmed }));
-      notify(`已儲存「${trimmed}」`);
-    },
-    [build, notify, saved],
-  );
-
-  const deleteBuild = useCallback(
-    (savedId: string) => {
-      const next = saved.filter((item) => item.savedId !== savedId);
-      setSaved(next);
-      persistSavedBuilds(next);
-    },
-    [saved],
-  );
-
-  const saveSearchResult = useCallback((resultBuild: Build) => {
-    saveBuild(resultBuild.name || "搜尋結果配裝", resultBuild);
-  }, [saveBuild]);
-
-  const shareBuild = useCallback(async (sourceBuild: Build = build) => {
-    const url = `${window.location.origin}${window.location.pathname}#b=${encodeBuild(sourceBuild)}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      notify("分享連結已複製");
-    } catch {
-      window.prompt("複製此連結分享配裝", url);
-    }
-  }, [build, notify]);
-
   const counts = useMemo(() => data?.meta.counts, [data]);
 
   if (error) {
@@ -123,8 +79,6 @@ export default function App() {
       <Header
         view={view}
         onChange={setView}
-        savedCount={saved.length}
-        onOpenSaved={() => setSavedOpen(true)}
       />
 
       <main className="page">
@@ -133,8 +87,6 @@ export default function App() {
             data={data}
             build={build}
             onChange={setBuild}
-            onSaveBuild={saveSearchResult}
-            onShareBuild={shareBuild}
           />
         )}
         {view === "monsters" && (
@@ -155,26 +107,6 @@ export default function App() {
         <div>MHN 配裝模擬器・非官方工具，資料整理自 Monster Hunter Now 官方繁中網站（monsterhunternow.com/zh）。</div>
         <div>Monster Hunter Now 為 Capcom／Niantic 商標，本站與其無隸屬關係。</div>
       </footer>
-
-      {savedOpen && (
-        <SavedDrawer
-          data={data}
-          builds={saved}
-          onClose={() => setSavedOpen(false)}
-          onLoad={(entry: SavedBuild) => {
-            setBuild({
-              name: entry.name,
-              weapon: entry.weapon,
-              armor: entry.armor,
-              target: entry.target,
-            });
-            setView("builder");
-            setSavedOpen(false);
-            notify(`已載入「${entry.name}」`);
-          }}
-          onDelete={deleteBuild}
-        />
-      )}
 
       {toast && <div className="toast">{toast}</div>}
     </div>

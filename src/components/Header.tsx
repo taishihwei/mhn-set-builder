@@ -10,11 +10,9 @@ const NAV: { id: View; label: string }[] = [
 interface Props {
   view: View;
   onChange: (view: View) => void;
-  savedCount: number;
-  onOpenSaved: () => void;
 }
 
-export default function Header({ view, onChange, savedCount, onOpenSaved }: Props) {
+export default function Header({ view, onChange }: Props) {
   return (
     <header className="site-header">
       <button className="brand" onClick={() => onChange("builder")} aria-label="回到配裝模擬">
@@ -39,11 +37,6 @@ export default function Header({ view, onChange, savedCount, onOpenSaved }: Prop
         ))}
       </nav>
 
-      <div className="header-actions">
-        <button className="btn btn-sm" onClick={onOpenSaved}>
-          我的配裝{savedCount > 0 ? `（${savedCount}）` : ""}
-        </button>
-      </div>
     </header>
   );
 }

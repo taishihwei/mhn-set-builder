@@ -5,11 +5,9 @@ interface Props {
   data: GameData;
   build: Build;
   onChange: (build: Build) => void;
-  onSaveBuild: (build: Build) => void;
-  onShareBuild: (build: Build) => void;
 }
 
-export default function Builder({ data, build, onChange, onSaveBuild, onShareBuild }: Props) {
+export default function Builder({ data, build, onChange }: Props) {
   return (
     <div>
       <div className="page-intro">
@@ -22,8 +20,6 @@ export default function Builder({ data, build, onChange, onSaveBuild, onShareBui
         build={build}
         onApply={onChange}
         onChange={onChange}
-        onSaveBuild={onSaveBuild}
-        onShareBuild={onShareBuild}
       />
 
     </div>

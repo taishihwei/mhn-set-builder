@@ -9,8 +9,6 @@ interface Props {
   build: Build;
   onApply: (build: Build) => void;
   onChange: (build: Build) => void;
-  onSaveBuild: (build: Build) => void;
-  onShareBuild: (build: Build) => void;
 }
 
 type ResultPart = "weapon" | "HEAD" | "CHEST" | "ARMS" | "TORSO" | "LEGS";
@@ -40,14 +38,7 @@ function ResultPartIcon({ part }: { part: ResultPart }) {
   return <img src={`${import.meta.env.BASE_URL}assets/armor-parts/${iconName}.svg`} alt={armorPartLabels[part]} />;
 }
 
-function ResultActionIcon({ action }: { action: "save" | "share" }) {
-  if (action === "save") {
-    return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11.5L19 7v13H5v-15.5Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /><path d="M8 4.5v5h7v-5M8 20v-5h8v5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>;
-  }
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="6" cy="12" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="18" cy="18.5" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="m8 11 7.8-4.2M8 13l7.8 4.2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>;
-}
-
-export default function SkillSearch({ data, build, onChange, onSaveBuild, onShareBuild }: Props) {
+export default function SkillSearch({ data, build, onChange }: Props) {
   const [selected, setSelected] = useState<Record<string, number>>({});
   const [query, setQuery] = useState("");
   const [options, setOptions] = useState<SkillSearchOptions>({ includeWeaponSkills: false, includeDrifts: false });
@@ -320,14 +311,6 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
                   <div>
                     <strong className="result-percent">{percent}%</strong>
                     <span className="result-percent-label">完成率</span>
-                  </div>
-                  <div className="result-actions">
-                    <button className="btn btn-primary btn-sm result-icon-button" type="button" aria-label="儲存配裝" title="儲存配裝" onClick={() => onSaveBuild(result.build)}>
-                      <ResultActionIcon action="save" />
-                    </button>
-                    <button className="btn btn-ghost btn-sm result-icon-button" type="button" aria-label="分享配裝" title="分享配裝" onClick={() => onShareBuild(result.build)}>
-                      <ResultActionIcon action="share" />
-                    </button>
                   </div>
                 </div>
                 <div className="completion-track"><i style={{ width: `${percent}%` }} /></div>
