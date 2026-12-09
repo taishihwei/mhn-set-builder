@@ -2,7 +2,6 @@ import type {
   ArmorPiece,
   ArmorSelection,
   Build,
-  BuildShareSearch,
   GameData,
   Monster,
   SavedBuild,
@@ -159,14 +158,9 @@ type PackedBuild = {
   w?: [string, number, number];
   a?: Record<string, [string, number, number, string[]] | null>;
   t?: string;
-  s?: {
-    t?: [string, number][];
-    w?: boolean;
-    d?: boolean;
-  };
 };
 
-export function packBuild(build: Build, search?: BuildShareSearch): PackedBuild {
+export function packBuild(build: Build): PackedBuild {
   const packed: PackedBuild = {};
   if (build.name) packed.n = build.name;
   if (build.weapon) packed.w = [build.weapon.id, build.weapon.grade, build.weapon.level];
@@ -177,13 +171,6 @@ export function packBuild(build: Build, search?: BuildShareSearch): PackedBuild 
     armor[part] = entry ? [entry.id, entry.grade, entry.level, entry.drifts] : null;
   });
   packed.a = armor;
-  if (search) {
-    packed.s = {
-      t: search.targets.map((target) => [target.id, target.level]),
-      w: search.options.includeWeaponSkills,
-      d: search.options.includeDrifts,
-    };
-  }
   return packed;
 }
 
@@ -201,8 +188,8 @@ export function unpackBuild(packed: PackedBuild): Build {
   return build;
 }
 
-export function encodeBuild(build: Build, search?: BuildShareSearch): string {
-  const json = JSON.stringify(packBuild(build, search));
+export function encodeBuild(build: Build): string {
+  const json = JSON.stringify(packBuild(build));
   const bytes = new TextEncoder().encode(json);
   let binary = "";
   bytes.forEach((byte) => (binary += String.fromCharCode(byte)));
@@ -211,44 +198,19 @@ export function encodeBuild(build: Build, search?: BuildShareSearch): string {
 
 export function decodeBuild(code: string): Build | null {
   try {
-    return unpackBuild(decodePacked(code));
-  } catch {
-    return null;
-  }
-}
-
-function decodePacked(code: string): PackedBuild {
-  const base64 = code.replace(/-/g, "+").replace(/_/g, "/");
-  const binary = atob(base64);
-  const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
-  const json = new TextDecoder().decode(bytes);
-  return JSON.parse(json) as PackedBuild;
-}
-
-export function sharedBuildFromLocation(): { build: Build; search: BuildShareSearch | null } | null {
-  const match = window.location.hash.match(/^#b=(.+)$/);
-  if (!match) return null;
-  try {
-    const packed = decodePacked(match[1]);
-    const search = packed.s
-      ? {
-          targets: (packed.s.t ?? [])
-            .filter(([id, level]) => typeof id === "string" && Number.isFinite(level))
-            .map(([id, level]) => ({ id, level })),
-          options: {
-            includeWeaponSkills: Boolean(packed.s.w),
-            includeDrifts: Boolean(packed.s.d),
-          },
-        }
-      : null;
-    return { build: unpackBuild(packed), search };
+    const base64 = code.replace(/-/g, "+").replace(/_/g, "/");
+    const binary = atob(base64);
+    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+    const json = new TextDecoder().decode(bytes);
+    return unpackBuild(JSON.parse(json) as PackedBuild);
   } catch {
     return null;
   }
 }
 
 export function buildFromLocation(): Build | null {
-  return sharedBuildFromLocation()?.build ?? null;
+  const match = window.location.hash.match(/^#b=(.+)$/);
+  return match ? decodeBuild(match[1]) : null;
 }
 
 /* ------------------------------------------------------------ local store */

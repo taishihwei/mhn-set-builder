@@ -1,16 +1,15 @@
 import SkillSearch from "./SkillSearch";
-import type { Build, BuildShareSearch, GameData, ShareResult } from "../types";
+import type { Build, GameData } from "../types";
 
 interface Props {
   data: GameData;
   build: Build;
-  sharedSearch: BuildShareSearch | null;
   onChange: (build: Build) => void;
   onSaveBuild: (build: Build) => void;
-  onShareBuild: (build: Build, search: BuildShareSearch) => Promise<ShareResult>;
+  onShareBuild: (build: Build) => void;
 }
 
-export default function Builder({ data, build, sharedSearch, onChange, onSaveBuild, onShareBuild }: Props) {
+export default function Builder({ data, build, onChange, onSaveBuild, onShareBuild }: Props) {
   return (
     <div>
       <div className="page-intro">
@@ -21,7 +20,6 @@ export default function Builder({ data, build, sharedSearch, onChange, onSaveBui
       <SkillSearch
         data={data}
         build={build}
-        sharedSearch={sharedSearch}
         onApply={onChange}
         onChange={onChange}
         onSaveBuild={onSaveBuild}
