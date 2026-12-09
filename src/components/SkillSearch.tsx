@@ -82,6 +82,7 @@ export default function SkillSearch({ data, build, onChange, onSaveBuild, onShar
       return;
     }
     setValidation("");
+    setQuery("");
     setSearching(true);
     window.setTimeout(() => {
       setResults(optimizeSkillBuilds(data, targets, options, build.target, build.weapon));
