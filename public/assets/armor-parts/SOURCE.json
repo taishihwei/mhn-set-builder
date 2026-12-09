@@ -1,0 +1,12 @@
+{
+  "source": "https://monsterhunternow.com/zh/armor/azure_rathalos_head",
+  "extractedAt": "2026-12-09",
+  "icons": {
+    "head": "assets/armor-parts/head.svg",
+    "chest": "assets/armor-parts/chest.svg",
+    "arms": "assets/armor-parts/arms.svg",
+    "waist": "assets/armor-parts/waist.svg",
+    "legs": "assets/armor-parts/legs.svg"
+  },
+  "note": "The first five unique inline SVGs with class _icon_1wl63_13 on the official armor detail page correspond to HEAD, CHEST, ARMS, TORSO, and LEGS in that order."
+}

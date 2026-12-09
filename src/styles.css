@@ -1899,6 +1899,12 @@ a {
   height: 26px;
 }
 
+.result-equipment-label img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
 .result-equipment-monster {
   display: grid;
   place-items: center;

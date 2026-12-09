@@ -15,24 +15,29 @@ interface Props {
 
 type ResultPart = "weapon" | "HEAD" | "CHEST" | "ARMS" | "TORSO" | "LEGS";
 
+const armorPartIcons: Record<Exclude<ResultPart, "weapon">, string> = {
+  HEAD: "head",
+  CHEST: "chest",
+  ARMS: "arms",
+  TORSO: "waist",
+  LEGS: "legs",
+};
+
+const armorPartLabels: Record<Exclude<ResultPart, "weapon">, string> = {
+  HEAD: "頭部",
+  CHEST: "身體",
+  ARMS: "腕部",
+  TORSO: "腰部",
+  LEGS: "腳部",
+};
+
 function ResultPartIcon({ part }: { part: ResultPart }) {
   const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   if (part === "weapon") {
     return <svg viewBox="0 0 32 32" aria-hidden="true"><path {...common} d="M8 24 23 9M18 8l6 6M7 25l3-1-2-2-1 3Z" /></svg>;
   }
-  if (part === "HEAD") {
-    return <svg viewBox="0 0 32 32" aria-hidden="true"><path {...common} d="M8 23v-8a8 8 0 0 1 16 0v8M8 18h16M12 13v5M20 13v5M7 23h18" /></svg>;
-  }
-  if (part === "CHEST") {
-    return <svg viewBox="0 0 32 32" aria-hidden="true"><path {...common} d="m11 8 5 3 5-3 4 4-2 5v8H9v-8l-2-5 4-4ZM16 11v14M10 17h12" /></svg>;
-  }
-  if (part === "ARMS") {
-    return <svg viewBox="0 0 32 32" aria-hidden="true"><path {...common} d="M11 9 7 12l3 8 3-1-1-5 2-2M21 9l4 3-3 8-3-1 1-5-2-2M12 21l-1 4h4l1-4 1 4h4l-1-4" /></svg>;
-  }
-  if (part === "TORSO") {
-    return <svg viewBox="0 0 32 32" aria-hidden="true"><path {...common} d="M7 11h18l-2 13H9L7 11ZM8 15h16M10 19h12M12 11V8h8v3" /></svg>;
-  }
-  return <svg viewBox="0 0 32 32" aria-hidden="true"><path {...common} d="M10 7h5v11l-2 4 4 2v3H7v-3l3-3V7ZM17 7h5v11l-2 4 4 2v3h-10v-3l3-3V7ZM9 7h7M16 7h7" /></svg>;
+  const iconName = armorPartIcons[part];
+  return <img src={`${import.meta.env.BASE_URL}assets/armor-parts/${iconName}.svg`} alt={armorPartLabels[part]} />;
 }
 
 function ResultActionIcon({ action }: { action: "save" | "share" }) {
