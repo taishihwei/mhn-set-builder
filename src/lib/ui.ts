@@ -19,11 +19,6 @@ export function weaponTypeIcon(type: string): string {
   return `${import.meta.env.BASE_URL}assets/weapon-types/${type.toLowerCase()}.svg`;
 }
 
-/** Official element artwork captured from monsterhunternow.com. */
-export function elementIcon(type: string): string {
-  return `${import.meta.env.BASE_URL}assets/elements/${type.toLowerCase()}.png`;
-}
-
 export function formatDate(iso: string): string {
   if (!iso) return "—";
   const [year, month, day] = iso.split("-");
