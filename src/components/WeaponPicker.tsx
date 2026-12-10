@@ -13,22 +13,13 @@ interface Props {
 export default function WeaponPicker({ data, currentId, onSelect, onClose }: Props) {
   const [type, setType] = useState("ALL");
   const [query, setQuery] = useState("");
-  const [series, setSeries] = useState("ALL");
   const [element, setElement] = useState("ALL");
   const skillName = (id: string) => data.skills.find((skill) => skill.id === id)?.name ?? id;
-
-  const seriesOptions = useMemo(() => {
-    const pool = type === "ALL" ? data.weapons : data.weapons.filter((weapon) => weapon.type === type);
-    const seen = new Map<string, string>();
-    pool.forEach((weapon) => seen.set(weapon.series, weapon.seriesName));
-    return [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1], "zh-Hant"));
-  }, [data.weapons, type]);
 
   const results = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return data.weapons.filter((weapon) => {
       if (type !== "ALL" && weapon.type !== type) return false;
-      if (series !== "ALL" && weapon.series !== series) return false;
       if (element !== "ALL" && weapon.element !== element) return false;
       if (!needle) return true;
       return (
@@ -37,7 +28,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
         weapon.grades.some((grade) => grade.name.toLowerCase().includes(needle))
       );
     });
-  }, [data.weapons, element, query, series, type]);
+  }, [data.weapons, element, query, type]);
 
   return (
     <Modal title="選擇武器" onClose={onClose}>
@@ -63,14 +54,6 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-        <select value={series} onChange={(event) => setSeries(event.target.value)}>
-          <option value="ALL">全部系列</option>
-          {seriesOptions.map(([id, name]) => (
-            <option key={id} value={id}>
-              {name}
-            </option>
-          ))}
-        </select>
         <select value={element} onChange={(event) => setElement(event.target.value)}>
           <option value="ALL">全部屬性</option>
           {Object.entries(data.elements).map(([code, info]) => (
