@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import Modal from "./Modal";
-import { elementStyle, thumb } from "../lib/ui";
+import { elementIcon, elementStyle, thumb } from "../lib/ui";
 import type { ElementCode, GameData, Monster } from "../types";
 
 interface Props {
@@ -45,7 +45,7 @@ export default function MonsterGuide({ data, onTarget }: Props) {
         <button className={weakness === "ALL" ? "active" : ""} onClick={() => setWeakness("ALL")}>
           全部（{data.monsters.length}）
         </button>
-        {Object.entries(data.elements).map(([code, info]) => {
+        {Object.entries(data.elements).filter(([code]) => code !== "NO_ELEMENT").map(([code, info]) => {
           const count = data.monsters.filter((monster) => monster.weakness.includes(code as ElementCode)).length;
           if (count === 0) return null;
           return (
@@ -55,7 +55,7 @@ export default function MonsterGuide({ data, onTarget }: Props) {
               style={elementStyle(info.color)}
               onClick={() => setWeakness(code)}
             >
-              弱點 {info.short}（{count}）
+              弱點 <img className="monster-element-icon" src={elementIcon(code)} alt={info.name} />（{count}）
             </button>
           );
         })}
@@ -76,8 +76,8 @@ export default function MonsterGuide({ data, onTarget }: Props) {
               </span>
               <div className="monster-weak">
                 {monster.weakness.map((code) => (
-                  <span key={code} className="chip weakness" style={elementStyle(data.elements[code].color)}>
-                    {data.elements[code].short}
+                  <span key={code} className="chip weakness monster-element-chip" style={elementStyle(data.elements[code].color)} title={data.elements[code].name} aria-label={data.elements[code].name}>
+                    <img src={elementIcon(code)} alt={data.elements[code].name} />
                   </span>
                 ))}
                 {monster.weakness.length === 0 && <span className="chip muted">無弱點</span>}
@@ -129,8 +129,8 @@ export default function MonsterGuide({ data, onTarget }: Props) {
                 <dt>弱點屬性</dt>
                 <dd>
                   {selected.weakness.map((code) => (
-                    <span key={code} className="chip weakness" style={elementStyle(data.elements[code].color)}>
-                      {data.elements[code].name}
+                    <span key={code} className="chip weakness monster-element-chip" style={elementStyle(data.elements[code].color)} title={data.elements[code].name} aria-label={data.elements[code].name}>
+                      <img src={elementIcon(code)} alt={data.elements[code].name} />
                     </span>
                   ))}
                   {selected.weakness.length === 0 && <span className="chip muted">無</span>}
@@ -140,8 +140,8 @@ export default function MonsterGuide({ data, onTarget }: Props) {
                 <dt>攻擊屬性</dt>
                 <dd>
                   {selected.element.map((code) => (
-                    <span key={code} className="chip element" style={elementStyle(data.elements[code].color)}>
-                      {data.elements[code].name}
+                    <span key={code} className="chip element monster-element-chip" style={elementStyle(data.elements[code].color)} title={data.elements[code].name} aria-label={data.elements[code].name}>
+                      <img src={elementIcon(code)} alt={data.elements[code].name} />
                     </span>
                   ))}
                   {selected.element.length === 0 && <span className="chip muted">無屬性</span>}
