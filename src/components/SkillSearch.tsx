@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { armorGradeOf, computeStats, optimizeSkillBuilds, PARTS, weaponGradeOf } from "../lib/game";
 import WeaponPicker from "./WeaponPicker";
-import { elementStyle, thumb, weaponTypeIcon } from "../lib/ui";
+import { elementIcon, thumb, weaponTypeIcon } from "../lib/ui";
 import type { Build, GameData, SkillSearchOptions, SkillSearchResult, SkillSearchTarget } from "../types";
 
 interface Props {
@@ -249,7 +249,13 @@ export default function SkillSearch({ data, build, onChange }: Props) {
               <img src={thumb(weapon.image, 120)} alt={weapon.name} />
               <div className="search-weapon-info">
                 <span className="chip">{data.weaponTypes.find((entry) => entry.id === weapon.type)?.name ?? weapon.type}</span>
-                {weaponElement && <span className="chip element" style={elementStyle(weaponElement.color)}>{weaponElement.name}</span>}
+                {weaponElement && weapon.element !== "NO_ELEMENT" ? (
+                  <span className="search-weapon-element-icon" title={weaponElement.name} aria-label={weaponElement.name}>
+                    <img src={elementIcon(weapon.element)} alt={weaponElement.name} />
+                  </span>
+                ) : (
+                  <span className="chip muted">無屬性</span>
+                )}
                 <strong>{weaponGrade.name}</strong>
                 <div className="weapon-skills search-weapon-skills">
                   {weaponGrade.skills.map(([id, level]) => <span className="chip" key={id}>{skillName(id)} Lv{level}</span>)}

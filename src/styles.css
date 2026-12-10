@@ -1758,6 +1758,11 @@ a {
   background: rgba(214, 178, 98, 0.07);
 }
 
+.search-weapon.has-weapon {
+  position: relative;
+  padding-top: 48px;
+}
+
 .search-weapon.needs-weapon {
   border-color: rgba(224, 101, 69, 0.5);
   background: rgba(224, 101, 69, 0.06);
@@ -1798,6 +1803,22 @@ a {
   margin-right: 4px;
 }
 
+.search-weapon-element-icon {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.search-weapon-element-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 0;
+  background: none;
+}
+
 .search-weapon-info strong,
 .search-weapon-info small {
   display: block;
@@ -1825,6 +1846,13 @@ a {
   justify-content: flex-end;
 }
 
+.search-weapon.has-weapon .search-weapon-controls {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: auto;
+}
+
 .search-weapon-controls select {
   border: 1px solid var(--line);
   background: var(--panel-soft);
@@ -1846,9 +1874,12 @@ a {
   .search-weapon-info {
     flex: 1 1 calc(100% - 80px);
   }
-  .search-weapon-controls {
-    width: 100%;
-    justify-content: flex-start;
+  .search-weapon.has-weapon {
+    padding-top: 52px;
+  }
+  .search-weapon.has-weapon .search-weapon-controls {
+    top: 10px;
+    right: 12px;
   }
   .search-weapon-empty {
     min-width: 58px;
