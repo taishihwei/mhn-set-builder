@@ -1,0 +1,62 @@
+{
+  "sourcePage": "https://monsterhunternow.com/zh/weapons",
+  "assetBase": "https://monsterhunternow.com/assets/icons/",
+  "retrievedAt": "2026-12-10",
+  "note": "NO_ELEMENT has no official element icon in the weapons page asset set.",
+  "assets": [
+    {
+      "id": "FIRE",
+      "name": "火屬性",
+      "filename": "fire.png",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/element_fire.png"
+    },
+    {
+      "id": "WATER",
+      "name": "水屬性",
+      "filename": "water.png",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/element_water.png"
+    },
+    {
+      "id": "THUNDER",
+      "name": "雷屬性",
+      "filename": "thunder.png",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/element_thunder.png"
+    },
+    {
+      "id": "ICE",
+      "name": "冰屬性",
+      "filename": "ice.png",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/element_ice.png"
+    },
+    {
+      "id": "DRAGON",
+      "name": "龍屬性",
+      "filename": "dragon.png",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/element_dragon.png"
+    },
+    {
+      "id": "POISON",
+      "name": "毒屬性",
+      "filename": "poison.png",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/element_poison.png"
+    },
+    {
+      "id": "PARALYSIS",
+      "name": "麻痺屬性",
+      "filename": "paralysis.png",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/element_paralysis.png"
+    },
+    {
+      "id": "SLEEP",
+      "name": "睡眠屬性",
+      "filename": "sleep.png",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/element_sleep.png"
+    },
+    {
+      "id": "BLAST",
+      "name": "爆破屬性",
+      "filename": "blast.png",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/element_blast.png"
+    }
+  ]
+}

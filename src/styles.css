@@ -819,6 +819,45 @@ a {
   max-width: 220px;
 }
 
+.element-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: stretch;
+}
+
+.element-filter-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+  color: var(--muted);
+  padding: 6px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.element-filter-tabs button.active {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: rgba(214, 178, 98, 0.1);
+}
+
+.element-filter-tabs img,
+.element-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex: none;
+}
+
+.chip.element {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .tabs {
   display: flex;
   flex-wrap: wrap;
