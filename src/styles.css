@@ -1760,7 +1760,7 @@ a {
 
 .search-weapon.has-weapon {
   position: relative;
-  padding-top: 48px;
+  padding-top: 10px;
 }
 
 .search-weapon.needs-weapon {
@@ -1797,6 +1797,10 @@ a {
 .search-weapon-info {
   min-width: 0;
   flex: 1;
+}
+
+.search-weapon.has-weapon .search-weapon-info {
+  padding-right: 104px;
 }
 
 .search-weapon-info .chip {
@@ -1848,7 +1852,7 @@ a {
 
 .search-weapon.has-weapon .search-weapon-controls {
   position: absolute;
-  top: 48px;
+  top: 10px;
   right: 12px;
   width: auto;
 }
@@ -1875,10 +1879,10 @@ a {
     flex: 1 1 calc(100% - 80px);
   }
   .search-weapon.has-weapon {
-    padding-top: 52px;
+    padding-top: 10px;
   }
   .search-weapon.has-weapon .search-weapon-controls {
-    top: 52px;
+    top: 10px;
     right: 12px;
   }
   .search-weapon-empty {
