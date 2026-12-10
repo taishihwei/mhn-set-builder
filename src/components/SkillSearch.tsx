@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { armorGradeOf, computeStats, optimizeSkillBuilds, PARTS, weaponGradeOf } from "../lib/game";
 import WeaponPicker from "./WeaponPicker";
-import { elementStyle, thumb } from "../lib/ui";
+import { elementStyle, thumb, weaponTypeIcon } from "../lib/ui";
 import type { Build, GameData, SkillSearchOptions, SkillSearchResult, SkillSearchTarget } from "../types";
 
 interface Props {
@@ -29,10 +29,9 @@ const armorPartLabels: Record<Exclude<ResultPart, "weapon">, string> = {
   LEGS: "腳部",
 };
 
-function ResultPartIcon({ part }: { part: ResultPart }) {
-  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+function ResultPartIcon({ part, weaponType }: { part: ResultPart; weaponType?: string }) {
   if (part === "weapon") {
-    return <svg viewBox="0 0 32 32" aria-hidden="true"><path {...common} d="M8 24 23 9M18 8l6 6M7 25l3-1-2-2-1 3Z" /></svg>;
+    return <img src={weaponTypeIcon(weaponType ?? "GREAT_SWORD")} alt="武器" />;
   }
   const iconName = armorPartIcons[part];
   return <img src={`${import.meta.env.BASE_URL}assets/armor-parts/${iconName}.svg`} alt={armorPartLabels[part]} />;
@@ -113,7 +112,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
     return data.monsters.find((entry) => entry.id === monsterId) ?? null;
   };
   const equipmentRows = (result: SkillSearchResult) => {
-    const rows: { key: string; part: ResultPart; label: string; name: string; meta: string; image: string; monsterIcon: string; monsterName: string; skills: string[] }[] = [];
+    const rows: { key: string; part: ResultPart; label: string; name: string; meta: string; image: string; monsterIcon: string; monsterName: string; skills: string[]; weaponType?: string }[] = [];
     const resultWeapon = result.build.weapon ? data.weapons.find((entry) => entry.id === result.build.weapon?.id) : null;
     if (resultWeapon && result.build.weapon) {
       const grade = weaponGradeOf(resultWeapon, result.build.weapon.grade);
@@ -128,6 +127,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
         monsterIcon: monster?.icon ?? resultWeapon.image,
         monsterName: monster?.name ?? resultWeapon.seriesName,
         skills: grade.skills.map(([id, level]) => `${skillName(id)} Lv${level}`),
+        weaponType: resultWeapon.type,
       });
     }
     PARTS.forEach((part) => {
@@ -318,7 +318,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
                   {equipmentRows(result).map((row) => (
                     <div className="result-equipment" key={row.key}>
                       <span className="result-equipment-label" aria-label={row.label} title={row.label}>
-                        <ResultPartIcon part={row.part} />
+                        <ResultPartIcon part={row.part} weaponType={row.weaponType} />
                       </span>
                       <span className="result-equipment-monster" title={row.monsterName}>
                         <img src={thumb(row.monsterIcon, 96)} alt={row.monsterName} loading="lazy" />

@@ -1,0 +1,119 @@
+{
+  "sourcePage": "https://monsterhunternow.com/zh/weapons",
+  "assetBase": "https://monsterhunternow.com/assets/icons/weapons/",
+  "retrievedAt": "2026-12-10",
+  "assets": [
+    {
+      "id": "GREAT_SWORD",
+      "name": "大劍",
+      "sp": "真‧蓄力斬",
+      "filename": "great_sword.svg",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/weapons/weapon_great_sword.svg",
+      "spriteSymbolId": "weapon_great_sword"
+    },
+    {
+      "id": "SWORD_SHIELD",
+      "name": "單手劍",
+      "sp": "精準突擊連擊",
+      "filename": "sword_shield.svg",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/weapons/weapon_sword_shield.svg",
+      "spriteSymbolId": "weapon_sword_shield"
+    },
+    {
+      "id": "DUAL_BLADES",
+      "name": "雙劍",
+      "sp": "空中迴轉亂舞．天",
+      "filename": "dual_blades.svg",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/weapons/weapon_dual_blades.svg",
+      "spriteSymbolId": "weapon_dual_blades"
+    },
+    {
+      "id": "LONG_SWORD",
+      "name": "太刀",
+      "sp": "氣刃兜割",
+      "filename": "long_sword.svg",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/weapons/weapon_long_sword.svg",
+      "spriteSymbolId": "weapon_long_sword"
+    },
+    {
+      "id": "HAMMER",
+      "name": "大錘",
+      "sp": "迴轉攻擊",
+      "filename": "hammer.svg",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/weapons/weapon_hammer.svg",
+      "spriteSymbolId": "weapon_hammer"
+    },
+    {
+      "id": "HUNTING_HORN",
+      "name": "狩獵笛",
+      "sp": "三音演奏",
+      "filename": "hunting_horn.svg",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/weapons/weapon_hunting_horn.svg",
+      "spriteSymbolId": "weapon_hunting_horn"
+    },
+    {
+      "id": "LANCE",
+      "name": "長槍",
+      "sp": "突進",
+      "filename": "lance.svg",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/weapons/weapon_lance.svg",
+      "spriteSymbolId": "weapon_lance"
+    },
+    {
+      "id": "GUNLANCE",
+      "name": "銃槍",
+      "sp": "龍擊砲",
+      "filename": "gunlance.svg",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/weapons/weapon_gunlance.svg",
+      "spriteSymbolId": "weapon_gunlance"
+    },
+    {
+      "id": "SWITCH_AXE",
+      "name": "斬擊斧",
+      "sp": "零距離解放突刺",
+      "filename": "switch_axe.svg",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/weapons/weapon_switch_axe.svg",
+      "spriteSymbolId": "weapon_switch_axe"
+    },
+    {
+      "id": "CHARGE_BLADE",
+      "name": "充能斧",
+      "sp": "超高輸出屬性解放斬",
+      "filename": "charge_blade.svg",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/weapons/weapon_charge_blade.svg",
+      "spriteSymbolId": "weapon_charge_blade"
+    },
+    {
+      "id": "INSECT_GLAIVE",
+      "name": "操蟲棍",
+      "sp": "急襲突刺",
+      "filename": "insect_glaive.svg",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/weapons/weapon_insect_glaive.svg",
+      "spriteSymbolId": "weapon_insect_glaive"
+    },
+    {
+      "id": "BOW",
+      "name": "弓",
+      "sp": "龍之箭",
+      "filename": "bow.svg",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/weapons/weapon_bow.svg",
+      "spriteSymbolId": "weapon_bow"
+    },
+    {
+      "id": "HEAVY_BOWGUN",
+      "name": "重弩槍",
+      "sp": "狙擊龍彈",
+      "filename": "heavy_bowgun.svg",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/weapons/weapon_heavy_bowgun.svg",
+      "spriteSymbolId": "weapon_heavy_bowgun"
+    },
+    {
+      "id": "LIGHT_BOWGUN",
+      "name": "輕弩槍",
+      "sp": "反擊龍彈",
+      "filename": "light_bowgun.svg",
+      "sourceUrl": "https://monsterhunternow.com/assets/icons/weapons/weapon_light_bowgun.svg",
+      "spriteSymbolId": "weapon_light_bowgun"
+    }
+  ]
+}

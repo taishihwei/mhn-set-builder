@@ -835,6 +835,25 @@ a {
   letter-spacing: 0.06em;
 }
 
+.weapon-picker-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.weapon-type-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex: none;
+  filter: brightness(0) invert(1);
+  opacity: 0.82;
+}
+
+.weapon-picker-tabs button.active .weapon-type-icon {
+  opacity: 1;
+}
+
 .tabs button.active {
   border-color: var(--line-strong);
   color: var(--gold-bright);

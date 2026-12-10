@@ -14,6 +14,11 @@ export function thumb(url: string, width = 160): string {
   return url;
 }
 
+/** Official weapon-category artwork captured from monsterhunternow.com. */
+export function weaponTypeIcon(type: string): string {
+  return `${import.meta.env.BASE_URL}assets/weapon-types/${type.toLowerCase()}.svg`;
+}
+
 export function formatDate(iso: string): string {
   if (!iso) return "—";
   const [year, month, day] = iso.split("-");

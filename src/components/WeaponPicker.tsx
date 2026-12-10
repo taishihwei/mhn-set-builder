@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import Modal from "./Modal";
-import { elementStyle, thumb } from "../lib/ui";
+import { elementStyle, thumb, weaponTypeIcon } from "../lib/ui";
 import type { GameData } from "../types";
 
 interface Props {
@@ -47,6 +47,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
         </button>
         {data.weaponTypes.map((entry) => (
           <button key={entry.id} className={type === entry.id ? "active" : ""} onClick={() => setType(entry.id)}>
+            <img className="weapon-type-icon" src={weaponTypeIcon(entry.id)} alt="" aria-hidden="true" />
             {entry.name}
           </button>
         ))}
