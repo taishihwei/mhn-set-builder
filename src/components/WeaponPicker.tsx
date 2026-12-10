@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import Modal from "./Modal";
-import { elementStyle, thumb, weaponTypeIcon } from "../lib/ui";
+import { elementIcon, thumb, weaponTypeIcon } from "../lib/ui";
 import type { GameData } from "../types";
 
 interface Props {
@@ -80,9 +80,11 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
               <span style={{ minWidth: 0 }}>
                 <span className="pick-name">{weapon.name}</span>
                 <span className="pick-meta">
-                  <span className="chip element" style={elementStyle(elementInfo.color)}>
-                    {elementInfo.name}
-                  </span>
+                  {weapon.element !== "NO_ELEMENT" && (
+                    <span className="weapon-element-icon" title={elementInfo.name} aria-label={elementInfo.name}>
+                      <img src={elementIcon(weapon.element)} alt={elementInfo.name} />
+                    </span>
+                  )}
                   {highestGrade.skills.map(([id, level]) => (
                     <span className="chip" key={id}>
                       {skillName(id)} Lv{level}
