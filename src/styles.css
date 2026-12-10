@@ -937,6 +937,7 @@ a {
   width: 28px;
   height: 28px;
   flex: none;
+  vertical-align: middle;
 }
 
 .weapon-element-icon img {
@@ -2116,6 +2117,31 @@ a {
   }
   .weapon-picker-grid .pick-meta {
     margin-top: 7px;
+    align-items: center;
+  }
+  .weapon-picker-grid .pick-item .weapon-element-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .weapon-picker-grid .pick-item .weapon-element-icon img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 420px) {
+  .weapon-picker-grid .pick-item .weapon-element-icon,
+  .weapon-picker-grid .pick-item .weapon-element-icon img {
+    width: 28px;
+    height: 28px;
+  }
+  .monster-element-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .monster-element-chip {
+    width: 28px;
+    height: 28px;
   }
 }
 
