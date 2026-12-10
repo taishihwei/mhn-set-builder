@@ -14,13 +14,46 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
   const [type, setType] = useState("ALL");
   const [query, setQuery] = useState("");
   const [element, setElement] = useState("ALL");
+  const [attackType, setAttackType] = useState("ALL");
+  const [parameterType, setParameterType] = useState("ALL");
+  const [attackAttribute, setAttackAttribute] = useState("ALL");
   const skillName = (id: string) => data.skills.find((skill) => skill.id === id)?.name ?? id;
+
+  const insectGlaives = useMemo(() => data.weapons.filter((weapon) => weapon.type === "INSECT_GLAIVE" && weapon.insectGlaiveSpec), [data.weapons]);
+  const insectAttackTypes = useMemo(() => [...new Set(insectGlaives.map((weapon) => weapon.insectGlaiveSpec!.attackType))], [insectGlaives]);
+  const insectParameterTypes = useMemo(() => [...new Set(insectGlaives.map((weapon) => weapon.insectGlaiveSpec!.parameterType))], [insectGlaives]);
+  const insectAttackAttributes = useMemo(() => [...new Set(insectGlaives.map((weapon) => weapon.insectGlaiveSpec!.attackAttribute))], [insectGlaives]);
+
+  const attackTypeNames: Record<string, string> = { PIERCE: "飛翔型", POWDER: "粉塵型", SMASH: "共鬥型" };
+  const parameterTypeNames: Record<string, string> = {
+    PARAMETER_TYPE_POWER: "力量",
+    PARAMETER_TYPE_QUICK: "迅速",
+    PARAMETER_TYPE_STAMINA: "耐力",
+  };
+  const attackAttributeNames: Record<string, string> = {
+    ATTACK_ATTRIBUTE_CUT: "切斷",
+    ATTACK_ATTRIBUTE_BLUNT: "打擊",
+  };
+
+  const selectType = (nextType: string) => {
+    setType(nextType);
+    if (nextType !== "INSECT_GLAIVE") {
+      setAttackType("ALL");
+      setParameterType("ALL");
+      setAttackAttribute("ALL");
+    }
+  };
 
   const results = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return data.weapons.filter((weapon) => {
       if (type !== "ALL" && weapon.type !== type) return false;
       if (element !== "ALL" && weapon.element !== element) return false;
+      if (type === "INSECT_GLAIVE" && weapon.insectGlaiveSpec) {
+        if (attackType !== "ALL" && weapon.insectGlaiveSpec.attackType !== attackType) return false;
+        if (parameterType !== "ALL" && weapon.insectGlaiveSpec.parameterType !== parameterType) return false;
+        if (attackAttribute !== "ALL" && weapon.insectGlaiveSpec.attackAttribute !== attackAttribute) return false;
+      }
       if (!needle) return true;
       return (
         weapon.name.toLowerCase().includes(needle) ||
@@ -28,16 +61,16 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
         weapon.grades.some((grade) => grade.name.toLowerCase().includes(needle))
       );
     });
-  }, [data.weapons, element, query, type]);
+  }, [attackAttribute, attackType, data.weapons, element, parameterType, query, type]);
 
   return (
     <Modal title="選擇武器" onClose={onClose}>
       <div className="tabs weapon-picker-tabs">
-        <button className={type === "ALL" ? "active" : ""} onClick={() => setType("ALL")}>
+        <button className={type === "ALL" ? "active" : ""} onClick={() => selectType("ALL")}>
           全部
         </button>
         {data.weaponTypes.map((entry) => (
-          <button key={entry.id} className={type === entry.id ? "active" : ""} onClick={() => setType(entry.id)}>
+          <button key={entry.id} className={type === entry.id ? "active" : ""} onClick={() => selectType(entry.id)}>
             <img className="weapon-type-icon" src={weaponTypeIcon(entry.id)} alt="" aria-hidden="true" />
             {entry.name}
           </button>
@@ -62,6 +95,22 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
             </option>
           ))}
         </select>
+        {type === "INSECT_GLAIVE" && (
+          <>
+            <select aria-label="獵蟲類型" value={attackType} onChange={(event) => setAttackType(event.target.value)}>
+              <option value="ALL">全部獵蟲類型</option>
+              {insectAttackTypes.map((value) => <option key={value} value={value}>{attackTypeNames[value] ?? value}</option>)}
+            </select>
+            <select aria-label="性能類型" value={parameterType} onChange={(event) => setParameterType(event.target.value)}>
+              <option value="ALL">全部性能類型</option>
+              {insectParameterTypes.map((value) => <option key={value} value={value}>{parameterTypeNames[value] ?? value}</option>)}
+            </select>
+            <select aria-label="攻擊系統" value={attackAttribute} onChange={(event) => setAttackAttribute(event.target.value)}>
+              <option value="ALL">全部攻擊系統</option>
+              {insectAttackAttributes.map((value) => <option key={value} value={value}>{attackAttributeNames[value] ?? value}</option>)}
+            </select>
+          </>
+        )}
       </div>
 
       <div className="result-count">共 {results.length} 把武器</div>

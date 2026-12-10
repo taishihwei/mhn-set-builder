@@ -55,6 +55,12 @@ export interface WeaponGrade {
   sp: [string, number] | null;
 }
 
+export interface InsectGlaiveSpec {
+  attackType: "PIERCE" | "POWDER" | "SMASH";
+  parameterType: "PARAMETER_TYPE_POWER" | "PARAMETER_TYPE_QUICK" | "PARAMETER_TYPE_STAMINA";
+  attackAttribute: "ATTACK_ATTRIBUTE_CUT" | "ATTACK_ATTRIBUTE_BLUNT";
+}
+
 export interface Weapon {
   id: string;
   name: string;
@@ -64,6 +70,7 @@ export interface Weapon {
   seriesName: string;
   image: string;
   grades: WeaponGrade[];
+  insectGlaiveSpec?: InsectGlaiveSpec;
 }
 
 export interface MonsterPart {
