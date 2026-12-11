@@ -208,7 +208,6 @@ export default function SkillSearch({ data, build, onChange }: Props) {
                   <input type="checkbox" checked={Boolean(selected[skill.id])} onChange={() => toggleSkill(skill.id, skill.max)} />
                   <span>
                     <strong>{skill.name}</strong>
-                    <small>最高 Lv{skill.max}</small>
                   </span>
                 </label>
               ))}
