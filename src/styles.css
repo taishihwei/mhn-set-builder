@@ -1558,7 +1558,7 @@ a {
 
 .skill-option {
   min-width: 0;
-  padding: 7px 8px;
+  padding: 6px 8px;
   border: 1px solid transparent;
 }
 
@@ -1727,8 +1727,8 @@ a {
     padding: 6px;
   }
   .skill-option {
-    min-height: 52px;
-    padding: 10px 9px;
+    min-height: 46px;
+    padding: 8px 9px;
   }
   .skill-option input {
     width: 18px;
