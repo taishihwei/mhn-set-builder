@@ -4,7 +4,6 @@ import Builder from "./components/Builder";
 import MonsterGuide from "./components/MonsterGuide";
 import SkillGuide from "./components/SkillGuide";
 import AboutView from "./components/AboutView";
-import Chatbot from "./components/Chatbot";
 import { buildFromLocation, emptyBuild, encodeBuild, loadGameData } from "./lib/game";
 import type { Build, GameData } from "./types";
 
@@ -110,7 +109,6 @@ export default function App() {
       </footer>
 
       {toast && <div className="toast">{toast}</div>}
-      <Chatbot data={data} />
     </div>
   );
 }
