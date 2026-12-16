@@ -65,7 +65,7 @@ export default function Chatbot({ data }: Props) {
       .sort((a, b) => normalize(b.name).length - normalize(a.name).length)
       .filter((skill) => normalized.includes(normalize(skill.name)) || normalized.includes(normalize(skill.id)))
       .filter((skill, index, list) => list.findIndex((entry) => entry.id === skill.id) === index);
-    const isBuildRequest = matchedSkills.length > 0 && ["配裝", "組合", "搭配", "需要", "要求", "技能組", "裝備"].some((word) => normalized.includes(word));
+    const isBuildRequest = matchedSkills.length > 0 && ["配裝", "組合", "搭配", "需要", "要求", "技能組", "裝備", "想配", "幫我配", "一套", "整套"].some((word) => normalized.includes(word));
     if (isBuildRequest) {
       const requirements = matchedSkills.map((skill) => {
         const skillIndex = normalized.indexOf(normalize(skill.name));
