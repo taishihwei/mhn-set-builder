@@ -268,12 +268,6 @@ export default function SkillSearch({ data, build, onChange }: Props) {
         </div>
       </div>
 
-      {options.includeWeaponSkills && !build.weapon && (
-        <p className="search-validation search-validation-action">
-          <span>請先選擇武器，才能搜尋包含武器技能的組合。</span>
-          <button type="button" onClick={() => setWeaponPickerOpen(true)}>選擇武器</button>
-        </p>
-      )}
       {validation && <p className="search-validation">{validation}</p>}
 
       {targets.length > 0 && (
