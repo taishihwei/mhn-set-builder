@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import type { GameData, Monster } from "../types";
 import { optimizeSkillBuilds } from "../lib/game";
 
@@ -23,13 +23,34 @@ function skillRequirementText(skillName: string, level: number) {
   return `${skillName} Lv${level}`;
 }
 
+const HISTORY_KEY = "mhn-set-builder/chatbot-history/v1";
+const MAX_HISTORY = 8;
+
+function readChatHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) ?? "[]") as unknown;
+    return Array.isArray(saved) ? saved.filter((item): item is string => typeof item === "string").slice(0, MAX_HISTORY) : [];
+  } catch {
+    return [];
+  }
+}
+
 export default function Chatbot({ data }: Props) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [nextId, setNextId] = useState(2);
+  const [history, setHistory] = useState<string[]>(readChatHistory);
   const [messages, setMessages] = useState<Message[]>([
     { id: 1, role: "bot", text: "你好，我可以查詢 MHN 的武器、魔物、防具、技能與屬性資料。你可以問我「火屬性有哪些武器？」或直接輸入名稱。" },
   ]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+    } catch {
+      /* localStorage may be unavailable in private mode */
+    }
+  }, [history]);
 
   const findAttribute = (text: string) => {
     const normalized = normalize(text);
@@ -65,7 +86,7 @@ export default function Chatbot({ data }: Props) {
       .sort((a, b) => normalize(b.name).length - normalize(a.name).length)
       .filter((skill) => normalized.includes(normalize(skill.name)) || normalized.includes(normalize(skill.id)))
       .filter((skill, index, list) => list.findIndex((entry) => entry.id === skill.id) === index);
-    const isBuildRequest = matchedSkills.length > 0 && ["配裝", "組合", "搭配", "需要", "要求", "技能組", "裝備", "想配", "幫我配", "一套", "整套"].some((word) => normalized.includes(word));
+    const isBuildRequest = matchedSkills.length > 0 && ["配裝", "組合", "搭配", "需要", "要求", "技能組", "裝備", "想配", "幫我配", "一套", "整套", "包含漂流石", "包含武器", "+", "＋"].some((word) => normalized.includes(word));
     if (isBuildRequest) {
       const requirements = matchedSkills.map((skill) => {
         const skillIndex = normalized.indexOf(normalize(skill.name));
@@ -152,18 +173,19 @@ export default function Chatbot({ data }: Props) {
     return "目前找不到符合的官方資料。可以改用完整名稱，或試試「火屬性武器」、「魔物弱點」、「技能名稱」等查詢方式。";
   };
 
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    const question = query.trim();
+  const runQuestion = (rawQuestion: string) => {
+    const question = rawQuestion.trim();
     if (!question) return;
     const response = answer(question);
     setMessages((current) => [...current, { id: nextId, role: "user", text: question }, { id: nextId + 1, role: "bot", text: response }]);
     setNextId((current) => current + 2);
+    setHistory((current) => [question, ...current.filter((item) => item !== question)].slice(0, MAX_HISTORY));
     setQuery("");
   };
 
-  const askSuggestion = (suggestion: string) => {
-    setQuery(suggestion);
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    runQuestion(query);
   };
 
   return (
@@ -182,9 +204,30 @@ export default function Chatbot({ data }: Props) {
               <div className={`chatbot-message ${message.role}`} key={message.id}>{message.text}</div>
             ))}
           </div>
+          {history.length > 0 && (
+            <div className="chatbot-history">
+              <div className="chatbot-section-title">
+                <span>最近查詢</span>
+                <button type="button" onClick={() => setHistory([])}>清除紀錄</button>
+              </div>
+              <div className="chatbot-history-list">
+                {history.map((item) => (
+                  <button type="button" key={item} title={`再次查詢：${item}`} onClick={() => runQuestion(item)}>{item}</button>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="chatbot-presets">
+            <div className="chatbot-section-title"><span>常用配裝</span></div>
+            <div className="chatbot-preset-list">
+              {["集中 Lv3 的配裝", "弱點特效 Lv3＋集中 Lv3 的配裝", "包含漂流石技能的集中 Lv3 配裝", "包含武器技能的集中 Lv3 配裝"].map((preset) => (
+                <button type="button" key={preset} onClick={() => runQuestion(preset)}>{preset}</button>
+              ))}
+            </div>
+          </div>
           <div className="chatbot-suggestions">
             {["火屬性有哪些武器？", "魔物弱點怎麼查？", "我需要集中 Lv3 的配裝"].map((suggestion) => (
-              <button type="button" key={suggestion} onClick={() => askSuggestion(suggestion)}>{suggestion}</button>
+              <button type="button" key={suggestion} onClick={() => setQuery(suggestion)}>{suggestion}</button>
             ))}
           </div>
           <form className="chatbot-form" onSubmit={submit}>
