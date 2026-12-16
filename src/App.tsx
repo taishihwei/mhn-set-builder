@@ -90,14 +90,7 @@ export default function App() {
           />
         )}
         {view === "monsters" && (
-          <MonsterGuide
-            data={data}
-            onTarget={(id: string) => {
-              setBuild((current) => ({ ...current, target: id }));
-              setView("builder");
-              notify("已設為狩獵目標");
-            }}
-          />
+          <MonsterGuide data={data} />
         )}
         {view === "skills" && <SkillGuide data={data} />}
         {view === "about" && <AboutView data={data} counts={counts ?? {}} />}

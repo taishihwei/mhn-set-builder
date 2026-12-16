@@ -5,10 +5,9 @@ import type { ElementCode, GameData, Monster } from "../types";
 
 interface Props {
   data: GameData;
-  onTarget: (id: string) => void;
 }
 
-export default function MonsterGuide({ data, onTarget }: Props) {
+export default function MonsterGuide({ data }: Props) {
   const [query, setQuery] = useState("");
   const [weakness, setWeakness] = useState("ALL");
   const [selected, setSelected] = useState<Monster | null>(null);
@@ -93,11 +92,6 @@ export default function MonsterGuide({ data, onTarget }: Props) {
         <Modal
           title={selected.name}
           onClose={() => setSelected(null)}
-          actions={
-            <button className="btn btn-primary btn-sm" onClick={() => onTarget(selected.id)}>
-              設為狩獵目標
-            </button>
-          }
         >
           <div className="monster-detail">
             <div>
