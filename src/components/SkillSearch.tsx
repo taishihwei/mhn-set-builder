@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { armorGradeOf, computeStats, optimizeSkillBuilds, PARTS, weaponGradeOf } from "../lib/game";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { armorGradeOf, computeStats, indexData, optimizeSkillBuilds, PARTS, weaponGradeOf } from "../lib/game";
 import WeaponPicker from "./WeaponPicker";
 import { elementIcon, thumb, weaponTypeIcon } from "../lib/ui";
 import type { Build, GameData, SkillSearchOptions, SkillSearchResult, SkillSearchTarget } from "../types";
@@ -46,13 +46,38 @@ export default function SkillSearch({ data, build, onChange }: Props) {
   const [hasSearched, setHasSearched] = useState(false);
   const [weaponPickerOpen, setWeaponPickerOpen] = useState(false);
   const [validation, setValidation] = useState("");
+  const searchTimerRef = useRef<number | null>(null);
 
+  const indexes = useMemo(() => ({
+    ...indexData(data),
+    armorParts: new Map(data.armorParts.map((part) => [part.id, part])),
+    weaponTypes: new Map(data.weaponTypes.map((type) => [type.id, type])),
+  }), [data]);
+
+  useEffect(() => () => {
+    if (searchTimerRef.current !== null) {
+      window.clearTimeout(searchTimerRef.current);
+    }
+  }, []);
+
+  const normalizedQuery = query.trim().toLowerCase();
   const skills = useMemo(
-    () => data.skills.filter((skill) => skill.name.toLowerCase().includes(query.trim().toLowerCase())),
-    [data.skills, query],
+    () => data.skills.filter((skill) => skill.name.toLowerCase().includes(normalizedQuery)),
+    [data.skills, normalizedQuery],
   );
   const hasSkillQuery = query.trim().length > 0;
-  const targets = Object.entries(selected).map(([id, level]) => ({ id, level } satisfies SkillSearchTarget));
+  const targets = useMemo(
+    () => Object.entries(selected).map(([id, level]) => ({ id, level } satisfies SkillSearchTarget)),
+    [selected],
+  );
+
+  const cancelPendingSearch = () => {
+    if (searchTimerRef.current !== null) {
+      window.clearTimeout(searchTimerRef.current);
+      searchTimerRef.current = null;
+    }
+    setSearching(false);
+  };
 
   const toggleSkill = (id: string, max: number) => {
     setSelected((current) => {
@@ -61,6 +86,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
       else next[id] = max;
       return next;
     });
+    cancelPendingSearch();
     setResults([]);
     setHasSearched(false);
     setValidation("");
@@ -79,13 +105,18 @@ export default function SkillSearch({ data, build, onChange }: Props) {
     setQuery("");
     setHasSearched(true);
     setSearching(true);
-    window.setTimeout(() => {
+    if (searchTimerRef.current !== null) {
+      window.clearTimeout(searchTimerRef.current);
+    }
+    searchTimerRef.current = window.setTimeout(() => {
       setResults(optimizeSkillBuilds(data, targets, options, build.target, build.weapon));
       setSearching(false);
+      searchTimerRef.current = null;
     }, 20);
   };
 
   const clearSearch = () => {
+    cancelPendingSearch();
     setSelected({});
     setQuery("");
     setOptions({ includeWeaponSkills: false, includeDrifts: true });
@@ -96,6 +127,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
   };
 
   const clearSkillConditions = () => {
+    cancelPendingSearch();
     setSelected({});
     setQuery("");
     setResults([]);
@@ -103,12 +135,12 @@ export default function SkillSearch({ data, build, onChange }: Props) {
     setValidation("");
   };
 
-  const skillName = (id: string) => data.skills.find((skill) => skill.id === id)?.name ?? id;
-  const weapon = build.weapon ? data.weapons.find((entry) => entry.id === build.weapon?.id) ?? null : null;
+  const skillName = useCallback((id: string) => indexes.skills.get(id)?.name ?? id, [indexes.skills]);
+  const weapon = build.weapon ? indexes.weapons.get(build.weapon.id) ?? null : null;
   const weaponGrade = weapon && build.weapon ? weaponGradeOf(weapon, build.weapon.grade) : null;
   const weaponElement = weapon ? data.elements[weapon.element] : null;
   const selectWeapon = (id: string) => {
-    const found = data.weapons.find((entry) => entry.id === id);
+    const found = indexes.weapons.get(id);
     if (!found) return;
       onChange({
         ...build,
@@ -118,18 +150,19 @@ export default function SkillSearch({ data, build, onChange }: Props) {
           level: found.grades[found.grades.length - 1].levels.length,
         },
     });
+    cancelPendingSearch();
     setValidation("");
     setResults([]);
     setHasSearched(false);
     setWeaponPickerOpen(false);
   };
-  const officialMonsterIcon = (series: string) => {
+  const officialMonsterIcon = useCallback((series: string) => {
     const monsterId = series.replace(/^SERIES_/, "").toLowerCase();
-    return data.monsters.find((entry) => entry.id === monsterId) ?? null;
-  };
-  const equipmentRows = (result: SkillSearchResult) => {
+    return indexes.monsters.get(monsterId) ?? null;
+  }, [indexes.monsters]);
+  const equipmentRows = useCallback((result: SkillSearchResult) => {
     const rows: { key: string; part: ResultPart; label: string; name: string; meta: string; image: string; monsterIcon: string; monsterName: string; skills: string[]; weaponType?: string }[] = [];
-    const resultWeapon = result.build.weapon ? data.weapons.find((entry) => entry.id === result.build.weapon?.id) : null;
+    const resultWeapon = result.build.weapon ? indexes.weapons.get(result.build.weapon.id) ?? null : null;
     if (resultWeapon && result.build.weapon) {
       const grade = weaponGradeOf(resultWeapon, result.build.weapon.grade);
       const monster = officialMonsterIcon(resultWeapon.series);
@@ -148,14 +181,14 @@ export default function SkillSearch({ data, build, onChange }: Props) {
     }
     PARTS.forEach((part) => {
       const selection = result.build.armor[part];
-      const piece = selection ? data.armor.find((entry) => entry.id === selection.id) : null;
+      const piece = selection ? indexes.armor.get(selection.id) ?? null : null;
       if (!piece || !selection) return;
       const grade = armorGradeOf(piece, selection.grade);
       const monster = officialMonsterIcon(piece.series);
       rows.push({
         key: part,
         part: part as ResultPart,
-        label: data.armorParts.find((entry) => entry.id === part)?.name ?? part,
+        label: indexes.armorParts.get(part)?.name ?? part,
         name: piece.name,
         meta: "",
         image: piece.image,
@@ -168,7 +201,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
       });
     });
     return rows;
-  };
+  }, [indexes.armor, indexes.armorParts, indexes.weapons, officialMonsterIcon, skillName]);
 
   const searchState = searching
     ? { tone: "searching", title: "正在計算最佳配裝", detail: "正在依照目前技能與搜尋選項整理結果。" }
@@ -193,6 +226,24 @@ export default function SkillSearch({ data, build, onChange }: Props) {
       completeCount,
     };
   }, [results]);
+
+  const preparedResults = useMemo(
+    () => results.map((result, index) => {
+      const stats = computeStats(data, result.build);
+      const percent = Math.round(result.completion * 100);
+      const achievedTargets = targets.filter((target) => (result.achieved[target.id] ?? 0) >= target.level).length;
+      return {
+        result,
+        index,
+        percent,
+        rows: equipmentRows(result),
+        stats,
+        achievedTargets,
+        missingTargets: targets.length - achievedTargets,
+      };
+    }),
+    [data, equipmentRows, results, targets],
+  );
 
   return (
     <section className="skill-search panel">
@@ -239,7 +290,8 @@ export default function SkillSearch({ data, build, onChange }: Props) {
                   value={target.level}
                   aria-label={`${skillName(target.id)}目標等級`}
                   onChange={(event) => {
-                    setSelected({ ...selected, [target.id]: Number(event.target.value) });
+                    setSelected((current) => ({ ...current, [target.id]: Number(event.target.value) }));
+                    cancelPendingSearch();
                     setResults([]);
                     setHasSearched(false);
                     setValidation("");
@@ -289,6 +341,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
             checked={options.includeWeaponSkills}
             onChange={(event) => {
               setOptions({ ...options, includeWeaponSkills: event.target.checked });
+              cancelPendingSearch();
               setValidation("");
               setResults([]);
               setHasSearched(false);
@@ -302,6 +355,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
             checked={options.includeDrifts}
             onChange={(event) => {
               setOptions({ ...options, includeDrifts: event.target.checked });
+              cancelPendingSearch();
               setResults([]);
               setHasSearched(false);
             }}
@@ -316,7 +370,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
             <>
               <img src={thumb(weapon.image, 120)} alt={weapon.name} />
               <div className="search-weapon-info">
-                <span className="chip">{data.weaponTypes.find((entry) => entry.id === weapon.type)?.name ?? weapon.type}</span>
+                <span className="chip">{indexes.weaponTypes.get(weapon.type)?.name ?? weapon.type}</span>
                 {weaponElement && weapon.element !== "NO_ELEMENT" ? (
                   <span className="search-weapon-element-icon" title={weaponElement.name} aria-label={weaponElement.name}>
                     <img src={elementIcon(weapon.element)} alt={weaponElement.name} />
@@ -330,7 +384,18 @@ export default function SkillSearch({ data, build, onChange }: Props) {
                 </div>
               </div>
               <div className="search-weapon-controls">
-                <button className="btn btn-ghost btn-sm" type="button" onClick={() => onChange({ ...build, weapon: null })}>卸下武器</button>
+                <button
+                  className="btn btn-ghost btn-sm"
+                  type="button"
+                  onClick={() => {
+                    cancelPendingSearch();
+                    setResults([]);
+                    setHasSearched(false);
+                    onChange({ ...build, weapon: null });
+                  }}
+                >
+                  卸下武器
+                </button>
               </div>
             </>
           ) : (
@@ -390,11 +455,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
               </div>
             )}
           </div>
-          {results.map((result, index) => {
-            const percent = Math.round(result.completion * 100);
-            const achievedTargets = targets.filter((target) => (result.achieved[target.id] ?? 0) >= target.level).length;
-            const missingTargets = targets.length - achievedTargets;
-            return (
+          {preparedResults.map(({ result, index, percent, rows, stats, achievedTargets, missingTargets }) => (
               <article className="search-result" key={`${index}-${result.completion}`}>
                 <div className="result-header">
                   <div className="result-rank">#{index + 1}</div>
@@ -413,7 +474,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
                   {index === 0 && <span className="result-best-badge">推薦首選</span>}
                 </div>
                 <div className="result-equipment-list">
-                  {equipmentRows(result).map((row) => (
+                  {rows.map((row) => (
                     <div className="result-equipment" key={row.key}>
                       <span className="result-equipment-label" aria-label={row.label} title={row.label}>
                         <ResultPartIcon part={row.part} weaponType={row.weaponType} />
@@ -434,14 +495,13 @@ export default function SkillSearch({ data, build, onChange }: Props) {
                 <div className="result-targets">
                   <div className="result-targets-title">目前技能</div>
                   <div className="result-actual-skills">
-                    {computeStats(data, result.build).skills.map((total) => (
+                    {stats.skills.map((total) => (
                       <span className="chip skill" key={total.skill.id}>{total.skill.name} Lv{Math.min(total.level, total.skill.max)}</span>
                     ))}
                   </div>
                 </div>
               </article>
-            );
-          })}
+          ))}
         </div>
       )}
 
