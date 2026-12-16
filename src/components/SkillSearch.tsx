@@ -182,6 +182,18 @@ export default function SkillSearch({ data, build, onChange }: Props) {
             ? { tone: "warning", title: "還需要選擇武器", detail: "包含武器技能時，請先選擇一把武器。" }
             : { tone: "ready", title: "條件已準備", detail: `已選 ${targets.length} 項技能，可調整等級後搜尋。` };
 
+  const resultComparison = useMemo(() => {
+    if (!results.length) return null;
+    const completionValues = results.map((result) => result.completion);
+    const average = completionValues.reduce((sum, value) => sum + value, 0) / results.length;
+    const completeCount = results.filter((result) => result.completion >= 1).length;
+    return {
+      best: Math.round(Math.max(...completionValues) * 100),
+      average: Math.round(average * 100),
+      completeCount,
+    };
+  }, [results]);
+
   return (
     <section className="skill-search panel">
       <div className="skill-query">
@@ -366,11 +378,22 @@ export default function SkillSearch({ data, build, onChange }: Props) {
       {results.length > 0 && (
         <div className="search-results">
           <div className="results-heading">
-            <h3>最佳配裝結果</h3>
-            <span>完成率由高到低</span>
+            <div>
+              <h3>最佳配裝結果</h3>
+              <span>完成率由高到低排列</span>
+            </div>
+            {resultComparison && (
+              <div className="result-comparison" aria-label="配裝結果比較摘要">
+                <span><b>{resultComparison.best}%</b> 最高</span>
+                <span><b>{resultComparison.average}%</b> 平均</span>
+                <span><b>{resultComparison.completeCount}</b> 組全達成</span>
+              </div>
+            )}
           </div>
           {results.map((result, index) => {
             const percent = Math.round(result.completion * 100);
+            const achievedTargets = targets.filter((target) => (result.achieved[target.id] ?? 0) >= target.level).length;
+            const missingTargets = targets.length - achievedTargets;
             return (
               <article className="search-result" key={`${index}-${result.completion}`}>
                 <div className="result-header">
@@ -379,8 +402,16 @@ export default function SkillSearch({ data, build, onChange }: Props) {
                     <strong className="result-percent">{percent}%</strong>
                     <span className="result-percent-label">完成率</span>
                   </div>
+                  <div className="result-card-status">
+                    <b>{achievedTargets}/{targets.length}</b>
+                    <span>目標技能</span>
+                  </div>
                 </div>
                 <div className="completion-track"><i style={{ width: `${percent}%` }} /></div>
+                <div className="result-card-meta">
+                  <span>{missingTargets ? `尚缺 ${missingTargets} 項目標技能` : "已達成全部目標技能"}</span>
+                  {index === 0 && <span className="result-best-badge">推薦首選</span>}
+                </div>
                 <div className="result-equipment-list">
                   {equipmentRows(result).map((row) => (
                     <div className="result-equipment" key={row.key}>
