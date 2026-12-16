@@ -60,6 +60,8 @@ export default function SkillSearch({ data, build, onChange }: Props) {
       else next[id] = max;
       return next;
     });
+    setResults([]);
+    setValidation("");
   };
 
   const search = () => {
@@ -87,6 +89,13 @@ export default function SkillSearch({ data, build, onChange }: Props) {
     setResults([]);
     setValidation("");
     if (build.weapon) onChange({ ...build, weapon: null });
+  };
+
+  const clearSkillConditions = () => {
+    setSelected({});
+    setQuery("");
+    setResults([]);
+    setValidation("");
   };
 
   const skillName = (id: string) => data.skills.find((skill) => skill.id === id)?.name ?? id;
@@ -169,32 +178,47 @@ export default function SkillSearch({ data, build, onChange }: Props) {
         />
       </div>
 
-      {options.includeWeaponSkills && !build.weapon && <p className="search-validation">請先選擇武器，才能搜尋包含武器技能的組合。</p>}
+      {options.includeWeaponSkills && !build.weapon && (
+        <p className="search-validation search-validation-action">
+          <span>請先選擇武器，才能搜尋包含武器技能的組合。</span>
+          <button type="button" onClick={() => setWeaponPickerOpen(true)}>選擇武器</button>
+        </p>
+      )}
       {validation && <p className="search-validation">{validation}</p>}
 
       {targets.length > 0 && (
-        <div className="selected-skills">
-          {targets.map((target) => (
-            <span className="selected-skill" key={target.id}>
-              {skillName(target.id)}
-              <select
-                value={target.level}
-                aria-label={`${skillName(target.id)}目標等級`}
-                onChange={(event) => setSelected({ ...selected, [target.id]: Number(event.target.value) })}
-              >
-                {Array.from({ length: data.skills.find((skill) => skill.id === target.id)?.max ?? target.level }, (_, i) => i + 1).map(
-                  (level) => (
-                    <option key={level} value={level}>
-                      Lv{level}
-                    </option>
-                  ),
-                )}
-              </select>
-              <button type="button" onClick={() => toggleSkill(target.id, target.level)} aria-label={`移除${skillName(target.id)}`}>
-                ×
-              </button>
-            </span>
-          ))}
+        <div className="selected-skills-section">
+          <div className="selected-skills-heading">
+            <span>已選技能 <b>{targets.length}</b></span>
+            <button type="button" onClick={clearSkillConditions}>清除技能</button>
+          </div>
+          <div className="selected-skills">
+            {targets.map((target) => (
+              <span className="selected-skill" key={target.id}>
+                {skillName(target.id)}
+                <select
+                  value={target.level}
+                  aria-label={`${skillName(target.id)}目標等級`}
+                  onChange={(event) => {
+                    setSelected({ ...selected, [target.id]: Number(event.target.value) });
+                    setResults([]);
+                    setValidation("");
+                  }}
+                >
+                  {Array.from({ length: data.skills.find((skill) => skill.id === target.id)?.max ?? target.level }, (_, i) => i + 1).map(
+                    (level) => (
+                      <option key={level} value={level}>
+                        Lv{level}
+                      </option>
+                    ),
+                  )}
+                </select>
+                <button type="button" onClick={() => toggleSkill(target.id, target.level)} aria-label={`移除${skillName(target.id)}`}>
+                  ×
+                </button>
+              </span>
+            ))}
+          </div>
         </div>
       )}
 
@@ -298,7 +322,12 @@ export default function SkillSearch({ data, build, onChange }: Props) {
         </div>
       </div>
 
-      {options.includeWeaponSkills && !build.weapon && <p className="search-validation">請先選擇武器，才能搜尋包含武器技能的組合。</p>}
+      {options.includeWeaponSkills && !build.weapon && (
+        <p className="search-validation search-validation-action">
+          <span>請先選擇武器，才能搜尋包含武器技能的組合。</span>
+          <button type="button" onClick={() => setWeaponPickerOpen(true)}>選擇武器</button>
+        </p>
+      )}
       {validation && <p className="search-validation">{validation}</p>}
 
       {results.length > 0 && (
