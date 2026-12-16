@@ -43,6 +43,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
   const [options, setOptions] = useState<SkillSearchOptions>({ includeWeaponSkills: false, includeDrifts: true });
   const [results, setResults] = useState<SkillSearchResult[]>([]);
   const [searching, setSearching] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
   const [weaponPickerOpen, setWeaponPickerOpen] = useState(false);
   const [validation, setValidation] = useState("");
 
@@ -61,6 +62,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
       return next;
     });
     setResults([]);
+    setHasSearched(false);
     setValidation("");
   };
 
@@ -75,6 +77,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
     }
     setValidation("");
     setQuery("");
+    setHasSearched(true);
     setSearching(true);
     window.setTimeout(() => {
       setResults(optimizeSkillBuilds(data, targets, options, build.target, build.weapon));
@@ -87,6 +90,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
     setQuery("");
     setOptions({ includeWeaponSkills: false, includeDrifts: true });
     setResults([]);
+    setHasSearched(false);
     setValidation("");
     if (build.weapon) onChange({ ...build, weapon: null });
   };
@@ -95,6 +99,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
     setSelected({});
     setQuery("");
     setResults([]);
+    setHasSearched(false);
     setValidation("");
   };
 
@@ -112,8 +117,10 @@ export default function SkillSearch({ data, build, onChange }: Props) {
           grade: found.grades[found.grades.length - 1].g,
           level: found.grades[found.grades.length - 1].levels.length,
         },
-      });
+    });
     setValidation("");
+    setResults([]);
+    setHasSearched(false);
     setWeaponPickerOpen(false);
   };
   const officialMonsterIcon = (series: string) => {
@@ -163,6 +170,18 @@ export default function SkillSearch({ data, build, onChange }: Props) {
     return rows;
   };
 
+  const searchState = searching
+    ? { tone: "searching", title: "正在計算最佳配裝", detail: "正在依照目前技能與搜尋選項整理結果。" }
+    : hasSearched && results.length > 0
+      ? { tone: "success", title: `已找到 ${results.length} 組配裝`, detail: "結果已依完成率由高到低排列。" }
+      : hasSearched
+        ? { tone: "empty", title: "沒有符合的配裝", detail: "可以降低技能等級，或調整武器技能與漂流石選項。" }
+        : !targets.length
+          ? { tone: "idle", title: "第 1 步：搜尋並選擇技能", detail: "輸入技能名稱後勾選技能，開始建立搜尋條件。" }
+          : options.includeWeaponSkills && !build.weapon
+            ? { tone: "warning", title: "還需要選擇武器", detail: "包含武器技能時，請先選擇一把武器。" }
+            : { tone: "ready", title: "條件已準備", detail: `已選 ${targets.length} 項技能，可調整等級後搜尋。` };
+
   return (
     <section className="skill-search panel">
       <div className="skill-query">
@@ -176,6 +195,14 @@ export default function SkillSearch({ data, build, onChange }: Props) {
           placeholder="搜尋技能名稱…"
           aria-label="搜尋技能名稱"
         />
+      </div>
+
+      <div className={`search-flow-state ${searchState.tone}`} role="status" aria-live="polite">
+        <span className="search-flow-indicator" aria-hidden="true" />
+        <div>
+          <strong>{searchState.title}</strong>
+          <span>{searchState.detail}</span>
+        </div>
       </div>
 
       {options.includeWeaponSkills && !build.weapon && (
@@ -202,6 +229,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
                   onChange={(event) => {
                     setSelected({ ...selected, [target.id]: Number(event.target.value) });
                     setResults([]);
+                    setHasSearched(false);
                     setValidation("");
                   }}
                 >
@@ -251,6 +279,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
               setOptions({ ...options, includeWeaponSkills: event.target.checked });
               setValidation("");
               setResults([]);
+              setHasSearched(false);
             }}
           />
           <span>包含武器技能</span>
@@ -259,7 +288,11 @@ export default function SkillSearch({ data, build, onChange }: Props) {
           <input
             type="checkbox"
             checked={options.includeDrifts}
-            onChange={(event) => setOptions({ ...options, includeDrifts: event.target.checked })}
+            onChange={(event) => {
+              setOptions({ ...options, includeDrifts: event.target.checked });
+              setResults([]);
+              setHasSearched(false);
+            }}
           />
           <span>包含漂流石技能</span>
         </label>
@@ -378,6 +411,13 @@ export default function SkillSearch({ data, build, onChange }: Props) {
               </article>
             );
           })}
+        </div>
+      )}
+
+      {hasSearched && !searching && results.length === 0 && (
+        <div className="search-empty-state">
+          <strong>目前沒有符合條件的組合</strong>
+          <span>請嘗試降低目標技能等級，或調整武器技能與漂流石選項後再搜尋。</span>
         </div>
       )}
 
