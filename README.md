@@ -33,6 +33,7 @@ python3 scripts/build_data.py    # 產生 public/data/game.json
 ```bash
 pnpm install
 pnpm dev        # http://localhost:3000
+pnpm test       # 核心邏輯與資料完整性測試（Vitest）
 pnpm build      # 產生 dist/
 pnpm preview    # 預覽正式建置
 ```
