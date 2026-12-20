@@ -61,6 +61,23 @@ WEAPON_TYPES = [
 
 PLACEHOLDER = re.compile(r"\{([a-z_]+?)_(\d+)\}")
 
+# Weapon-type-specific specs from the official data, kept verbatim: the
+# insect-glaive filter in WeaponPicker reads insectGlaiveSpec, and
+# customizationSpec.styleSelectable marks weapons that can pick a style
+# (needed for future style support). The rest (bowgun ammo, bow arrows,
+# phial/shelling/melody types) enable the same kind of per-type filtering.
+# Together they add ~108 KB to the ~1.75 MB game.json.
+WEAPON_SPEC_FIELDS = (
+    "customizationSpec",
+    "insectGlaiveSpec",
+    "bowgunSpec",
+    "bowSpec",
+    "switchAxeSpec",
+    "chargeBladeSpec",
+    "gunlanceSpec",
+    "huntingHornSpec",
+)
+
 # The guide ships no SERIES_NAME_* strings for the starter bone weapons.
 BONE_SERIES = {
     "SERIES_BONEWEAPON": "骨武器系列",
@@ -192,21 +209,23 @@ def build_weapons(page, skills, translations):
                     "sp": [grade["specialSkill"]["kind"], grade["specialSkill"]["level"]] if grade.get("specialSkill") else None,
                 }
             )
-        rows.append(
-            {
-                "id": weapon["id"],
-                "name": base_name,
-                "type": weapon["category"],
-                "element": weapon["element"],
-                "series": weapon["series"],
-                "seriesName": tr.get(
-                    f"SERIES_NAME_{weapon['seriesId']}",
-                    BONE_SERIES.get(weapon["series"], weapon["series"]),
-                ),
-                "image": weapon["grades"][0].get("imageUrl", ""),
-                "grades": grades,
-            }
-        )
+        row = {
+            "id": weapon["id"],
+            "name": base_name,
+            "type": weapon["category"],
+            "element": weapon["element"],
+            "series": weapon["series"],
+            "seriesName": tr.get(
+                f"SERIES_NAME_{weapon['seriesId']}",
+                BONE_SERIES.get(weapon["series"], weapon["series"]),
+            ),
+            "image": weapon["grades"][0].get("imageUrl", ""),
+            "grades": grades,
+        }
+        for field in WEAPON_SPEC_FIELDS:
+            if weapon.get(field) is not None:
+                row[field] = weapon[field]
+        rows.append(row)
     rows.sort(key=lambda r: (order.index(r["type"]) if r["type"] in order else 99, r["seriesName"], r["name"]))
     missing = sorted({s[0] for r in rows for g in r["grades"] for s in g["skills"]} - set(skills_index))
     if missing:

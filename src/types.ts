@@ -56,9 +56,51 @@ export interface WeaponGrade {
 }
 
 export interface InsectGlaiveSpec {
+  kinsectType: string;
+  assetKey: string;
   attackType: "PIERCE" | "POWDER" | "SMASH";
   parameterType: "PARAMETER_TYPE_POWER" | "PARAMETER_TYPE_QUICK" | "PARAMETER_TYPE_STAMINA";
   attackAttribute: "ATTACK_ATTRIBUTE_CUT" | "ATTACK_ATTRIBUTE_BLUNT";
+  attackLevel: string;
+  staminaLevel: string;
+  bonusKind: string;
+  imageUrl: string;
+}
+
+export interface CustomizationSpec {
+  customizable: boolean;
+  styleSelectable: boolean;
+}
+
+export interface BowgunSpec {
+  ammo: {
+    type: { id: number; type: string; element: ElementCode; color: string };
+    capacity: string;
+    recoil: string;
+    reload: string;
+  }[];
+}
+
+export interface BowSpec {
+  arrows: string[];
+}
+
+export interface SwitchAxeSpec {
+  phialType: string;
+  swordModeElementAttack: number;
+}
+
+export interface ChargeBladeSpec {
+  phialType: string;
+}
+
+export interface GunlanceSpec {
+  shellingType: string;
+}
+
+export interface HuntingHornSpec {
+  melody: string[];
+  uniquePattern: string;
 }
 
 export interface Weapon {
@@ -70,7 +112,14 @@ export interface Weapon {
   seriesName: string;
   image: string;
   grades: WeaponGrade[];
+  customizationSpec?: CustomizationSpec;
   insectGlaiveSpec?: InsectGlaiveSpec;
+  bowgunSpec?: BowgunSpec;
+  bowSpec?: BowSpec;
+  switchAxeSpec?: SwitchAxeSpec;
+  chargeBladeSpec?: ChargeBladeSpec;
+  gunlanceSpec?: GunlanceSpec;
+  huntingHornSpec?: HuntingHornSpec;
 }
 
 export interface MonsterPart {
