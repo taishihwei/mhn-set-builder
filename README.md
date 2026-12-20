@@ -26,7 +26,7 @@ python3 scripts/scrape_sp.py     # 各武器類型的 SP 技能名稱
 python3 scripts/build_data.py    # 產生 public/data/game.json
 ```
 
-`scripts/raw/` 是抓取結果快取（未納入版本控制），`public/data/game.json` 是網站實際載入的資料檔。
+`scripts/raw/` 是抓取結果快取（未納入版本控制），`public/data/game.json` 是網站實際載入的資料檔。完整更新流程與檢查清單見 [docs/data-update.md](docs/data-update.md)。
 
 ## 開發
 
