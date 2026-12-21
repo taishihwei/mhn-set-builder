@@ -282,6 +282,26 @@ export default function SkillSearch({ data, build, onChange }: Props) {
 
       {validation && <p className="search-validation">{validation}</p>}
 
+      {hasSkillQuery && (
+        <>
+          <div className="result-count skill-result-count">符合 {skills.length} 項技能</div>
+          {skills.length > 0 ? (
+            <div className="skill-search-list">
+              {skills.map((skill) => (
+                <label className={`skill-option ${selected[skill.id] ? "selected" : ""}`} key={skill.id}>
+                  <input type="checkbox" checked={Boolean(selected[skill.id])} onChange={() => toggleSkill(skill.id, skill.max)} />
+                  <span>
+                    <strong>{skill.name}</strong>
+                  </span>
+                </label>
+              ))}
+            </div>
+          ) : (
+            <div className="empty-hint skill-empty-hint">找不到符合「{query}」的技能</div>
+          )}
+        </>
+      )}
+
       {targets.length > 0 && (
         <div className="selected-skills-section">
           <div className="selected-skills-heading">
@@ -314,26 +334,6 @@ export default function SkillSearch({ data, build, onChange }: Props) {
             })}
           </div>
         </div>
-      )}
-
-      {hasSkillQuery && (
-        <>
-          <div className="result-count skill-result-count">符合 {skills.length} 項技能</div>
-          {skills.length > 0 ? (
-            <div className="skill-search-list">
-              {skills.map((skill) => (
-                <label className={`skill-option ${selected[skill.id] ? "selected" : ""}`} key={skill.id}>
-                  <input type="checkbox" checked={Boolean(selected[skill.id])} onChange={() => toggleSkill(skill.id, skill.max)} />
-                  <span>
-                    <strong>{skill.name}</strong>
-                  </span>
-                </label>
-              ))}
-            </div>
-          ) : (
-            <div className="empty-hint skill-empty-hint">找不到符合「{query}」的技能</div>
-          )}
-        </>
       )}
 
       <div className="search-options">
