@@ -5,11 +5,14 @@ import {
   computeStats,
   currentSkillLevel,
   decodeBuild,
+  decodeShared,
   emptyBuild,
   encodeBuild,
+  formatBuildText,
   indexData,
   optimizeSkillBuilds,
   packBuild,
+  resultFromBuild,
   skillLevelText,
   unpackBuild,
   weaponGradeOf,
@@ -226,6 +229,64 @@ describe("build sharing", () => {
   it("returns null for invalid share codes", () => {
     expect(decodeBuild("!!!not-a-build!!!")).toBeNull();
     expect(decodeBuild("")).toBeNull();
+  });
+
+  it("round-trips search targets and options for shared result cards", () => {
+    const build = fullBuild();
+    const search = {
+      targets: [
+        { id: "ATTACK_BOOST", level: 5 },
+        { id: "CRITICAL_EYE", level: 3 },
+      ],
+      options: { includeWeaponSkills: true, includeDrifts: false },
+    };
+    const decoded = decodeShared(encodeBuild(build, search));
+    expect(decoded?.build).toEqual(build);
+    expect(decoded?.targets).toEqual(search.targets);
+    expect(decoded?.options).toEqual(search.options);
+  });
+
+  it("decodes old share codes without search targets", () => {
+    const decoded = decodeShared(encodeBuild(fullBuild()));
+    expect(decoded?.targets).toEqual([]);
+    expect(decoded?.options).toEqual({ includeWeaponSkills: false, includeDrifts: true });
+  });
+
+  it("rebuilds a shared result card with completion from the set itself", () => {
+    const data = makeData();
+    const targets = [
+      { id: "ATTACK_BOOST", level: 5 },
+      { id: "CRITICAL_EYE", level: 3 },
+    ];
+    const counted = resultFromBuild(data, fullBuild(), targets, {
+      includeWeaponSkills: true,
+      includeDrifts: true,
+    });
+    expect(counted.achieved.ATTACK_BOOST).toBe(5);
+    expect(counted.achieved.CRITICAL_EYE).toBe(3);
+    expect(counted.completion).toBe(1);
+    // Weapon kept as context only: its 看破 Lv2 must not inflate the result.
+    const uncounted = resultFromBuild(data, fullBuild(), targets, {
+      includeWeaponSkills: false,
+      includeDrifts: true,
+    });
+    expect(uncounted.achieved.CRITICAL_EYE).toBe(1);
+    expect(uncounted.completion).toBeCloseTo(6 / 8);
+  });
+
+  it("formats a plain-text build summary with link", () => {
+    const text = formatBuildText(
+      makeData(),
+      fullBuild(),
+      [{ id: "ATTACK_BOOST", level: 5 }],
+      { includeWeaponSkills: true, includeDrifts: true },
+      "https://example.com/#b=abc",
+    );
+    expect(text).toContain("【MHN 配裝】測試大劍 10");
+    expect(text).toContain("目標：攻擊 Lv5");
+    expect(text).toContain("頭：HEAD atk G10（漂流石：看破）");
+    expect(text).toContain("技能：攻擊 Lv5");
+    expect(text).toContain("連結：https://example.com/#b=abc");
   });
 });
 

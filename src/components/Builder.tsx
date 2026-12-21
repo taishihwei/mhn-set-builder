@@ -1,13 +1,17 @@
 import SkillSearch from "./SkillSearch";
+import type { SharedSearch } from "../lib/game";
 import type { Build, GameData } from "../types";
 
 interface Props {
   data: GameData;
   build: Build;
+  initialSearch: SharedSearch | null;
   onChange: (build: Build) => void;
+  onSearchChange: (search: SharedSearch) => void;
+  notify: (message: string) => void;
 }
 
-export default function Builder({ data, build, onChange }: Props) {
+export default function Builder({ data, build, initialSearch, onChange, onSearchChange, notify }: Props) {
   return (
     <div>
       <div className="page-intro">
@@ -18,8 +22,10 @@ export default function Builder({ data, build, onChange }: Props) {
       <SkillSearch
         data={data}
         build={build}
-        onApply={onChange}
+        initialSearch={initialSearch}
         onChange={onChange}
+        onSearchChange={onSearchChange}
+        notify={notify}
       />
 
     </div>
