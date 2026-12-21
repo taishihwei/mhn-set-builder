@@ -1,16 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  armorGradeOf,
-  computeStats,
-  encodeBuild,
-  formatBuildText,
-  indexData,
-  optimizeSkillBuilds,
-  PARTS,
-  resultFromBuild,
-  weaponGradeOf,
-} from "../lib/game";
-import type { SharedSearch, SkillTotal } from "../lib/game";
+import { armorGradeOf, computeStats, indexData, optimizeSkillBuilds, PARTS, weaponGradeOf } from "../lib/game";
+import type { SkillTotal } from "../lib/game";
 import WeaponPicker from "./WeaponPicker";
 import { canSelectStyle, styleName, stylesForType } from "../lib/styles";
 import { elementIcon, thumb, weaponTypeIcon } from "../lib/ui";
@@ -19,10 +9,8 @@ import type { Build, GameData, SkillSearchOptions, SkillSearchResult, SkillSearc
 interface Props {
   data: GameData;
   build: Build;
-  initialSearch: SharedSearch | null;
+  onApply: (build: Build) => void;
   onChange: (build: Build) => void;
-  onSearchChange: (search: SharedSearch) => void;
-  notify: (message: string) => void;
 }
 
 type ResultPart = "weapon" | "HEAD" | "CHEST" | "ARMS" | "TORSO" | "LEGS";
@@ -75,26 +63,13 @@ function SkillLevelSegments({ total, isTarget }: { total: SkillTotal; isTarget: 
   );
 }
 
-export default function SkillSearch({ data, build, initialSearch, onChange, onSearchChange, notify }: Props) {
-  const initialTargets = (initialSearch?.targets ?? []).filter((target) =>
-    data.skills.some((skill) => skill.id === target.id),
-  );
-  const initialOptions = initialSearch?.options ?? { includeWeaponSkills: false, includeDrifts: true };
-  // A shared link carries a complete set: restore it as a result card.
-  const initialResults =
-    initialTargets.length && PARTS.every((part) => build.armor[part])
-      ? [resultFromBuild(data, build, initialTargets, initialOptions)]
-      : [];
-  const [selected, setSelected] = useState<Record<string, number>>(() =>
-    Object.fromEntries(initialTargets.map((target) => [target.id, target.level])),
-  );
+export default function SkillSearch({ data, build, onChange }: Props) {
+  const [selected, setSelected] = useState<Record<string, number>>({});
   const [query, setQuery] = useState("");
-  const [options, setOptions] = useState<SkillSearchOptions>(initialOptions);
-  const [results, setResults] = useState<SkillSearchResult[]>(initialResults);
-  const [sharedResult, setSharedResult] = useState(initialResults.length > 0);
-  const [openShare, setOpenShare] = useState<number | null>(null);
+  const [options, setOptions] = useState<SkillSearchOptions>({ includeWeaponSkills: false, includeDrifts: true });
+  const [results, setResults] = useState<SkillSearchResult[]>([]);
   const [searching, setSearching] = useState(false);
-  const [hasSearched, setHasSearched] = useState(initialResults.length > 0);
+  const [hasSearched, setHasSearched] = useState(false);
   const [weaponPickerOpen, setWeaponPickerOpen] = useState(false);
   const [validation, setValidation] = useState("");
   const searchTimerRef = useRef<number | null>(null);
@@ -122,19 +97,6 @@ export default function SkillSearch({ data, build, initialSearch, onChange, onSe
     [selected],
   );
 
-  useEffect(() => {
-    onSearchChange({ targets, options });
-  }, [targets, options, onSearchChange]);
-
-  useEffect(() => {
-    if (openShare === null) return;
-    const close = (event: MouseEvent) => {
-      if (!(event.target as HTMLElement).closest(".result-share")) setOpenShare(null);
-    };
-    document.addEventListener("click", close);
-    return () => document.removeEventListener("click", close);
-  }, [openShare]);
-
   const cancelPendingSearch = () => {
     if (searchTimerRef.current !== null) {
       window.clearTimeout(searchTimerRef.current);
@@ -152,7 +114,6 @@ export default function SkillSearch({ data, build, initialSearch, onChange, onSe
     });
     cancelPendingSearch();
     setResults([]);
-    setSharedResult(false);
     setHasSearched(false);
     setValidation("");
   };
@@ -168,7 +129,6 @@ export default function SkillSearch({ data, build, initialSearch, onChange, onSe
     }
     setValidation("");
     setQuery("");
-    setSharedResult(false);
     setHasSearched(true);
     setSearching(true);
     if (searchTimerRef.current !== null) {
@@ -187,14 +147,9 @@ export default function SkillSearch({ data, build, initialSearch, onChange, onSe
     setQuery("");
     setOptions({ includeWeaponSkills: false, includeDrifts: true });
     setResults([]);
-    setSharedResult(false);
     setHasSearched(false);
     setValidation("");
-    onChange({
-      ...build,
-      weapon: null,
-      armor: Object.fromEntries(PARTS.map((part) => [part, null])),
-    });
+    if (build.weapon) onChange({ ...build, weapon: null });
   };
 
   const clearSkillConditions = () => {
@@ -202,7 +157,6 @@ export default function SkillSearch({ data, build, initialSearch, onChange, onSe
     setSelected({});
     setQuery("");
     setResults([]);
-    setSharedResult(false);
     setHasSearched(false);
     setValidation("");
   };
@@ -225,7 +179,6 @@ export default function SkillSearch({ data, build, initialSearch, onChange, onSe
     cancelPendingSearch();
     setValidation("");
     setResults([]);
-    setSharedResult(false);
     setHasSearched(false);
     setWeaponPickerOpen(false);
   };
@@ -281,54 +234,6 @@ export default function SkillSearch({ data, build, initialSearch, onChange, onSe
     return rows;
   }, [indexes.armor, indexes.armorParts, indexes.weapons, officialMonsterIcon, skillName]);
 
-
-  const shareBuildFor = (result: SkillSearchResult): Build => ({
-    ...result.build,
-    // Keep the chosen weapon as context even when its skills were not counted.
-    weapon: result.build.weapon ?? build.weapon,
-  });
-
-  const shareUrlFor = (result: SkillSearchResult) =>
-    `${window.location.origin}${window.location.pathname}#b=${encodeBuild(shareBuildFor(result), { targets, options })}`;
-
-  const copyText = async (text: string, message: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      notify(message);
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      document.body.appendChild(textarea);
-      textarea.select();
-      const ok = document.execCommand("copy");
-      textarea.remove();
-      notify(ok ? message : "複製失敗，請手動複製網址");
-    }
-  };
-
-  const shareLink = async (result: SkillSearchResult) => {
-    const url = shareUrlFor(result);
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: "MHN 配裝",
-          text: formatBuildText(data, shareBuildFor(result), targets, options),
-          url,
-        });
-        return;
-      } catch (error) {
-        if ((error as Error).name === "AbortError") return;
-      }
-    }
-    await copyText(url, "已複製分享連結");
-  };
-
-  const copyResultText = async (result: SkillSearchResult) => {
-    await copyText(
-      formatBuildText(data, shareBuildFor(result), targets, options, shareUrlFor(result)),
-      "已複製配裝文字",
-    );
-  };
 
   const resultComparison = useMemo(() => {
     if (!results.length) return null;
@@ -564,7 +469,7 @@ export default function SkillSearch({ data, build, initialSearch, onChange, onSe
           <div className="results-heading">
             <div>
               <h3>最佳配裝結果</h3>
-              <span>{sharedResult ? "分享的配裝，可調整技能後重新搜尋" : "完成率由高到低排列"}</span>
+              <span>完成率由高到低排列</span>
             </div>
             {resultComparison && (
               <div className="result-comparison" aria-label="配裝結果比較摘要">
@@ -577,7 +482,7 @@ export default function SkillSearch({ data, build, initialSearch, onChange, onSe
           {preparedResults.map(({ result, index, percent, rows, stats, achievedTargets, missingTargets }) => (
               <article className="search-result" key={`${index}-${result.completion}`}>
                 <div className="result-header">
-                  <div className="result-rank">{sharedResult ? "分享" : `#${index + 1}`}</div>
+                  <div className="result-rank">#{index + 1}</div>
                   <div>
                     <strong className="result-percent">{percent}%</strong>
                     <span className="result-percent-label">完成率</span>
@@ -586,46 +491,11 @@ export default function SkillSearch({ data, build, initialSearch, onChange, onSe
                     <b>{achievedTargets}/{targets.length}</b>
                     <span>目標技能</span>
                   </div>
-                  <div className="result-share">
-                    <button
-                      type="button"
-                      className="result-share-button"
-                      aria-haspopup="menu"
-                      aria-expanded={openShare === index}
-                      onClick={() => setOpenShare(openShare === index ? null : index)}
-                    >
-                      分享
-                    </button>
-                    {openShare === index && (
-                      <div className="result-share-menu" role="menu">
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => {
-                            setOpenShare(null);
-                            void shareLink(result);
-                          }}
-                        >
-                          分享連結
-                        </button>
-                        <button
-                          type="button"
-                          role="menuitem"
-                          onClick={() => {
-                            setOpenShare(null);
-                            void copyResultText(result);
-                          }}
-                        >
-                          複製文字
-                        </button>
-                      </div>
-                    )}
-                  </div>
                 </div>
                 <div className="completion-track"><i style={{ width: `${percent}%` }} /></div>
                 <div className="result-card-meta">
                   <span>{missingTargets ? `尚缺 ${missingTargets} 項目標技能` : "已達成全部目標技能"}</span>
-                  {index === 0 && !sharedResult && <span className="result-best-badge">推薦首選</span>}
+                  {index === 0 && <span className="result-best-badge">推薦首選</span>}
                 </div>
                 <div className="result-equipment-list">
                   {rows.map((row) => (

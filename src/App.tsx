@@ -4,8 +4,7 @@ import Builder from "./components/Builder";
 import MonsterGuide from "./components/MonsterGuide";
 import SkillGuide from "./components/SkillGuide";
 import AboutView from "./components/AboutView";
-import { emptyBuild, encodeBuild, loadGameData, sharedFromLocation } from "./lib/game";
-import type { SharedSearch } from "./lib/game";
+import { buildFromLocation, emptyBuild, encodeBuild, loadGameData } from "./lib/game";
 import type { Build, GameData } from "./types";
 
 export type View = "builder" | "monsters" | "skills" | "about";
@@ -14,13 +13,7 @@ export default function App() {
   const [data, setData] = useState<GameData | null>(null);
   const [error, setError] = useState("");
   const [view, setView] = useState<View>("builder");
-  const [shared, setShared] = useState(() => sharedFromLocation());
-  const [sharedNonce, setSharedNonce] = useState(0);
-  const [build, setBuild] = useState<Build>(() => shared?.build ?? emptyBuild());
-  const [search, setSearch] = useState<SharedSearch>(() => ({
-    targets: shared?.targets ?? [],
-    options: shared?.options ?? { includeWeaponSkills: false, includeDrifts: true },
-  }));
+  const [build, setBuild] = useState<Build>(() => buildFromLocation() ?? emptyBuild());
   const [toast, setToast] = useState("");
   const toastTimer = useRef<number>();
 
@@ -36,24 +29,17 @@ export default function App() {
       .catch((err: Error) => setError(err.message));
   }, []);
 
-  // Keep the URL in sync so a build (and its search targets) can be shared
-  // simply by copying the link.
+  // Keep the URL in sync so a build can be shared simply by copying the link.
   useEffect(() => {
-    const hasContent = build.weapon || Object.values(build.armor).some(Boolean) || search.targets.length;
-    const hash = hasContent ? `#b=${encodeBuild(build, search)}` : "";
+    const hash = build.weapon || Object.values(build.armor).some(Boolean) ? `#b=${encodeBuild(build)}` : "";
     window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${hash}`);
-  }, [build, search]);
-
-  const onSearchChange = useCallback((next: SharedSearch) => setSearch(next), []);
+  }, [build]);
 
   useEffect(() => {
     const onHashChange = () => {
-      const next = sharedFromLocation();
-      if (next) {
-        setShared(next);
-        setSharedNonce((nonce) => nonce + 1);
-        setBuild(next.build);
-        setSearch({ targets: next.targets, options: next.options });
+      const shared = buildFromLocation();
+      if (shared) {
+        setBuild(shared);
         setView("builder");
         notify("已載入分享的配裝");
       }
@@ -98,13 +84,9 @@ export default function App() {
       <main className="page">
         {view === "builder" && (
           <Builder
-            key={sharedNonce}
             data={data}
             build={build}
-            initialSearch={shared ? { targets: shared.targets, options: shared.options } : null}
             onChange={setBuild}
-            onSearchChange={onSearchChange}
-            notify={notify}
           />
         )}
         {view === "monsters" && (

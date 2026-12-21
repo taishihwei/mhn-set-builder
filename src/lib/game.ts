@@ -157,32 +157,12 @@ export function currentSkillLevel(total: SkillTotal) {
 
 /* ---------------------------------------------------------------- sharing */
 
-type PackedArmorEntry =
-  | [string, number, string[]]
-  | [string, number, number, string[]];
-
 type PackedBuild = {
   n?: string;
-  w?: [string, number] | [string, number, number] | [string, number, number, string];
-  /** Armor entries aligned with PARTS; the object form is the pre-2026-12-22 encoding. */
-  a?: (PackedArmorEntry | null)[] | Record<string, PackedArmorEntry | null>;
+  w?: [string, number, number] | [string, number, number, string];
+  a?: Record<string, [string, number, number, string[]] | null>;
   t?: string;
-  /** Skill-search targets [skillId, level] so a shared result card can be restored. */
-  s?: [string, number][];
-  /** Skill-search options [includeWeaponSkills, includeDrifts] as 0/1. */
-  o?: [number, number];
 };
-
-export interface SharedSearch {
-  targets: SkillSearchTarget[];
-  options: SkillSearchOptions;
-}
-
-export interface SharedBuild {
-  build: Build;
-  targets: SkillSearchTarget[];
-  options: SkillSearchOptions;
-}
 
 export function packBuild(build: Build): PackedBuild {
   const packed: PackedBuild = {};
@@ -190,18 +170,15 @@ export function packBuild(build: Build): PackedBuild {
   if (build.weapon) {
     packed.w = build.weapon.style
       ? [build.weapon.id, build.weapon.grade, build.weapon.level, build.weapon.style]
-      : build.weapon.level === 1
-        ? [build.weapon.id, build.weapon.grade]
-        : [build.weapon.id, build.weapon.grade, build.weapon.level];
+      : [build.weapon.id, build.weapon.grade, build.weapon.level];
   }
   if (build.target) packed.t = build.target;
-  packed.a = PARTS.map((part) => {
+  const armor: PackedBuild["a"] = {};
+  PARTS.forEach((part) => {
     const entry = build.armor[part];
-    if (!entry) return null;
-    return entry.level === 1
-      ? ([entry.id, entry.grade, entry.drifts] as PackedArmorEntry)
-      : ([entry.id, entry.grade, entry.level, entry.drifts] as PackedArmorEntry);
+    armor[part] = entry ? [entry.id, entry.grade, entry.level, entry.drifts] : null;
   });
+  packed.a = armor;
   return packed;
 }
 
@@ -209,164 +186,42 @@ export function unpackBuild(packed: PackedBuild): Build {
   const build = emptyBuild();
   build.name = packed.n ?? "";
   if (packed.w) {
-    build.weapon = { id: packed.w[0], grade: packed.w[1], level: packed.w[2] ?? 1 };
+    build.weapon = { id: packed.w[0], grade: packed.w[1], level: packed.w[2] };
     if (packed.w[3]) build.weapon.style = packed.w[3];
   }
   if (packed.t) build.target = packed.t;
-  PARTS.forEach((part, index) => {
-    const entry = Array.isArray(packed.a) ? packed.a[index] : packed.a?.[part];
+  PARTS.forEach((part) => {
+    const entry = packed.a?.[part];
     if (entry) {
-      build.armor[part] = Array.isArray(entry[2])
-        ? { id: entry[0], grade: entry[1], level: 1, drifts: entry[2] }
-        : { id: entry[0], grade: entry[1], level: entry[2], drifts: entry[3] ?? [] };
+      build.armor[part] = { id: entry[0], grade: entry[1], level: entry[2], drifts: entry[3] ?? [] };
     }
   });
   return build;
 }
 
-export function encodeBuild(build: Build, search?: SharedSearch): string {
-  const packed = packBuild(build);
-  if (search && search.targets.length) {
-    packed.s = search.targets.map((target) => [target.id, target.level]);
-    // Default options (weapon skills off, drifts on) are omitted.
-    if (search.options.includeWeaponSkills || !search.options.includeDrifts) {
-      packed.o = [search.options.includeWeaponSkills ? 1 : 0, search.options.includeDrifts ? 1 : 0];
-    }
-  }
-  const json = JSON.stringify(packed);
+export function encodeBuild(build: Build): string {
+  const json = JSON.stringify(packBuild(build));
   const bytes = new TextEncoder().encode(json);
   let binary = "";
   bytes.forEach((byte) => (binary += String.fromCharCode(byte)));
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-export function decodeShared(code: string): SharedBuild | null {
+export function decodeBuild(code: string): Build | null {
   try {
     const base64 = code.replace(/-/g, "+").replace(/_/g, "/");
     const binary = atob(base64);
     const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
     const json = new TextDecoder().decode(bytes);
-    const packed = JSON.parse(json) as PackedBuild;
-    return {
-      build: unpackBuild(packed),
-      targets: (packed.s ?? [])
-        .filter((entry) => Array.isArray(entry) && typeof entry[0] === "string" && entry[1] > 0)
-        .map(([id, level]) => ({ id, level })),
-      options: {
-        includeWeaponSkills: packed.o ? packed.o[0] === 1 : false,
-        includeDrifts: packed.o ? packed.o[1] === 1 : true,
-      },
-    };
+    return unpackBuild(JSON.parse(json) as PackedBuild);
   } catch {
     return null;
   }
 }
 
-export function decodeBuild(code: string): Build | null {
-  return decodeShared(code)?.build ?? null;
-}
-
-export function sharedFromLocation(): SharedBuild | null {
-  const match = window.location.hash.match(/^#b=(.+)$/);
-  return match ? decodeShared(match[1]) : null;
-}
-
 export function buildFromLocation(): Build | null {
-  return sharedFromLocation()?.build ?? null;
-}
-
-/**
- * Rebuild a search-result card from a shared build so the recipient sees the
- * exact set that was shared, without re-running the optimizer.
- */
-export function resultFromBuild(
-  data: GameData,
-  build: Build,
-  targets: SkillSearchTarget[],
-  options: SkillSearchOptions,
-): SkillSearchResult {
-  const stats = computeStats(data, build);
-  const achieved: Record<string, number> = {};
-  stats.skills.forEach((total) => {
-    achieved[total.skill.id] = total.level;
-  });
-  if (!options.includeWeaponSkills && stats.weapon && build.weapon) {
-    // The shared weapon is context only; the original search did not count it.
-    weaponGradeOf(stats.weapon, build.weapon.grade).skills.forEach(([id, level]) => {
-      if (achieved[id]) achieved[id] = Math.max(0, achieved[id] - level);
-    });
-  }
-  return { build, completion: targetScore(achieved, targets), achieved };
-}
-
-const PART_LABELS: Record<string, string> = {
-  HEAD: "頭",
-  CHEST: "身",
-  ARMS: "腕",
-  TORSO: "腰",
-  LEGS: "腳",
-};
-
-/** Plain-text version of a result, for pasting into Facebook / LINE / forums. */
-export function formatBuildText(
-  data: GameData,
-  build: Build,
-  targets: SkillSearchTarget[],
-  options: SkillSearchOptions,
-  url?: string,
-): string {
-  const indexes = indexData(data);
-  const skillName = (id: string) => indexes.skills.get(id)?.name ?? id;
-  const result = resultFromBuild(data, build, targets, options);
-  const percent = Math.round(result.completion * 100);
-  const lines: string[] = [];
-
-  const weapon = build.weapon ? indexes.weapons.get(build.weapon.id) : undefined;
-  if (weapon && build.weapon) {
-    const style = styleName(weapon.type, build.weapon.style);
-    const title = weaponGradeOf(weapon, build.weapon.grade).name;
-    lines.push(`【MHN 配裝】${title}${style ? `（${style}）` : ""}｜完成率 ${percent}%`);
-  } else {
-    lines.push(`【MHN 配裝】完成率 ${percent}%`);
-  }
-
-  PARTS.forEach((part) => {
-    const selection = build.armor[part];
-    const piece = selection ? indexes.armor.get(selection.id) : undefined;
-    if (!selection || !piece) return;
-    const maxGrade = piece.grades[piece.grades.length - 1].g;
-    const grade = selection.grade < maxGrade ? ` G${selection.grade}` : "";
-    const drifts = selection.drifts.filter(Boolean).map(skillName);
-    lines.push(
-      `${PART_LABELS[part]} ${piece.name}${grade}${drifts.length ? `＋石 ${drifts.join("、")}` : ""}`,
-    );
-  });
-
-  const totals = computeStats(data, build).skills;
-  if (targets.length) {
-    const parts = targets.map((target) => {
-      const got = result.achieved[target.id] ?? 0;
-      const max = indexes.skills.get(target.id)?.max ?? target.level;
-      return got >= target.level
-        ? `${skillName(target.id)} Lv${Math.min(got, max)}`
-        : `${skillName(target.id)} Lv${got}/${target.level}`;
-    });
-    const allAchieved = targets.every((target) => (result.achieved[target.id] ?? 0) >= target.level);
-    lines.push(`技能：${parts.join("、")}（${allAchieved ? "目標全達成" : "目標未全達成"}）`);
-    const extras = totals
-      .filter((total) => !targets.some((target) => target.id === total.skill.id))
-      .sort((a, b) => b.level - a.level)
-      .map((total) => `${total.skill.name} Lv${Math.min(total.level, total.skill.max)}`);
-    if (extras.length) lines.push(`額外技能：${extras.join("、")}`);
-  } else if (totals.length) {
-    const parts = [...totals]
-      .sort((a, b) => b.level - a.level)
-      .map((total) => `${total.skill.name} Lv${Math.min(total.level, total.skill.max)}`);
-    lines.push(`技能：${parts.join("、")}`);
-  }
-
-  if (url) lines.push(`連結：${url}`);
-  return lines.join("\n");
+  const match = window.location.hash.match(/^#b=(.+)$/);
+  return match ? decodeBuild(match[1]) : null;
 }
 
 /* ------------------------------------------------------------ local store */
