@@ -63,7 +63,7 @@ function SkillLevelSegments({ total, isTarget }: { total: SkillTotal; isTarget: 
   );
 }
 
-export default function SkillSearch({ data, build, onChange }: Props) {
+export default function SkillSearch({ data, build, onApply, onChange }: Props) {
   const [selected, setSelected] = useState<Record<string, number>>({});
   const [query, setQuery] = useState("");
   const [options, setOptions] = useState<SkillSearchOptions>({ includeWeaponSkills: false, includeDrifts: true });
@@ -540,6 +540,26 @@ export default function SkillSearch({ data, build, onChange }: Props) {
                       })}
                   </div>
                 </div>
+                <button
+                  type="button"
+                  className="btn btn-primary result-apply-button"
+                  onClick={() =>
+                    onApply({
+                      ...result.build,
+                      weapon: (result.build.weapon ?? build.weapon)
+                        ? { ...(result.build.weapon ?? build.weapon)!, level: 5 }
+                        : null,
+                      armor: Object.fromEntries(
+                        PARTS.map((part) => [
+                          part,
+                          result.build.armor[part] ? { ...result.build.armor[part]!, level: 5 } : null,
+                        ]),
+                      ),
+                    })
+                  }
+                >
+                  套用這組並手動調整
+                </button>
               </article>
           ))}
         </div>

@@ -83,11 +83,7 @@ export default function App() {
 
       <main className="page">
         {view === "builder" && (
-          <Builder
-            data={data}
-            build={build}
-            onChange={setBuild}
-          />
+          <Builder data={data} build={build} onChange={setBuild} notify={notify} />
         )}
         {view === "monsters" && (
           <MonsterGuide data={data} />

@@ -5,6 +5,7 @@
 import { renderToString } from "react-dom/server";
 import fs from "node:fs";
 import Builder from "../src/components/Builder";
+import ManualBuild from "../src/components/ManualBuild";
 import MonsterGuide from "../src/components/MonsterGuide";
 import SkillGuide from "../src/components/SkillGuide";
 import AboutView from "../src/components/AboutView";
@@ -33,12 +34,13 @@ const noop = () => undefined;
 
 const views: Record<string, string> = {
   builder: renderToString(
-    <Builder data={data} build={build} onChange={noop} onSave={noop} onShare={noop} onGoMonsters={noop} />,
+    <Builder data={data} build={build} onChange={noop} notify={noop} />,
   ),
+  manual: renderToString(<ManualBuild data={data} build={build} onChange={noop} notify={noop} />),
   stats: renderToString(
-    <StatsPanel data={data} stats={stats} build={build} onName={noop} onSave={noop} onShare={noop} onClear={noop} />,
+    <StatsPanel data={data} stats={stats} build={build} onName={noop} onSave={noop} onClear={noop} />,
   ),
-  monsters: renderToString(<MonsterGuide data={data} onTarget={noop} />),
+  monsters: renderToString(<MonsterGuide data={data} />),
   skills: renderToString(<SkillGuide data={data} />),
   about: renderToString(<AboutView data={data} counts={data.meta.counts} />),
   saved: renderToString(
@@ -74,7 +76,7 @@ const assert = (condition: boolean, label: string) => {
   console.log(`${condition ? "ok" : "FAIL"} ${label}`);
   if (!condition) failed = true;
 };
-assert(html0Includes(views.builder, "凶豺龍棍棒"), "weapon grade name rendered");
+assert(html0Includes(views.manual, "手動配裝"), "manual build rendered");
 assert(stats.skills.some((skill) => skill.skill.id === "CRITICAL_EYE"), "drift skill counted");
 assert(stats.skills.some((skill) => skill.skill.id === "ATTACK_BOOST"), "armor skill counted");
 

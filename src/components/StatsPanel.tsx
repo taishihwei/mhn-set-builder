@@ -10,11 +10,10 @@ interface Props {
   build: Build;
   onName: (name: string) => void;
   onSave: (name: string) => void;
-  onShare: () => void;
   onClear: () => void;
 }
 
-export default function StatsPanel({ data, stats, build, onName, onSave, onShare, onClear }: Props) {
+export default function StatsPanel({ data, stats, build, onName, onSave, onClear }: Props) {
   const [name, setName] = useState(build.name);
   const element = data.elements[stats.element];
 
@@ -115,7 +114,7 @@ export default function StatsPanel({ data, stats, build, onName, onSave, onShare
 
       <section className="panel">
         <div className="panel-head">
-          <h3>儲存與分享</h3>
+          <h3>儲存配裝</h3>
         </div>
         <div className="panel-body" style={{ display: "grid", gap: 8 }}>
           <input
@@ -131,14 +130,9 @@ export default function StatsPanel({ data, stats, build, onName, onSave, onShare
               onName(event.target.value);
             }}
           />
-          <div style={{ display: "flex", gap: 8 }}>
-            <button className="btn btn-primary" style={{ flex: 1 }} onClick={save}>
-              儲存配裝
-            </button>
-            <button className="btn" style={{ flex: 1 }} onClick={onShare}>
-              分享配裝
-            </button>
-          </div>
+          <button className="btn btn-primary" onClick={save}>
+            儲存配裝
+          </button>
           <button className="btn btn-ghost btn-sm" onClick={onClear}>
             清空目前配裝
           </button>
