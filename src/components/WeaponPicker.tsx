@@ -18,6 +18,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
   const [attackType, setAttackType] = useState("ALL");
   const [parameterType, setParameterType] = useState("ALL");
   const [attackAttribute, setAttackAttribute] = useState("ALL");
+  const [bonusKind, setBonusKind] = useState("ALL");
   const [styleOnly, setStyleOnly] = useState(false);
   const skillName = (id: string) => data.skills.find((skill) => skill.id === id)?.name ?? id;
 
@@ -25,6 +26,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
   const insectAttackTypes = useMemo(() => [...new Set(insectGlaives.map((weapon) => weapon.insectGlaiveSpec!.attackType))], [insectGlaives]);
   const insectParameterTypes = useMemo(() => [...new Set(insectGlaives.map((weapon) => weapon.insectGlaiveSpec!.parameterType))], [insectGlaives]);
   const insectAttackAttributes = useMemo(() => [...new Set(insectGlaives.map((weapon) => weapon.insectGlaiveSpec!.attackAttribute))], [insectGlaives]);
+  const insectBonusKinds = useMemo(() => [...new Set(insectGlaives.map((weapon) => weapon.insectGlaiveSpec!.bonusKind))], [insectGlaives]);
 
   const attackTypeNames: Record<string, string> = { PIERCE: "飛翔型", POWDER: "粉塵型", SMASH: "共鬥型" };
   const parameterTypeNames: Record<string, string> = {
@@ -36,6 +38,18 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
     ATTACK_ATTRIBUTE_CUT: "切斷",
     ATTACK_ATTRIBUTE_BLUNT: "打擊",
   };
+  const bonusKindNames: Record<string, string> = {
+    PIERCE_TYPE_1: "追擊頻率UP",
+    PIERCE_TYPE_2: "制空",
+    SMASH_TYPE_1: "昏厥威力UP",
+    SMASH_TYPE_2: "全力共鬥攻擊",
+    SMASH_TYPE_3: "強化時屬性值UP",
+    POWDER_TYPE_1: "強化時最大耐力UP",
+    POWDER_TYPE_2: "強爆粉塵",
+    POWDER_TYPE_3: "連爆粉塵",
+    ENHANCEMENT_HARVEST_UP: "解除採集限制",
+    EXTEND_ENHANCEMENT: "善於採集",
+  };
 
   const selectType = (nextType: string) => {
     setType(nextType);
@@ -43,6 +57,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
       setAttackType("ALL");
       setParameterType("ALL");
       setAttackAttribute("ALL");
+      setBonusKind("ALL");
     }
   };
 
@@ -56,6 +71,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
         if (attackType !== "ALL" && weapon.insectGlaiveSpec.attackType !== attackType) return false;
         if (parameterType !== "ALL" && weapon.insectGlaiveSpec.parameterType !== parameterType) return false;
         if (attackAttribute !== "ALL" && weapon.insectGlaiveSpec.attackAttribute !== attackAttribute) return false;
+        if (bonusKind !== "ALL" && weapon.insectGlaiveSpec.bonusKind !== bonusKind) return false;
       }
       if (!needle) return true;
       return (
@@ -65,7 +81,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
         stylesForType(weapon.type).some((style) => style.name.includes(needle))
       );
     });
-  }, [attackAttribute, attackType, data.weapons, element, parameterType, query, styleOnly, type]);
+  }, [attackAttribute, attackType, bonusKind, data.weapons, element, parameterType, query, styleOnly, type]);
 
   return (
     <Modal title="選擇武器" onClose={onClose}>
@@ -117,6 +133,10 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
               <option value="ALL">全部攻擊系統</option>
               {insectAttackAttributes.map((value) => <option key={value} value={value}>{attackAttributeNames[value] ?? value}</option>)}
             </select>
+            <select aria-label="獵蟲加成" value={bonusKind} onChange={(event) => setBonusKind(event.target.value)}>
+              <option value="ALL">全部獵蟲加成</option>
+              {Object.keys(bonusKindNames).filter((value) => insectBonusKinds.includes(value)).map((value) => <option key={value} value={value}>{bonusKindNames[value]}</option>)}
+            </select>
           </>
         )}
       </div>
@@ -143,6 +163,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
                     </span>
                   )}
                   {weapon.customizationSpec?.styleSelectable && <span className="chip muted">可選風格</span>}
+                  {weapon.insectGlaiveSpec && <span className="chip muted">{bonusKindNames[weapon.insectGlaiveSpec.bonusKind] ?? weapon.insectGlaiveSpec.bonusKind}</span>}
                   {highestGrade.skills.map(([id, level]) => (
                     <span className="chip" key={id}>
                       {skillName(id)} Lv{level}
