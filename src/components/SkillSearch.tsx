@@ -393,6 +393,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
         <div className={`search-weapon ${weapon ? "has-weapon" : "needs-weapon"}`}>
           {weapon && weaponGrade && build.weapon ? (
             <>
+              <div className="search-weapon-main">
               <img src={thumb(weapon.image, 120)} alt={weapon.name} />
               <div className="search-weapon-info">
                 <span className="chip">{indexes.weaponTypes.get(weapon.type)?.name ?? weapon.type}</span>
@@ -408,25 +409,27 @@ export default function SkillSearch({ data, build, onChange }: Props) {
                   {weaponGrade.skills.map(([id, level]) => <span className="chip" key={id}>{skillName(id)} Lv{level}</span>)}
                 </div>
               </div>
+              </div>
               <div className="search-weapon-controls">
                 {canSelectStyle(weapon, build.weapon.grade) && (
-                  <select
-                    aria-label="選擇風格"
-                    value={build.weapon.style ?? ""}
-                    onChange={(event) =>
-                      onChange({
-                        ...build,
-                        weapon: { ...build.weapon!, style: event.target.value || null },
-                      })
-                    }
-                  >
-                    <option value="">無風格</option>
-                    {stylesForType(weapon.type).map((style) => (
-                      <option key={style.id} value={style.id}>
+                  <div className="style-segmented" role="group" aria-label="選擇風格">
+                    {[{ id: "", name: "無風格" }, ...stylesForType(weapon.type)].map((style) => (
+                      <button
+                        key={style.id || "none"}
+                        type="button"
+                        className={(build.weapon!.style ?? "") === style.id ? "on" : ""}
+                        aria-pressed={(build.weapon!.style ?? "") === style.id}
+                        onClick={() =>
+                          onChange({
+                            ...build,
+                            weapon: { ...build.weapon!, style: style.id || null },
+                          })
+                        }
+                      >
                         {style.name}
-                      </option>
+                      </button>
                     ))}
-                  </select>
+                  </div>
                 )}
                 <button
                   className="btn btn-ghost btn-sm"
@@ -438,7 +441,7 @@ export default function SkillSearch({ data, build, onChange }: Props) {
                     onChange({ ...build, weapon: null });
                   }}
                 >
-                  卸下武器
+                  卸下
                 </button>
               </div>
             </>

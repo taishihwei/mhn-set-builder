@@ -1926,8 +1926,14 @@ a {
 }
 
 .search-weapon.has-weapon {
-  position: relative;
-  padding-top: 10px;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.search-weapon-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .search-weapon.needs-weapon {
@@ -1964,10 +1970,6 @@ a {
 .search-weapon-info {
   min-width: 0;
   flex: 1;
-}
-
-.search-weapon.has-weapon .search-weapon-info {
-  padding-right: 104px;
 }
 
 .search-weapon-info .chip {
@@ -2011,24 +2013,44 @@ a {
 
 .search-weapon-controls {
   display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
   justify-content: flex-end;
 }
 
-.search-weapon.has-weapon .search-weapon-controls {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  width: auto;
+.style-segmented {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
 }
 
-.search-weapon-controls select {
-  border: 1px solid var(--line);
-  background: var(--panel-soft);
-  padding: 6px 7px;
-  font-size: 11px;
+.style-segmented button {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.style-segmented button + button {
+  border-left: 1px solid var(--line);
+}
+
+.style-segmented button.on {
+  background: var(--gold);
+  color: #141310;
+  font-weight: 700;
+}
+
+.search-weapon-controls .btn {
+  flex: none;
 }
 
 .search-validation {
