@@ -340,6 +340,19 @@ export default function SkillSearch({ data, build, onChange }: Props) {
         <label className="check-label">
           <input
             type="checkbox"
+            checked={options.includeDrifts}
+            onChange={(event) => {
+              setOptions({ ...options, includeDrifts: event.target.checked });
+              cancelPendingSearch();
+              setResults([]);
+              setHasSearched(false);
+            }}
+          />
+          <span>包含漂流石技能</span>
+        </label>
+        <label className="check-label">
+          <input
+            type="checkbox"
             checked={options.includeWeaponSkills}
             onChange={(event) => {
               setOptions({ ...options, includeWeaponSkills: event.target.checked });
@@ -350,19 +363,6 @@ export default function SkillSearch({ data, build, onChange }: Props) {
             }}
           />
           <span>包含武器技能</span>
-        </label>
-        <label className="check-label">
-          <input
-            type="checkbox"
-            checked={options.includeDrifts}
-            onChange={(event) => {
-              setOptions({ ...options, includeDrifts: event.target.checked });
-              cancelPendingSearch();
-              setResults([]);
-              setHasSearched(false);
-            }}
-          />
-          <span>包含漂流石技能</span>
         </label>
       </div>
 

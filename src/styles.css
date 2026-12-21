@@ -1460,8 +1460,9 @@ a {
 
 .search-options {
   display: flex;
+  flex-direction: column;
   gap: 8px;
-  margin: 12px 0 10px;
+  margin: 12px 0 0;
 }
 
 .search-options .check-label {
