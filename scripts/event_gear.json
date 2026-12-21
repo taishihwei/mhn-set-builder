@@ -163,7 +163,26 @@
   "勇猛": "BRAVERY",
   "邁進": "MOVE_FORWARD_STRENGTHEN",
   "SPスキル威力UP": "SPECIAL_BOOST",
-  "アクセルスイミング【2025】": "ACCEL_SWIMMING"
+  "アクセルスイミング【2025】": "ACCEL_SWIMMING",
+  "防禦性能": "GUARD",
+  "強化持續": "POWER_PROLONGER",
+  "行雲流水": "FEAT_OF_AGILITY",
+  "跳躍鐵人": "JUMP_MASTER",
+  "裝填速度": "RELOAD_SPEED",
+  "後座力減輕": "RECOIL_DOWN",
+  "爆破異常耐性": "BLAST_RESISTANCE",
+  "耳塞": "EARPLUGS",
+  "鎖定": "LOCK_ON",
+  "SP技能威力提升": "SPECIAL_BOOST",
+  "絕對迴避【SP】": "AUTO_JUST_DODGE",
+  "SP計量表加速【完美迴避】": "PERFECT_EVADE_SP_CHARGE",
+  "防禦強化": "GUARD_UP",
+  "反彈": "GUARD_REFLECT",
+  "看破": "CRITICAL_EYE",
+  "弱點特效": "WEAKNESS_EXPLOIT",
+  "攻擊活化": "POWERHOUSE",
+  "超會心": "CRITICAL_BOOST",
+  "絕對迴避": "AUTO_JUST_DODGE"
  },
  "weapons": [
   {
@@ -3250,7 +3269,7 @@
    "seriesName": "活動：冬日祭2026～2027",
    "event": "歲末狩獵年冬日祭2026～2027",
    "pending": true,
-   "note": "第二期：2026-12-23上線後收錄"
+   "note": "第二期維持pending：官方/mhnowcalc/GameWith/ludens/巴哈均無數值；僅解包截圖G10-5攻1649/冰1231/會心0%/SP Lv3未官方確認，起始階與10-5正式名未知，2026-12-23上線後補"
   },
   {
    "id": "EVENT_CARNIVAL2026_SWORD_SHIELD",
@@ -3260,8 +3279,87 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：逐階數值待核對"
+   "note": "GameWith無逐件頁；G6攻577與技能依ludens，G10-5攻2064/會心30%依Vortex彙總+遊戲截圖佐證，G7-G10逐階/會心進程/SP依共通曲線推估；風格強化上限Lv5；集中原Lv5因2026-12上限調整為Lv3；10-5中文名未官方核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "styleSelectable": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 577,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 764,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1003,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1314,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1723,
+      "elementAttack": 0,
+      "critical": 30,
+      "spLevel": 3,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2064,
+     "elementAttack": 0,
+     "critical": 30
+    }
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_DUAL_BLADES",
@@ -3271,8 +3369,87 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：逐階數值待核對"
+   "note": "GameWith無逐件頁；G6攻577與技能依ludens，G10-5攻2064/會心30%依Vortex彙總+遊戲截圖佐證，G7-G10逐階/會心進程/SP依共通曲線推估；風格強化上限Lv5；集中原Lv5因2026-12上限調整為Lv3；10-5中文名未官方核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "styleSelectable": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 577,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "強化持續",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 764,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "強化持續",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1003,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "強化持續",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1314,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "強化持續",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1723,
+      "elementAttack": 0,
+      "critical": 30,
+      "spLevel": 3,
+      "skills": [
+       [
+        "強化持續",
+        3
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2064,
+     "elementAttack": 0,
+     "critical": 30
+    }
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_GREAT_SWORD",
@@ -3282,8 +3459,87 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：逐階數值待核對"
+   "note": "GameWith無逐件頁；G6攻577與技能依ludens，G10-5攻2064/會心30%依Vortex彙總+遊戲截圖佐證，G7-G10逐階/會心進程/SP依共通曲線推估；風格強化上限Lv5；集中原Lv5因2026-12上限調整為Lv3；10-5中文名未官方核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "styleSelectable": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 577,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 764,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1003,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1314,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1723,
+      "elementAttack": 0,
+      "critical": 30,
+      "spLevel": 3,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2064,
+     "elementAttack": 0,
+     "critical": 30
+    }
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_LONG_SWORD",
@@ -3293,8 +3549,87 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：逐階數值待核對"
+   "note": "GameWith無逐件頁；G6攻577與技能依ludens，G10-5攻2064/會心30%依Vortex彙總+遊戲截圖佐證，G7-G10逐階/會心進程/SP依共通曲線推估；風格強化上限Lv5；集中原Lv5因2026-12上限調整為Lv3；10-5中文名未官方核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "styleSelectable": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 577,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 764,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1003,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1314,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1723,
+      "elementAttack": 0,
+      "critical": 30,
+      "spLevel": 3,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2064,
+     "elementAttack": 0,
+     "critical": 30
+    }
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_HAMMER",
@@ -3304,8 +3639,87 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：逐階數值待核對"
+   "note": "GameWith無逐件頁；G6攻577與技能依ludens，G10-5攻2064/會心30%依Vortex彙總+遊戲截圖佐證，G7-G10逐階/會心進程/SP依共通曲線推估；風格強化上限Lv5；集中原Lv5因2026-12上限調整為Lv3；10-5中文名未官方核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "styleSelectable": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 577,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 764,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1003,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1314,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1723,
+      "elementAttack": 0,
+      "critical": 30,
+      "spLevel": 3,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2064,
+     "elementAttack": 0,
+     "critical": 30
+    }
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_HUNTING_HORN",
@@ -3315,8 +3729,87 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：逐階數值待核對"
+   "note": "GameWith無逐件頁；G6攻577與技能依ludens，G10-5攻2064/會心30%依Vortex彙總+遊戲截圖佐證，G7-G10逐階/會心進程/SP依共通曲線推估；風格強化上限Lv5；集中原Lv5因2026-12上限調整為Lv3；10-5中文名未官方核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "styleSelectable": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 577,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "強化持續",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 764,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "強化持續",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1003,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "強化持續",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1314,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "強化持續",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1723,
+      "elementAttack": 0,
+      "critical": 30,
+      "spLevel": 3,
+      "skills": [
+       [
+        "強化持續",
+        3
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2064,
+     "elementAttack": 0,
+     "critical": 30
+    }
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_LANCE",
@@ -3326,8 +3819,87 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：逐階數值待核對"
+   "note": "GameWith無逐件頁；G6攻577與技能依ludens，G10-5攻2064/會心30%依Vortex彙總+遊戲截圖佐證，G7-G10逐階/會心進程/SP依共通曲線推估；風格強化上限Lv5；集中原Lv5因2026-12上限調整為Lv3；10-5中文名未官方核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "styleSelectable": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 577,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 764,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1003,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1314,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1723,
+      "elementAttack": 0,
+      "critical": 30,
+      "spLevel": 3,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2064,
+     "elementAttack": 0,
+     "critical": 30
+    }
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_GUNLANCE",
@@ -3337,8 +3909,92 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：逐階數值待核對"
+   "note": "GameWith無逐件頁；G6攻577與技能依ludens，G10-5攻2064/會心30%依Vortex彙總+遊戲截圖佐證，G7-G10逐階/會心進程/SP依共通曲線推估；風格強化上限Lv5；集中原Lv5因2026-12上限調整為Lv3；10-5中文名未官方核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "styleSelectable": true,
+   "nameUnverified": true,
+   "spec": {
+    "gunlanceSpec": {
+     "shellingType": "SHELLING_WIDE"
+    }
+   },
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 577,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 764,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1003,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1314,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1723,
+      "elementAttack": 0,
+      "critical": 30,
+      "spLevel": 3,
+      "skills": [
+       [
+        "防禦性能",
+        5
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2064,
+     "elementAttack": 0,
+     "critical": 30
+    }
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_SWITCH_AXE",
@@ -3348,8 +4004,87 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：逐階數值待核對"
+   "note": "GameWith無逐件頁；G6攻577與技能依ludens，G10-5攻2064/會心30%依Vortex彙總+遊戲截圖佐證，G7-G10逐階/會心進程/SP依共通曲線推估；風格強化上限Lv5；集中原Lv5因2026-12上限調整為Lv3；10-5中文名未官方核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "styleSelectable": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 577,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 764,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1003,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1314,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1723,
+      "elementAttack": 0,
+      "critical": 30,
+      "spLevel": 3,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2064,
+     "elementAttack": 0,
+     "critical": 30
+    }
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_CHARGE_BLADE",
@@ -3359,8 +4094,92 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：逐階數值待核對"
+   "note": "GameWith無逐件頁；G6攻577與技能依ludens，G10-5攻2064/會心30%依Vortex彙總+遊戲截圖佐證，G7-G10逐階/會心進程/SP依共通曲線推估；風格強化上限Lv5；集中原Lv5因2026-12上限調整為Lv3；10-5中文名未官方核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "styleSelectable": true,
+   "nameUnverified": true,
+   "spec": {
+    "chargeBladeSpec": {
+     "phialType": "PHIAL_IMPACT"
+    }
+   },
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 577,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 764,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1003,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1314,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1723,
+      "elementAttack": 0,
+      "critical": 30,
+      "spLevel": 3,
+      "skills": [
+       [
+        "行雲流水",
+        3
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2064,
+     "elementAttack": 0,
+     "critical": 30
+    }
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_INSECT_GLAIVE",
@@ -3370,8 +4189,100 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：逐階數值待核對"
+   "note": "GameWith無逐件頁；G6攻577與技能依ludens，G10-5攻2064/會心30%依Vortex彙總+遊戲截圖佐證，G7-G10逐階/會心進程/SP依共通曲線推估；風格強化上限Lv5；集中原Lv5因2026-12上限調整為Lv3；10-5中文名未官方核實；獵蟲類型未知，spec暫以共鬥型推估",
+   "manual": true,
+   "estimatedLevels": true,
+   "styleSelectable": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 577,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "跳躍鐵人",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 764,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "跳躍鐵人",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1003,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "跳躍鐵人",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1314,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "跳躍鐵人",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1723,
+      "elementAttack": 0,
+      "critical": 30,
+      "spLevel": 3,
+      "skills": [
+       [
+        "跳躍鐵人",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2064,
+     "elementAttack": 0,
+     "critical": 30
+    }
+   },
+   "spec": {
+    "insectGlaiveSpec": {
+     "kinsectType": "SMASH_002",
+     "assetKey": "",
+     "attackType": "SMASH",
+     "attackAttribute": "ATTACK_ATTRIBUTE_CUT",
+     "parameterType": "PARAMETER_TYPE_QUICK",
+     "attackLevel": "ATTACK_LEVEL_LOW",
+     "staminaLevel": "STAMINA_LEVEL_STANDARD",
+     "bonusKind": "ENHANCEMENT_HARVEST_UP",
+     "imageUrl": ""
+    }
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_BOW",
@@ -3381,8 +4292,97 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：逐階數值待核對"
+   "note": "GameWith無逐件頁；G6攻577與技能依ludens，G10-5攻2064/會心30%依Vortex彙總+遊戲截圖佐證，G7-G10逐階/會心進程/SP依共通曲線推估；風格強化上限Lv5；集中原Lv5因2026-12上限調整為Lv3；10-5中文名未官方核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "styleSelectable": true,
+   "nameUnverified": true,
+   "spec": {
+    "bowSpec": {
+     "arrows": [
+      "ARROW_RAPID_01",
+      "ARROW_RAPID_02",
+      "ARROW_PIERCING_03",
+      "ARROW_PIERCING_04"
+     ]
+    }
+   },
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 577,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 764,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1003,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1314,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1723,
+      "elementAttack": 0,
+      "critical": 30,
+      "spLevel": 3,
+      "skills": [
+       [
+        "集中",
+        3
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2064,
+     "elementAttack": 0,
+     "critical": 30
+    }
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_HEAVY_BOWGUN",
@@ -3392,8 +4392,87 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：逐階數值待核對"
+   "note": "GameWith無逐件頁；G6攻577與技能依ludens，G10-5攻2064/會心30%依Vortex彙總+遊戲截圖佐證，G7-G10逐階/會心進程/SP依共通曲線推估；風格強化上限Lv5；集中原Lv5因2026-12上限調整為Lv3；10-5中文名未官方核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "styleSelectable": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 577,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "裝填速度",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 764,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "裝填速度",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1003,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "裝填速度",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1314,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "裝填速度",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1723,
+      "elementAttack": 0,
+      "critical": 30,
+      "spLevel": 3,
+      "skills": [
+       [
+        "裝填速度",
+        2
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2064,
+     "elementAttack": 0,
+     "critical": 30
+    }
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_LIGHT_BOWGUN",
@@ -3403,8 +4482,87 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：逐階數值待核對"
+   "note": "GameWith無逐件頁；G6攻577與技能依ludens，G10-5攻2064/會心30%依Vortex彙總+遊戲截圖佐證，G7-G10逐階/會心進程/SP依共通曲線推估；風格強化上限Lv5；集中原Lv5因2026-12上限調整為Lv3；10-5中文名未官方核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "styleSelectable": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 577,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "後座力減輕",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 764,
+      "elementAttack": 0,
+      "critical": 20,
+      "spLevel": 2,
+      "skills": [
+       [
+        "後座力減輕",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1003,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "後座力減輕",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1314,
+      "elementAttack": 0,
+      "critical": 25,
+      "spLevel": 3,
+      "skills": [
+       [
+        "後座力減輕",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1723,
+      "elementAttack": 0,
+      "critical": 30,
+      "spLevel": 3,
+      "skills": [
+       [
+        "後座力減輕",
+        2
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2064,
+     "elementAttack": 0,
+     "critical": 30
+    }
+   }
   }
  ],
  "armor": [
@@ -3632,9 +4790,58 @@
    "series": "EVENT_3RD_ANNIVERSARY",
    "seriesName": "活動：3週年守護者系列",
    "event": "3週年感謝祭2026",
-   "pending": true,
    "nameUnverified": true,
-   "note": "第二期：部位中文名與數值待確認"
+   "note": "GameWith/Altema無逐件頁；生產即G8、技能與1漂移槽G8解放依etims/wiki-db，防禦依標準曲線推估（G10-5防197截圖佐證）；部位中文名未核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "manualData": {
+    "kind": "armor",
+    "grades": [
+     {
+      "g": 8,
+      "defenseRange": [
+       139,
+       153
+      ],
+      "skills": [
+       [
+        "爆破異常耐性",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "defenseRange": [
+       160,
+       175
+      ],
+      "skills": [
+       [
+        "爆破異常耐性",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "defenseRange": [
+       182,
+       197
+      ],
+      "skills": [
+       [
+        "爆破異常耐性",
+        3
+       ]
+      ]
+     }
+    ],
+    "slotGrades": [
+     8,
+     null
+    ]
+   }
   },
   {
    "id": "EVENT_GUARDIAN_CHEST",
@@ -3643,9 +4850,58 @@
    "series": "EVENT_3RD_ANNIVERSARY",
    "seriesName": "活動：3週年守護者系列",
    "event": "3週年感謝祭2026",
-   "pending": true,
    "nameUnverified": true,
-   "note": "第二期：部位中文名與數值待確認"
+   "note": "GameWith/Altema無逐件頁；生產即G8、技能與1漂移槽G8解放依etims/wiki-db，防禦依標準曲線推估（G10-5防197截圖佐證）；部位中文名未核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "manualData": {
+    "kind": "armor",
+    "grades": [
+     {
+      "g": 8,
+      "defenseRange": [
+       139,
+       153
+      ],
+      "skills": [
+       [
+        "耳塞",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "defenseRange": [
+       160,
+       175
+      ],
+      "skills": [
+       [
+        "耳塞",
+        3
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "defenseRange": [
+       182,
+       197
+      ],
+      "skills": [
+       [
+        "耳塞",
+        3
+       ]
+      ]
+     }
+    ],
+    "slotGrades": [
+     8,
+     null
+    ]
+   }
   },
   {
    "id": "EVENT_GUARDIAN_ARMS",
@@ -3654,9 +4910,70 @@
    "series": "EVENT_3RD_ANNIVERSARY",
    "seriesName": "活動：3週年守護者系列",
    "event": "3週年感謝祭2026",
-   "pending": true,
    "nameUnverified": true,
-   "note": "第二期：部位中文名與數值待確認"
+   "note": "GameWith/Altema無逐件頁；生產即G8、技能與1漂移槽G8解放依etims/wiki-db，防禦依標準曲線推估（G10-5防197截圖佐證）；部位中文名未核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "manualData": {
+    "kind": "armor",
+    "grades": [
+     {
+      "g": 8,
+      "defenseRange": [
+       139,
+       153
+      ],
+      "skills": [
+       [
+        "鎖定",
+        1
+       ],
+       [
+        "跳躍鐵人",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "defenseRange": [
+       160,
+       175
+      ],
+      "skills": [
+       [
+        "鎖定",
+        1
+       ],
+       [
+        "跳躍鐵人",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "defenseRange": [
+       182,
+       197
+      ],
+      "skills": [
+       [
+        "鎖定",
+        1
+       ],
+       [
+        "跳躍鐵人",
+        1
+       ]
+      ]
+     }
+    ],
+    "slotGrades": [
+     8,
+     null
+    ]
+   }
   },
   {
    "id": "EVENT_GUARDIAN_TORSO",
@@ -3665,9 +4982,58 @@
    "series": "EVENT_3RD_ANNIVERSARY",
    "seriesName": "活動：3週年守護者系列",
    "event": "3週年感謝祭2026",
-   "pending": true,
    "nameUnverified": true,
-   "note": "第二期：部位中文名與數值待確認"
+   "note": "GameWith/Altema無逐件頁；生產即G8、技能與1漂移槽G8解放依etims/wiki-db，防禦依標準曲線推估（G10-5防197截圖佐證）；部位中文名未核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "manualData": {
+    "kind": "armor",
+    "grades": [
+     {
+      "g": 8,
+      "defenseRange": [
+       139,
+       153
+      ],
+      "skills": [
+       [
+        "裝填速度",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "defenseRange": [
+       160,
+       175
+      ],
+      "skills": [
+       [
+        "裝填速度",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "defenseRange": [
+       182,
+       197
+      ],
+      "skills": [
+       [
+        "裝填速度",
+        2
+       ]
+      ]
+     }
+    ],
+    "slotGrades": [
+     8,
+     null
+    ]
+   }
   },
   {
    "id": "EVENT_GUARDIAN_LEGS",
@@ -3676,9 +5042,70 @@
    "series": "EVENT_3RD_ANNIVERSARY",
    "seriesName": "活動：3週年守護者系列",
    "event": "3週年感謝祭2026",
-   "pending": true,
    "nameUnverified": true,
-   "note": "第二期：部位中文名與數值待確認"
+   "note": "GameWith/Altema無逐件頁；生產即G8、技能與1漂移槽G8解放依etims/wiki-db，防禦依標準曲線推估（G10-5防197截圖佐證）；部位中文名未核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "manualData": {
+    "kind": "armor",
+    "grades": [
+     {
+      "g": 8,
+      "defenseRange": [
+       139,
+       153
+      ],
+      "skills": [
+       [
+        "後座力減輕",
+        1
+       ],
+       [
+        "SP技能威力提升",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "defenseRange": [
+       160,
+       175
+      ],
+      "skills": [
+       [
+        "後座力減輕",
+        1
+       ],
+       [
+        "SP技能威力提升",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "defenseRange": [
+       182,
+       197
+      ],
+      "skills": [
+       [
+        "後座力減輕",
+        1
+       ],
+       [
+        "SP技能威力提升",
+        1
+       ]
+      ]
+     }
+    ],
+    "slotGrades": [
+     8,
+     null
+    ]
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_HEAD",
@@ -3687,8 +5114,87 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：GameWith未收錄"
+   "note": "GameWith無逐件頁；技能與1漂移槽G7解放依wiki-db逐件頁（與先前G6說法不符，採G7），防禦依標準曲線推估；起始階未知以G7起列；部位中文名依Carnival 2024格式推定未核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "armor",
+    "grades": [
+     {
+      "g": 7,
+      "defenseRange": [
+       119,
+       132
+      ],
+      "skills": [
+       [
+        "絕對迴避",
+        1
+       ],
+       [
+        "SP計量表加速【完美迴避】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "defenseRange": [
+       139,
+       153
+      ],
+      "skills": [
+       [
+        "絕對迴避",
+        1
+       ],
+       [
+        "SP計量表加速【完美迴避】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "defenseRange": [
+       160,
+       175
+      ],
+      "skills": [
+       [
+        "絕對迴避",
+        1
+       ],
+       [
+        "SP計量表加速【完美迴避】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "defenseRange": [
+       182,
+       197
+      ],
+      "skills": [
+       [
+        "絕對迴避",
+        1
+       ],
+       [
+        "SP計量表加速【完美迴避】",
+        1
+       ]
+      ]
+     }
+    ],
+    "slotGrades": [
+     7,
+     null
+    ]
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_CHEST",
@@ -3697,8 +5203,87 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：GameWith未收錄"
+   "note": "GameWith無逐件頁；技能與1漂移槽G7解放依wiki-db逐件頁（與先前G6說法不符，採G7），防禦依標準曲線推估；起始階未知以G7起列；部位中文名依Carnival 2024格式推定未核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "armor",
+    "grades": [
+     {
+      "g": 7,
+      "defenseRange": [
+       119,
+       132
+      ],
+      "skills": [
+       [
+        "裝填速度",
+        1
+       ],
+       [
+        "後座力減輕",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "defenseRange": [
+       139,
+       153
+      ],
+      "skills": [
+       [
+        "裝填速度",
+        1
+       ],
+       [
+        "後座力減輕",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "defenseRange": [
+       160,
+       175
+      ],
+      "skills": [
+       [
+        "裝填速度",
+        1
+       ],
+       [
+        "後座力減輕",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "defenseRange": [
+       182,
+       197
+      ],
+      "skills": [
+       [
+        "裝填速度",
+        1
+       ],
+       [
+        "後座力減輕",
+        1
+       ]
+      ]
+     }
+    ],
+    "slotGrades": [
+     7,
+     null
+    ]
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_ARMS",
@@ -3707,8 +5292,87 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：GameWith未收錄"
+   "note": "GameWith無逐件頁；技能與1漂移槽G7解放依wiki-db逐件頁（與先前G6說法不符，採G7），防禦依標準曲線推估；起始階未知以G7起列；部位中文名依Carnival 2024格式推定未核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "armor",
+    "grades": [
+     {
+      "g": 7,
+      "defenseRange": [
+       119,
+       132
+      ],
+      "skills": [
+       [
+        "防禦強化",
+        1
+       ],
+       [
+        "反彈",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "defenseRange": [
+       139,
+       153
+      ],
+      "skills": [
+       [
+        "防禦強化",
+        1
+       ],
+       [
+        "反彈",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "defenseRange": [
+       160,
+       175
+      ],
+      "skills": [
+       [
+        "防禦強化",
+        1
+       ],
+       [
+        "反彈",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "defenseRange": [
+       182,
+       197
+      ],
+      "skills": [
+       [
+        "防禦強化",
+        1
+       ],
+       [
+        "反彈",
+        1
+       ]
+      ]
+     }
+    ],
+    "slotGrades": [
+     7,
+     null
+    ]
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_TORSO",
@@ -3717,8 +5381,103 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：GameWith未收錄"
+   "note": "GameWith無逐件頁；技能與1漂移槽G7解放依wiki-db逐件頁（與先前G6說法不符，採G7），防禦依標準曲線推估；起始階未知以G7起列；部位中文名依Carnival 2024格式推定未核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "armor",
+    "grades": [
+     {
+      "g": 7,
+      "defenseRange": [
+       119,
+       132
+      ],
+      "skills": [
+       [
+        "鎖定",
+        1
+       ],
+       [
+        "看破",
+        1
+       ],
+       [
+        "弱點特效",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "defenseRange": [
+       139,
+       153
+      ],
+      "skills": [
+       [
+        "鎖定",
+        1
+       ],
+       [
+        "看破",
+        1
+       ],
+       [
+        "弱點特效",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "defenseRange": [
+       160,
+       175
+      ],
+      "skills": [
+       [
+        "鎖定",
+        1
+       ],
+       [
+        "看破",
+        1
+       ],
+       [
+        "弱點特效",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "defenseRange": [
+       182,
+       197
+      ],
+      "skills": [
+       [
+        "鎖定",
+        1
+       ],
+       [
+        "看破",
+        1
+       ],
+       [
+        "弱點特效",
+        1
+       ]
+      ]
+     }
+    ],
+    "slotGrades": [
+     7,
+     null
+    ]
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_LEGS",
@@ -3727,8 +5486,87 @@
    "series": "EVENT_CARNIVAL_2026",
    "seriesName": "活動：Carnival 2026",
    "event": "Carnival 2026",
-   "pending": true,
-   "note": "第二期：GameWith未收錄"
+   "note": "GameWith無逐件頁；技能與1漂移槽G7解放依wiki-db逐件頁（與先前G6說法不符，採G7），防禦依標準曲線推估；起始階未知以G7起列；部位中文名依Carnival 2024格式推定未核實",
+   "manual": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "manualData": {
+    "kind": "armor",
+    "grades": [
+     {
+      "g": 7,
+      "defenseRange": [
+       119,
+       132
+      ],
+      "skills": [
+       [
+        "攻擊活化",
+        1
+       ],
+       [
+        "超會心",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "defenseRange": [
+       139,
+       153
+      ],
+      "skills": [
+       [
+        "攻擊活化",
+        1
+       ],
+       [
+        "超會心",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "defenseRange": [
+       160,
+       175
+      ],
+      "skills": [
+       [
+        "攻擊活化",
+        1
+       ],
+       [
+        "超會心",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "defenseRange": [
+       182,
+       197
+      ],
+      "skills": [
+       [
+        "攻擊活化",
+        1
+       ],
+       [
+        "超會心",
+        1
+       ]
+      ]
+     }
+    ],
+    "slotGrades": [
+     7,
+     null
+    ]
+   }
   }
  ]
 }
