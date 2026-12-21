@@ -1,0 +1,3734 @@
+{
+ "_comment": "Event-exclusive gear absent from the official guide site. Names are zh G10-5 names; ids are stable (share codes). Stats come from GameWith pages (scrape_gamewith.py) or manualData when GameWith has no per-item page. pending entries are later phases and are not merged. MrBeast sword intentionally excluded.",
+ "skills": [
+  {
+   "id": "EVENT_HAPPY_NEW_YEAR_2024",
+   "name": "新年快樂【2024】",
+   "category": "OTHERS",
+   "max": 1,
+   "levels": [
+    {
+     "lv": 1,
+     "desc": "迎接新年的演出效果（活動專屬）",
+     "effect": []
+    }
+   ]
+  },
+  {
+   "id": "EVENT_HOT_SUMMER_2025",
+   "name": "熱情盛夏【2025】",
+   "category": "OTHERS",
+   "max": 1,
+   "levels": [
+    {
+     "lv": 1,
+     "desc": "夏日狩獵活動專屬效果",
+     "effect": []
+    }
+   ]
+  },
+  {
+   "id": "PARTBREAKER_HALLOWEEN",
+   "name": "破壞王【萬聖節】",
+   "category": "ATTACK_BOOST",
+   "max": 1,
+   "levels": [
+    {
+     "lv": 1,
+     "desc": "攻擊可破壞的部位時，累積傷害提升（萬聖節活動專屬）",
+     "effect": []
+    }
+   ]
+  },
+  {
+   "id": "PARTBREAKER_KYOCHI",
+   "name": "破壞王．境地",
+   "category": "ATTACK_BOOST",
+   "max": 1,
+   "levels": [
+    {
+     "lv": 1,
+     "desc": "部位破壞相關效果提升（萬聖節活動專屬）",
+     "effect": []
+    }
+   ]
+  },
+  {
+   "id": "SOLIDARITY_WINTER",
+   "name": "團結力【歲末狩獵年冬日祭】",
+   "category": "OTHERS",
+   "max": 1,
+   "levels": [
+    {
+     "lv": 1,
+     "desc": "冬日祭活動期間的團結力效果",
+     "effect": []
+    }
+   ]
+  },
+  {
+   "id": "BALLOON_CHARGE",
+   "name": "氣球衝撞",
+   "category": "ATTACK_BOOST",
+   "max": 1,
+   "levels": [
+    {
+     "lv": 1,
+     "desc": "SP技能或蓄力攻擊累積至最大時刀身膨脹，傷害增加",
+     "effect": []
+    }
+   ]
+  },
+  {
+   "id": "EGG_BOOST",
+   "name": "彩蛋爆發",
+   "category": "ATTACK_BOOST",
+   "max": 1,
+   "levels": [
+    {
+     "lv": 1,
+     "desc": "進入屬性強化狀態時盾發光，瓶爆炸威力大幅提升",
+     "effect": []
+    }
+   ]
+  },
+  {
+   "id": "ACCEL_SWIMMING",
+   "name": "急速勁泳【2025】",
+   "category": "BATTLE_ACTION",
+   "max": 1,
+   "levels": [
+    {
+     "lv": 1,
+     "desc": "夏日狩獵活動專屬效果",
+     "effect": []
+    }
+   ]
+  },
+  {
+   "id": "AWAKENING_STRIKE",
+   "name": "覺醒一擊",
+   "category": "ATTACK_BOOST",
+   "max": 3,
+   "levels": [
+    {
+     "lv": 1,
+     "desc": "覺醒一擊 Lv1（夏日祭典活動專屬）",
+     "effect": []
+    },
+    {
+     "lv": 2,
+     "desc": "覺醒一擊 Lv2（夏日祭典活動專屬）",
+     "effect": []
+    },
+    {
+     "lv": 3,
+     "desc": "覺醒一擊 Lv3（夏日祭典活動專屬）",
+     "effect": []
+    }
+   ]
+  }
+ ],
+ "skillMap": {
+  "精霊の加護": "DIVINE_BLESSING",
+  "防御": "DEFENSE_BOOST",
+  "強化持続": "POWER_PROLONGER",
+  "KO術": "SLUGGER",
+  "バルーンチャージ": "BALLOON_CHARGE",
+  "エッグブースト": "EGG_BOOST",
+  "アクセルスイミング": "ACCEL_SWIMMING",
+  "グループハント強化【攻撃】": "MULTI_ATTACK_BOOST",
+  "グループハント強化【防御】": "MULTIPLAYER_BOOST",
+  "回避距離UP": "EVADE_EXTENDER",
+  "団結力【ゆく年狩る年冬祭り】": "SOLIDARITY_WINTER",
+  "弾導強化": "BALLISTIC",
+  "凶会心": "BRUTAL_STRIKE",
+  "目覚めの一撃": "AWAKENING_STRIKE",
+  "ロックオン": "LOCK_ON",
+  "ジャスト回避強化": "ARTFUL_DODGER",
+  "ガード性能": "GUARD",
+  "集中": "FOCUS",
+  "破壊王【ハロウィン】": "PARTBREAKER_HALLOWEEN",
+  "破壊王・境地": "PARTBREAKER_KYOCHI",
+  "追撃": "BREAK_ATTACK_BOOST",
+  "ハッピーニューイヤー【2024】": "EVENT_HAPPY_NEW_YEAR_2024",
+  "超会心": "CRITICAL_BOOST",
+  "毒耐性": "POISON_RESISTANCE",
+  "見切り": "CRITICAL_EYE",
+  "反動軽減": "RECOIL_DOWN",
+  "SPスキル威力アップ": "SPECIAL_BOOST",
+  "耐震": "TREMOR_RESISTANCE",
+  "尻上がり": "RISING_TIDE",
+  "ホットサマー【2025】": "EVENT_HOT_SUMMER_2025",
+  "勇猛": "BRAVERY",
+  "邁進": "MOVE_FORWARD_STRENGTHEN",
+  "SPスキル威力UP": "SPECIAL_BOOST",
+  "アクセルスイミング【2025】": "ACCEL_SWIMMING"
+ },
+ "weapons": [
+  {
+   "id": "EVENT_LUCKY_DRAGON_HAMMER",
+   "name": "福運龍錘",
+   "type": "HAMMER",
+   "element": "DRAGON",
+   "series": "EVENT_LUNAR_NEW_YEAR_2024",
+   "seriesName": "活動：2024春節",
+   "event": "龍年萬勝2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/435543",
+   "estimatedLevels": true,
+   "note": "GameWith表僅到G10，G10-5推估"
+  },
+  {
+   "id": "EVENT_LUCKY_DRAGON_FAN",
+   "name": "招福龍扇",
+   "type": "DUAL_BLADES",
+   "element": "DRAGON",
+   "series": "EVENT_LUNAR_NEW_YEAR_2024",
+   "seriesName": "活動：2024春節",
+   "event": "龍年萬勝2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/435544",
+   "estimatedLevels": true,
+   "note": "GameWith表僅到G10，G10-5推估"
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_SWORD",
+   "name": "Carnival 2024之劍",
+   "type": "SWORD_SHIELD",
+   "element": "BLAST",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467894",
+   "estimatedLevels": true,
+   "elementAttackByGrade": {
+    "4": 159,
+    "5": 198,
+    "6": 237,
+    "7": 256,
+    "8": 275,
+    "9": 294,
+    "10": 313
+   },
+   "topElementAttack": 350,
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350"
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_DAGGER",
+   "name": "Carnival 2024小刀",
+   "type": "DUAL_BLADES",
+   "element": "BLAST",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467895",
+   "estimatedLevels": true,
+   "elementAttackByGrade": {
+    "4": 159,
+    "5": 198,
+    "6": 237,
+    "7": 256,
+    "8": 275,
+    "9": 294,
+    "10": 313
+   },
+   "topElementAttack": 350,
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350"
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_BLADE",
+   "name": "Carnival 2024之刃",
+   "type": "GREAT_SWORD",
+   "element": "BLAST",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467896",
+   "estimatedLevels": true,
+   "elementAttackByGrade": {
+    "4": 159,
+    "5": 198,
+    "6": 237,
+    "7": 256,
+    "8": 275,
+    "9": 294,
+    "10": 313
+   },
+   "topElementAttack": 350,
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350"
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_SHOTEL",
+   "name": "Carnival 2024彎刀",
+   "type": "LONG_SWORD",
+   "element": "BLAST",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467897",
+   "estimatedLevels": true,
+   "elementAttackByGrade": {
+    "4": 159,
+    "5": 198,
+    "6": 237,
+    "7": 256,
+    "8": 275,
+    "9": 294,
+    "10": 313
+   },
+   "topElementAttack": 350,
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350"
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_HAMMER",
+   "name": "Carnival 2024大錘",
+   "type": "HAMMER",
+   "element": "BLAST",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467898",
+   "estimatedLevels": true,
+   "elementAttackByGrade": {
+    "4": 159,
+    "5": 198,
+    "6": 237,
+    "7": 256,
+    "8": 275,
+    "9": 294,
+    "10": 313
+   },
+   "topElementAttack": 350,
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350"
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_LANCE",
+   "name": "Carnival 2024長槍",
+   "type": "LANCE",
+   "element": "BLAST",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467899",
+   "estimatedLevels": true,
+   "elementAttackByGrade": {
+    "4": 159,
+    "5": 198,
+    "6": 237,
+    "7": 256,
+    "8": 275,
+    "9": 294,
+    "10": 313
+   },
+   "topElementAttack": 350,
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350"
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_GUNLANCE",
+   "name": "Carnival 2024銃槍",
+   "type": "GUNLANCE",
+   "element": "BLAST",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467900",
+   "estimatedLevels": true,
+   "elementAttackByGrade": {
+    "4": 159,
+    "5": 198,
+    "6": 237,
+    "7": 256,
+    "8": 275,
+    "9": 294,
+    "10": 313
+   },
+   "topElementAttack": 350,
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350",
+   "spec": {
+    "gunlanceSpec": {
+     "shellingType": "SHELLING_NORMAL"
+    }
+   }
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_CHARGE_BLADE",
+   "name": "Carnival 2024兵裝",
+   "type": "CHARGE_BLADE",
+   "element": "BLAST",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467901",
+   "estimatedLevels": true,
+   "elementAttackByGrade": {
+    "4": 159,
+    "5": 198,
+    "6": 237,
+    "7": 256,
+    "8": 275,
+    "9": 294,
+    "10": 313
+   },
+   "topElementAttack": 350,
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350",
+   "spec": {
+    "chargeBladeSpec": {
+     "phialType": "PHIAL_IMPACT"
+    }
+   }
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_ARROW",
+   "name": "Carnival 2024弓",
+   "type": "BOW",
+   "element": "BLAST",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467902",
+   "estimatedLevels": true,
+   "elementAttackByGrade": {
+    "4": 159,
+    "5": 198,
+    "6": 237,
+    "7": 256,
+    "8": 275,
+    "9": 294,
+    "10": 313
+   },
+   "topElementAttack": 350,
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350",
+   "spec": {
+    "bowSpec": {
+     "arrows": [
+      "ARROW_RAPID_01",
+      "ARROW_RAPID_02",
+      "ARROW_RAPID_03",
+      "ARROW_SPREAD_04"
+     ]
+    }
+   }
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_RIFLE",
+   "name": "Carnival 2024步槍",
+   "type": "LIGHT_BOWGUN",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467903",
+   "estimatedLevels": true,
+   "spec": {
+    "bowgunSpec": {
+     "ammo": [
+      {
+       "type": {
+        "id": 3401,
+        "type": "NORMAL",
+        "element": "PARALYSIS",
+        "color": "#FFB355"
+       },
+       "capacity": "3",
+       "recoil": "RECOIL_LARGE",
+       "reload": "RELOAD_MEDIUM"
+      },
+      {
+       "type": {
+        "id": 201,
+        "type": "PIERCING",
+        "element": "NO_ELEMENT",
+        "color": "#5AAAFF"
+       },
+       "capacity": "4",
+       "recoil": "RECOIL_LARGE",
+       "reload": "RELOAD_MEDIUM"
+      },
+      {
+       "type": {
+        "id": 401,
+        "type": "STICKY",
+        "element": "NO_ELEMENT",
+        "color": "#FFB355"
+       },
+       "capacity": "2",
+       "recoil": "RECOIL_EXTRA_LARGE",
+       "reload": "RELOAD_LARGE"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_CANNON",
+   "name": "Carnival 2024加農砲",
+   "type": "HEAVY_BOWGUN",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467904",
+   "estimatedLevels": true,
+   "spec": {
+    "bowgunSpec": {
+     "ammo": [
+      {
+       "type": {
+        "id": 3401,
+        "type": "NORMAL",
+        "element": "PARALYSIS",
+        "color": "#FFB355"
+       },
+       "capacity": "5",
+       "recoil": "RECOIL_MEDIUM",
+       "reload": "RELOAD_LARGE"
+      },
+      {
+       "type": {
+        "id": 3701,
+        "type": "WYVERN",
+        "element": "NO_ELEMENT",
+        "color": "#A3855E"
+       },
+       "capacity": "2",
+       "recoil": "RECOIL_WYVERN",
+       "reload": "RELOAD_LARGE"
+      },
+      {
+       "type": {
+        "id": 3601,
+        "type": "CLUSTER",
+        "element": "NO_ELEMENT",
+        "color": "#FF7316"
+       },
+       "capacity": "2",
+       "recoil": "RECOIL_LARGE",
+       "reload": "RELOAD_EXTRA_LARGE"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "EVENT_DESPAIR_VALNAROS",
+   "name": "禍鐮瓦爾納烏斯",
+   "type": "LONG_SWORD",
+   "element": "DRAGON",
+   "series": "EVENT_HALLOWEEN_2024",
+   "seriesName": "活動：萬聖節2024",
+   "event": "MH Now Halloween 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/469648",
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "gradeNames": {
+    "low": "絕望",
+    "high": "禍鐮瓦爾納烏斯"
+   },
+   "manual": true,
+   "note": "GameWith逐件頁數值表僅G3-G5；G10-5 1463/龍1420，G6-G10逐階幾何推估",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 180,
+      "critical": 0,
+      "elementAttack": 97,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 256,
+      "critical": 0,
+      "elementAttack": 150,
+      "spLevel": 1,
+      "skills": [
+       [
+        "強化持続",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 361,
+      "critical": 0,
+      "elementAttack": 232,
+      "spLevel": 1,
+      "skills": [
+       [
+        "強化持続",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 461,
+      "critical": 0,
+      "elementAttack": 319,
+      "spLevel": 2,
+      "skills": [
+       [
+        "強化持続",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 588,
+      "critical": 0,
+      "elementAttack": 439,
+      "spLevel": 2,
+      "skills": [
+       [
+        "強化持続",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 750,
+      "critical": 0,
+      "elementAttack": 604,
+      "spLevel": 3,
+      "skills": [
+       [
+        "強化持続",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 957,
+      "critical": 0,
+      "elementAttack": 830,
+      "spLevel": 3,
+      "skills": [
+       [
+        "強化持続",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1221,
+      "critical": 0,
+      "elementAttack": 1142,
+      "spLevel": 3,
+      "skills": [
+       [
+        "強化持続",
+        2
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 1463,
+     "critical": 0,
+     "elementAttack": 1420,
+     "spLevel": 3,
+     "skills": [
+      [
+       "強化持続",
+       2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "EVENT_LUCKY_LIGHT_BOWGUN",
+   "name": "招福輕弩",
+   "type": "LIGHT_BOWGUN",
+   "element": "DRAGON",
+   "series": "EVENT_LUNAR_NEW_YEAR_2025",
+   "seriesName": "活動：2025春節",
+   "event": "蛇年萬勝2025",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/482612",
+   "estimatedLevels": true,
+   "spec": {
+    "bowgunSpec": {
+     "ammo": [
+      {
+       "type": {
+        "id": 1001,
+        "type": "NORMAL",
+        "element": "DRAGON",
+        "color": "#FF4B0D"
+       },
+       "capacity": "5",
+       "recoil": "RECOIL_MEDIUM",
+       "reload": "RELOAD_MEDIUM"
+      },
+      {
+       "type": {
+        "id": 2701,
+        "type": "STICKY",
+        "element": "DRAGON",
+        "color": "#FF4B0D"
+       },
+       "capacity": "3",
+       "recoil": "RECOIL_EXTRA_LARGE",
+       "reload": "RELOAD_MEDIUM"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "EVENT_BALLOON_BLADE",
+   "name": "氣球之刃",
+   "type": "GREAT_SWORD",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_EASTER_2025",
+   "seriesName": "活動：復活節2025",
+   "event": "復活節2025",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/492990",
+   "estimatedLevels": true
+  },
+  {
+   "id": "EVENT_EGG_ARMS",
+   "name": "彩蛋兵裝",
+   "type": "CHARGE_BLADE",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_EASTER_2025",
+   "seriesName": "活動：復活節2025",
+   "event": "復活節2025",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/492991",
+   "estimatedLevels": true,
+   "spec": {
+    "chargeBladeSpec": {
+     "phialType": "PHIAL_IMPACT"
+    }
+   }
+  },
+  {
+   "id": "EVENT_SUMMER_CANNON",
+   "name": "夏宴大砲",
+   "type": "HEAVY_BOWGUN",
+   "element": "FIRE",
+   "series": "EVENT_SUMMER_2025",
+   "seriesName": "活動：夏日狩獵2025",
+   "event": "夏日狩獵2025",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/506815",
+   "estimatedLevels": true,
+   "note": "GameWith表僅到G10，G10-5推估",
+   "spec": {
+    "bowgunSpec": {
+     "ammo": [
+      {
+       "type": {
+        "id": 601,
+        "type": "NORMAL",
+        "element": "FIRE",
+        "color": "#FF7316"
+       },
+       "capacity": "4",
+       "recoil": "RECOIL_SMALL",
+       "reload": "RELOAD_MEDIUM"
+      },
+      {
+       "type": {
+        "id": 2301,
+        "type": "STICKY",
+        "element": "FIRE",
+        "color": "#FF7316"
+       },
+       "capacity": "3",
+       "recoil": "RECOIL_LARGE",
+       "reload": "RELOAD_EXTRA_LARGE"
+      },
+      {
+       "type": {
+        "id": 3801,
+        "type": "CLUSTER",
+        "element": "FIRE",
+        "color": "#FF7316"
+       },
+       "capacity": "1",
+       "recoil": "RECOIL_LARGE",
+       "reload": "RELOAD_EXTRA_LARGE"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "EVENT_SKULL_WHISTLE",
+   "name": "骸骨之笛",
+   "type": "HUNTING_HORN",
+   "element": "PARALYSIS",
+   "series": "EVENT_HALLOWEEN_2025",
+   "seriesName": "活動：萬聖節2025",
+   "event": "MH Now Halloween 2025",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/525292",
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "spec": {
+    "huntingHornSpec": {
+     "melody": [
+      "MELODY_EARPLUGS_L",
+      "MELODY_DIVINE_PROTECTION",
+      "MELODY_ATTACK_BOOST_S"
+     ],
+     "uniquePattern": "010"
+    }
+   }
+  },
+  {
+   "id": "EVENT_TWIN_WREATHES",
+   "name": "花環雙劍",
+   "type": "DUAL_BLADES",
+   "element": "PARALYSIS",
+   "series": "EVENT_WINTER_2025",
+   "seriesName": "活動：冬日祭2025～2026",
+   "event": "歲末狩獵年冬日祭2025～2026",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "note": "GameWith無逐件頁；G10-5 1903/麻痺516依wikiwiki大辞典，逐階依骸骨之笛曲線推估，技能解鎖階級未確認",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 206,
+      "critical": 0,
+      "elementAttack": 186,
+      "spLevel": 1,
+      "skills": [
+       [
+        "回避距離UP",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 4,
+      "attack": 298,
+      "critical": 0,
+      "elementAttack": 247,
+      "spLevel": 1,
+      "skills": [
+       [
+        "回避距離UP",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 428,
+      "critical": 0,
+      "elementAttack": 309,
+      "spLevel": 1,
+      "skills": [
+       [
+        "回避距離UP",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 556,
+      "critical": 0,
+      "elementAttack": 371,
+      "spLevel": 2,
+      "skills": [
+       [
+        "回避距離UP",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 724,
+      "critical": 0,
+      "elementAttack": 402,
+      "spLevel": 2,
+      "skills": [
+       [
+        "回避距離UP",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 941,
+      "critical": 0,
+      "elementAttack": 433,
+      "spLevel": 3,
+      "skills": [
+       [
+        "回避距離UP",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1222,
+      "critical": 0,
+      "elementAttack": 464,
+      "spLevel": 3,
+      "skills": [
+       [
+        "回避距離UP",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1588,
+      "critical": 0,
+      "elementAttack": 495,
+      "spLevel": 3,
+      "skills": [
+       [
+        "回避距離UP",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 1903,
+     "critical": 0,
+     "elementAttack": 516,
+     "spLevel": 3,
+     "skills": [
+      [
+       "回避距離UP",
+       3
+      ],
+      [
+       "団結力【ゆく年狩る年冬祭り】",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "EVENT_WRAPPING_BOW",
+   "name": "禮物包裝弓",
+   "type": "BOW",
+   "element": "THUNDER",
+   "series": "EVENT_WINTER_2025",
+   "seriesName": "活動：冬日祭2025～2026",
+   "event": "歲末狩獵年冬日祭2025～2026",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "note": "GameWith無逐件頁；G10-5 1222/雷1458依wikiwiki大辞典，逐階推估，蓄力箭種Lv未確認",
+   "spec": {
+    "bowSpec": {
+     "arrows": [
+      "ARROW_RAPID_01",
+      "ARROW_RAPID_02",
+      "ARROW_RAPID_03",
+      "ARROW_RAPID_04"
+     ]
+    }
+   },
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 364,
+      "critical": 0,
+      "elementAttack": 837,
+      "spLevel": 2,
+      "skills": [
+       [
+        "弾導強化",
+        2
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 471,
+      "critical": 0,
+      "elementAttack": 927,
+      "spLevel": 2,
+      "skills": [
+       [
+        "弾導強化",
+        2
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 609,
+      "critical": 0,
+      "elementAttack": 1023,
+      "spLevel": 3,
+      "skills": [
+       [
+        "弾導強化",
+        2
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 788,
+      "critical": 0,
+      "elementAttack": 1120,
+      "spLevel": 3,
+      "skills": [
+       [
+        "弾導強化",
+        2
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1020,
+      "critical": 0,
+      "elementAttack": 1217,
+      "spLevel": 3,
+      "skills": [
+       [
+        "弾導強化",
+        2
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 1222,
+     "critical": 0,
+     "elementAttack": 1458,
+     "spLevel": 3,
+     "skills": [
+      [
+       "弾導強化",
+       2
+      ],
+      [
+       "団結力【ゆく年狩る年冬祭り】",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "EVENT_ROSE_ASSAULT",
+   "name": "薔薇突擊弩",
+   "type": "LIGHT_BOWGUN",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_SPRING_2026",
+   "seriesName": "活動：春季慶典2026",
+   "event": "春季慶典2026",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/558660",
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "spec": {
+    "bowgunSpec": {
+     "ammo": [
+      {
+       "type": {
+        "id": 201,
+        "type": "PIERCING",
+        "element": "NO_ELEMENT",
+        "color": "#5AAAFF"
+       },
+       "capacity": "4",
+       "recoil": "RECOIL_LARGE",
+       "reload": "RELOAD_LARGE_2"
+      },
+      {
+       "type": {
+        "id": 1201,
+        "type": "SLICING",
+        "element": "NO_ELEMENT",
+        "color": "#FFFFFF"
+       },
+       "capacity": "2",
+       "recoil": "RECOIL_EXTRA_LARGE",
+       "reload": "RELOAD_MEDIUM"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "EVENT_TROPICAL_CANNON",
+   "name": "熱帶加農砲",
+   "type": "GUNLANCE",
+   "element": "SLEEP",
+   "series": "EVENT_SUMMER_2026",
+   "seriesName": "活動：夏日祭典2026",
+   "event": "獵人們的夏日祭典2026",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "note": "GameWith無逐件頁；G10-5 1817/睡眠516依e-TIM's，逐階與起始階級(G6)推估，會心未確認以0計",
+   "spec": {
+    "gunlanceSpec": {
+     "shellingType": "SHELLING_WIDE"
+    }
+   },
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 6,
+      "attack": 542,
+      "critical": 0,
+      "elementAttack": 297,
+      "spLevel": 2,
+      "skills": []
+     },
+     {
+      "g": 7,
+      "attack": 701,
+      "critical": 0,
+      "elementAttack": 328,
+      "spLevel": 2,
+      "skills": [
+       [
+        "目覚めの一撃",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 906,
+      "critical": 0,
+      "elementAttack": 362,
+      "spLevel": 3,
+      "skills": [
+       [
+        "目覚めの一撃",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1173,
+      "critical": 0,
+      "elementAttack": 397,
+      "spLevel": 3,
+      "skills": [
+       [
+        "目覚めの一撃",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1517,
+      "critical": 0,
+      "elementAttack": 431,
+      "spLevel": 3,
+      "skills": [
+       [
+        "目覚めの一撃",
+        3
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 1817,
+     "critical": 0,
+     "elementAttack": 516,
+     "spLevel": 3,
+     "skills": [
+      [
+       "目覚めの一撃",
+       3
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "HOPE_SWORD_SHIELD",
+   "name": "祈望劍",
+   "type": "SWORD_SHIELD",
+   "element": "NO_ELEMENT",
+   "series": "HOPE",
+   "seriesName": "希望系列",
+   "event": "Wilds合作/感謝祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/486818",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "gradeNames": {
+    "low": "希望劍",
+    "high": "祈望劍"
+   },
+   "note": "GameWith逐件頁數值表僅G3-G5，逐階依共通曲線(G10-5 2251)手動填入；中文名依荒野繁中版，部分有台版截圖佐證",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 239,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 347,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 500,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 651,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 849,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1107,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1442,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1878,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2251,
+     "critical": 0,
+     "elementAttack": 0,
+     "spLevel": 3,
+     "skills": [
+      [
+       "ロックオン",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "HOPE_DUAL_BLADES",
+   "name": "祈望小刀",
+   "type": "DUAL_BLADES",
+   "element": "NO_ELEMENT",
+   "series": "HOPE",
+   "seriesName": "希望系列",
+   "event": "Wilds合作/感謝祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/486820",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "gradeNames": {
+    "low": "希望小刀",
+    "high": "祈望小刀"
+   },
+   "note": "GameWith逐件頁數值表僅G3-G5，逐階依共通曲線(G10-5 2251)手動填入；中文名依荒野繁中版，部分有台版截圖佐證",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 239,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 347,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 500,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 651,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 849,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1107,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1442,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1878,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2251,
+     "critical": 0,
+     "elementAttack": 0,
+     "spLevel": 3,
+     "skills": [
+      [
+       "ロックオン",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "HOPE_GREAT_SWORD",
+   "name": "祈望大劍",
+   "type": "GREAT_SWORD",
+   "element": "NO_ELEMENT",
+   "series": "HOPE",
+   "seriesName": "希望系列",
+   "event": "Wilds合作/感謝祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/486822",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "gradeNames": {
+    "low": "希望大劍",
+    "high": "祈望大劍"
+   },
+   "note": "GameWith逐件頁數值表僅G3-G5，逐階依共通曲線(G10-5 2251)手動填入；中文名依荒野繁中版，部分有台版截圖佐證",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 239,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 347,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 500,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 651,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 849,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1107,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1442,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1878,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2251,
+     "critical": 0,
+     "elementAttack": 0,
+     "spLevel": 3,
+     "skills": [
+      [
+       "ロックオン",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "HOPE_LONG_SWORD",
+   "name": "祈望銳刀",
+   "type": "LONG_SWORD",
+   "element": "NO_ELEMENT",
+   "series": "HOPE",
+   "seriesName": "希望系列",
+   "event": "Wilds合作/感謝祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/486824",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "gradeNames": {
+    "low": "希望銳刀",
+    "high": "祈望銳刀"
+   },
+   "note": "GameWith逐件頁數值表僅G3-G5，逐階依共通曲線(G10-5 2251)手動填入；中文名依荒野繁中版，部分有台版截圖佐證",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 239,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 347,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 500,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 651,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 849,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1107,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1442,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1878,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2251,
+     "critical": 0,
+     "elementAttack": 0,
+     "spLevel": 3,
+     "skills": [
+      [
+       "ロックオン",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "HOPE_HAMMER",
+   "name": "祈望大錘",
+   "type": "HAMMER",
+   "element": "NO_ELEMENT",
+   "series": "HOPE",
+   "seriesName": "希望系列",
+   "event": "Wilds合作/感謝祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/486826",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "gradeNames": {
+    "low": "希望大錘",
+    "high": "祈望大錘"
+   },
+   "note": "GameWith逐件頁數值表僅G3-G5，逐階依共通曲線(G10-5 2251)手動填入；中文名依荒野繁中版，部分有台版截圖佐證",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 239,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 347,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 500,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 651,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 849,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1107,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1442,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1878,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2251,
+     "critical": 0,
+     "elementAttack": 0,
+     "spLevel": 3,
+     "skills": [
+      [
+       "ロックオン",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "HOPE_HUNTING_HORN",
+   "name": "祈望號角",
+   "type": "HUNTING_HORN",
+   "element": "NO_ELEMENT",
+   "series": "HOPE",
+   "seriesName": "希望系列",
+   "event": "Wilds合作/感謝祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/549173",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "gradeNames": {
+    "low": "希望號角",
+    "high": "祈望號角"
+   },
+   "note": "GameWith逐件頁數值表僅G3-G5，逐階依共通曲線(G10-5 2251)手動填入；中文名依荒野繁中版，部分有台版截圖佐證",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 239,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 347,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 500,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 651,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 849,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1107,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1442,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1878,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2251,
+     "critical": 0,
+     "elementAttack": 0,
+     "spLevel": 3,
+     "skills": [
+      [
+       "ロックオン",
+       1
+      ]
+     ]
+    }
+   },
+   "spec": {
+    "huntingHornSpec": {
+     "melody": [
+      "MELODY_SPECIAL_GAUGE_S",
+      "MELODY_EARPLUGS_L",
+      "MELODY_DIVINE_PROTECTION"
+     ],
+     "uniquePattern": "010"
+    }
+   }
+  },
+  {
+   "id": "HOPE_LANCE",
+   "name": "祈望長槍",
+   "type": "LANCE",
+   "element": "NO_ELEMENT",
+   "series": "HOPE",
+   "seriesName": "希望系列",
+   "event": "Wilds合作/感謝祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/486828",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "gradeNames": {
+    "low": "希望長槍",
+    "high": "祈望長槍"
+   },
+   "note": "GameWith逐件頁數值表僅G3-G5，逐階依共通曲線(G10-5 2251)手動填入；中文名依荒野繁中版，部分有台版截圖佐證",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 239,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 347,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 500,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 651,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 849,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1107,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1442,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1878,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2251,
+     "critical": 0,
+     "elementAttack": 0,
+     "spLevel": 3,
+     "skills": [
+      [
+       "ロックオン",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "HOPE_GUNLANCE",
+   "name": "祈望銃槍",
+   "type": "GUNLANCE",
+   "element": "NO_ELEMENT",
+   "series": "HOPE",
+   "seriesName": "希望系列",
+   "event": "Wilds合作/感謝祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/486830",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "gradeNames": {
+    "low": "希望銃槍",
+    "high": "祈望銃槍"
+   },
+   "note": "GameWith逐件頁數值表僅G3-G5，逐階依共通曲線(G10-5 2251)手動填入；中文名依荒野繁中版，部分有台版截圖佐證",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 239,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 347,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 500,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 651,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 849,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1107,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1442,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1878,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2251,
+     "critical": 0,
+     "elementAttack": 0,
+     "spLevel": 3,
+     "skills": [
+      [
+       "ロックオン",
+       1
+      ]
+     ]
+    }
+   },
+   "spec": {
+    "gunlanceSpec": {
+     "shellingType": "SHELLING_NORMAL"
+    }
+   }
+  },
+  {
+   "id": "HOPE_SWITCH_AXE",
+   "name": "祈望斧",
+   "type": "SWITCH_AXE",
+   "element": "NO_ELEMENT",
+   "series": "HOPE",
+   "seriesName": "希望系列",
+   "event": "Wilds合作/感謝祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/486832",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "gradeNames": {
+    "low": "希望斧",
+    "high": "祈望斧"
+   },
+   "note": "GameWith逐件頁數值表僅G3-G5，逐階依共通曲線(G10-5 2251)手動填入；中文名依荒野繁中版，部分有台版截圖佐證",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 239,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 347,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 500,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 651,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 849,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1107,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1442,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1878,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2251,
+     "critical": 0,
+     "elementAttack": 0,
+     "spLevel": 3,
+     "skills": [
+      [
+       "ロックオン",
+       1
+      ]
+     ]
+    }
+   },
+   "spec": {
+    "switchAxeSpec": {
+     "phialType": "PHIAL_POWER",
+     "swordModeElementAttack": 0
+    }
+   }
+  },
+  {
+   "id": "HOPE_CHARGE_BLADE",
+   "name": "祈望兵裝",
+   "type": "CHARGE_BLADE",
+   "element": "NO_ELEMENT",
+   "series": "HOPE",
+   "seriesName": "希望系列",
+   "event": "Wilds合作/感謝祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/486833",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "gradeNames": {
+    "low": "希望兵裝",
+    "high": "祈望兵裝"
+   },
+   "note": "GameWith逐件頁數值表僅G3-G5，逐階依共通曲線(G10-5 2251)手動填入；中文名依荒野繁中版，部分有台版截圖佐證",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 239,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 347,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 500,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 651,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 849,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1107,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1442,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1878,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2251,
+     "critical": 0,
+     "elementAttack": 0,
+     "spLevel": 3,
+     "skills": [
+      [
+       "ロックオン",
+       1
+      ]
+     ]
+    }
+   },
+   "spec": {
+    "chargeBladeSpec": {
+     "phialType": "PHIAL_IMPACT"
+    }
+   }
+  },
+  {
+   "id": "HOPE_INSECT_GLAIVE",
+   "name": "祈望棍",
+   "type": "INSECT_GLAIVE",
+   "element": "NO_ELEMENT",
+   "series": "HOPE",
+   "seriesName": "希望系列",
+   "event": "Wilds合作/感謝祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/552188",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "gradeNames": {
+    "low": "希望棍",
+    "high": "祈望棍"
+   },
+   "note": "GameWith逐件頁數值表僅G3-G5，逐階依共通曲線(G10-5 2251)手動填入；中文名依荒野繁中版，部分有台版截圖佐證",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 239,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 347,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 500,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 651,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 849,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1107,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1442,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1878,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ロックオン",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2251,
+     "critical": 0,
+     "elementAttack": 0,
+     "spLevel": 3,
+     "skills": [
+      [
+       "ロックオン",
+       1
+      ]
+     ]
+    }
+   },
+   "spec": {
+    "insectGlaiveSpec": {
+     "kinsectType": "SMASH_002",
+     "assetKey": "",
+     "attackType": "SMASH",
+     "attackAttribute": "ATTACK_ATTRIBUTE_CUT",
+     "parameterType": "PARAMETER_TYPE_QUICK",
+     "attackLevel": "ATTACK_LEVEL_LOW",
+     "staminaLevel": "STAMINA_LEVEL_STANDARD",
+     "bonusKind": "ENHANCEMENT_HARVEST_UP",
+     "imageUrl": ""
+    }
+   }
+  },
+  {
+   "id": "HOPE_LIGHT_BOWGUN",
+   "name": "祈望輕弩",
+   "type": "LIGHT_BOWGUN",
+   "element": "NO_ELEMENT",
+   "series": "HOPE",
+   "seriesName": "希望系列",
+   "event": "Wilds合作/感謝祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/486836",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "gradeNames": {
+    "low": "希望輕弩",
+    "high": "祈望輕弩"
+   },
+   "note": "GameWith逐件頁數值表僅G3-G5，逐階依共通曲線(G10-5 2251)手動填入；中文名依荒野繁中版，部分有台版截圖佐證",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 239,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 347,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ジャスト回避強化",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 500,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ジャスト回避強化",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 651,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ジャスト回避強化",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 849,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ジャスト回避強化",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1107,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ジャスト回避強化",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1442,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ジャスト回避強化",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1878,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ジャスト回避強化",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2251,
+     "critical": 0,
+     "elementAttack": 0,
+     "spLevel": 3,
+     "skills": [
+      [
+       "ジャスト回避強化",
+       1
+      ]
+     ]
+    }
+   },
+   "spec": {
+    "bowgunSpec": {
+     "ammo": [
+      {
+       "type": {
+        "id": 3301,
+        "type": "NORMAL",
+        "element": "POISON",
+        "color": "#A540E1"
+       },
+       "capacity": "3",
+       "recoil": "RECOIL_LARGE",
+       "reload": "RELOAD_MEDIUM"
+      },
+      {
+       "type": {
+        "id": 201,
+        "type": "PIERCING",
+        "element": "NO_ELEMENT",
+        "color": "#5AAAFF"
+       },
+       "capacity": "3",
+       "recoil": "RECOIL_LARGE",
+       "reload": "RELOAD_MEDIUM"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "HOPE_HEAVY_BOWGUN",
+   "name": "祈望加農砲",
+   "type": "HEAVY_BOWGUN",
+   "element": "NO_ELEMENT",
+   "series": "HOPE",
+   "seriesName": "希望系列",
+   "event": "Wilds合作/感謝祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/486838",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "gradeNames": {
+    "low": "希望加農砲",
+    "high": "祈望加農砲"
+   },
+   "note": "GameWith逐件頁數值表僅G3-G5，逐階依共通曲線(G10-5 2251)手動填入；中文名依荒野繁中版，部分有台版截圖佐證",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 239,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 347,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ガード性能",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 500,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "ガード性能",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 651,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ガード性能",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 849,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "ガード性能",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1107,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ガード性能",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1442,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ガード性能",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1878,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "ガード性能",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2251,
+     "critical": 0,
+     "elementAttack": 0,
+     "spLevel": 3,
+     "skills": [
+      [
+       "ガード性能",
+       1
+      ]
+     ]
+    }
+   },
+   "spec": {
+    "bowgunSpec": {
+     "ammo": [
+      {
+       "type": {
+        "id": 201,
+        "type": "PIERCING",
+        "element": "NO_ELEMENT",
+        "color": "#5AAAFF"
+       },
+       "capacity": "6",
+       "recoil": "RECOIL_MEDIUM",
+       "reload": "RELOAD_EXTRA_LARGE"
+      },
+      {
+       "type": {
+        "id": 401,
+        "type": "STICKY",
+        "element": "NO_ELEMENT",
+        "color": "#FFB355"
+       },
+       "capacity": "4",
+       "recoil": "RECOIL_LARGE",
+       "reload": "RELOAD_EXTRA_LARGE"
+      },
+      {
+       "type": {
+        "id": 3301,
+        "type": "NORMAL",
+        "element": "POISON",
+        "color": "#A540E1"
+       },
+       "capacity": "5",
+       "recoil": "RECOIL_MEDIUM",
+       "reload": "RELOAD_LARGE"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "HOPE_BOW",
+   "name": "祈望大弓",
+   "type": "BOW",
+   "element": "NO_ELEMENT",
+   "series": "HOPE",
+   "seriesName": "希望系列",
+   "event": "Wilds合作/感謝祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/486840",
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "gradeNames": {
+    "low": "希望大弓",
+    "high": "祈望大弓"
+   },
+   "note": "GameWith逐件頁數值表僅G3-G5，逐階依共通曲線(G10-5 2251)手動填入；中文名依荒野繁中版，部分有台版截圖佐證",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 239,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": []
+     },
+     {
+      "g": 4,
+      "attack": 347,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "集中",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 500,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 1,
+      "skills": [
+       [
+        "集中",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 651,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "集中",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 849,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 2,
+      "skills": [
+       [
+        "集中",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 1107,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "集中",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1442,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "集中",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1878,
+      "critical": 0,
+      "elementAttack": 0,
+      "spLevel": 3,
+      "skills": [
+       [
+        "集中",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 2251,
+     "critical": 0,
+     "elementAttack": 0,
+     "spLevel": 3,
+     "skills": [
+      [
+       "集中",
+       1
+      ]
+     ]
+    }
+   },
+   "spec": {
+    "bowSpec": {
+     "arrows": [
+      "ARROW_RAPID_01",
+      "ARROW_RAPID_02",
+      "ARROW_RAPID_03",
+      "ARROW_SPREAD_04"
+     ]
+    }
+   }
+  },
+  {
+   "id": "EVENT_SNOW_SHOVEL",
+   "name": "雪鏟",
+   "type": "SWORD_SHIELD",
+   "element": "ICE",
+   "series": "EVENT_WINTER_2026",
+   "seriesName": "活動：冬日祭2026～2027",
+   "event": "歲末狩獵年冬日祭2026～2027",
+   "pending": true,
+   "note": "第二期：2026-12-23上線後收錄"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_SWORD_SHIELD",
+   "name": "Carnival 2026之劍",
+   "type": "SWORD_SHIELD",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：逐階數值待核對"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_DUAL_BLADES",
+   "name": "Carnival 2026小刀",
+   "type": "DUAL_BLADES",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：逐階數值待核對"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_GREAT_SWORD",
+   "name": "Carnival 2026之刃",
+   "type": "GREAT_SWORD",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：逐階數值待核對"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_LONG_SWORD",
+   "name": "Carnival 2026彎刀",
+   "type": "LONG_SWORD",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：逐階數值待核對"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_HAMMER",
+   "name": "Carnival 2026大錘",
+   "type": "HAMMER",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：逐階數值待核對"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_HUNTING_HORN",
+   "name": "Carnival 2026號角",
+   "type": "HUNTING_HORN",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：逐階數值待核對"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_LANCE",
+   "name": "Carnival 2026長槍",
+   "type": "LANCE",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：逐階數值待核對"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_GUNLANCE",
+   "name": "Carnival 2026銃槍",
+   "type": "GUNLANCE",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：逐階數值待核對"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_SWITCH_AXE",
+   "name": "Carnival 2026斧",
+   "type": "SWITCH_AXE",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：逐階數值待核對"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_CHARGE_BLADE",
+   "name": "Carnival 2026兵裝",
+   "type": "CHARGE_BLADE",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：逐階數值待核對"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_INSECT_GLAIVE",
+   "name": "Carnival 2026長棍",
+   "type": "INSECT_GLAIVE",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：逐階數值待核對"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_BOW",
+   "name": "Carnival 2026弓",
+   "type": "BOW",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：逐階數值待核對"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_HEAVY_BOWGUN",
+   "name": "Carnival 2026加農砲",
+   "type": "HEAVY_BOWGUN",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：逐階數值待核對"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_LIGHT_BOWGUN",
+   "name": "Carnival 2026步槍",
+   "type": "LIGHT_BOWGUN",
+   "element": "NO_ELEMENT",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：逐階數值待核對"
+  }
+ ],
+ "armor": [
+  {
+   "id": "EVENT_JACK_O_HEAD",
+   "name": "傑克南瓜頭",
+   "part": "HEAD",
+   "series": "EVENT_HALLOWEEN_2023",
+   "seriesName": "活動：萬聖節2023",
+   "event": "秋季採南瓜2023",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/422518"
+  },
+  {
+   "id": "EVENT_HAPPY_NEW_YEAR_GLASSES_2024",
+   "name": "新年快樂眼鏡2024",
+   "part": "HEAD",
+   "series": "EVENT_WINTER_2023",
+   "seriesName": "活動：冬日祭2023～2024",
+   "event": "歲末狩獵年冬日祭",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/432016"
+  },
+  {
+   "id": "EVENT_DRAGON_DANCE_MASK",
+   "name": "舞龍面具",
+   "part": "HEAD",
+   "series": "EVENT_LUNAR_NEW_YEAR_2024",
+   "seriesName": "活動：2024春節",
+   "event": "龍年萬勝2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/435545",
+   "slotGrades": [
+    5,
+    null
+   ],
+   "estimatedLevels": true,
+   "note": "GameWith未列漂移槽，依同起始階級活動防具推估G5解放1槽"
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_HEAD",
+   "name": "Carnival 2024頭盔",
+   "part": "HEAD",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467638"
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_CHEST",
+   "name": "Carnival 2024鎧甲",
+   "part": "CHEST",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467639"
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_ARMS",
+   "name": "Carnival 2024腕甲",
+   "part": "ARMS",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467640"
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_TORSO",
+   "name": "Carnival 2024腰甲",
+   "part": "TORSO",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467641"
+  },
+  {
+   "id": "EVENT_CARNIVAL2024_LEGS",
+   "name": "Carnival 2024護腿",
+   "part": "LEGS",
+   "series": "EVENT_CARNIVAL_2024",
+   "seriesName": "活動：Carnival 2024",
+   "event": "Carnival 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467642"
+  },
+  {
+   "id": "EVENT_GHOST_BALLOON",
+   "name": "鬼魂氣球",
+   "part": "TORSO",
+   "series": "EVENT_HALLOWEEN_2024",
+   "seriesName": "活動：萬聖節2024",
+   "event": "MH Now Halloween 2024",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/470017"
+  },
+  {
+   "id": "EVENT_TOY_RABBIT_HEAD",
+   "name": "兔子玩具頭套",
+   "part": "HEAD",
+   "series": "EVENT_EASTER_2025",
+   "seriesName": "活動：復活節2025",
+   "event": "復活節2025",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/492992"
+  },
+  {
+   "id": "EVENT_SWIMMING_HEAD",
+   "name": "蛙鏡",
+   "part": "HEAD",
+   "series": "EVENT_SUMMER_2025",
+   "seriesName": "活動：夏日狩獵2025",
+   "event": "夏日狩獵2025",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/506831"
+  },
+  {
+   "id": "EVENT_SWIMMING_TORSO",
+   "name": "游泳圈",
+   "part": "TORSO",
+   "series": "EVENT_SUMMER_2025",
+   "seriesName": "活動：夏日狩獵2025",
+   "event": "夏日狩獵2025",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/506832"
+  },
+  {
+   "id": "EVENT_SWIMMING_LEGS",
+   "name": "蛙鞋",
+   "part": "LEGS",
+   "series": "EVENT_SUMMER_2025",
+   "seriesName": "活動：夏日狩獵2025",
+   "event": "夏日狩獵2025",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/506833"
+  },
+  {
+   "id": "EVENT_FUXIANG_DRAGON_ARMS",
+   "name": "福祥龍護臂",
+   "part": "ARMS",
+   "series": "EVENT_LUNAR_NEW_YEAR_2026",
+   "seriesName": "活動：2026春節",
+   "event": "春節招福2026",
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/545968"
+  },
+  {
+   "id": "EVENT_SCARECROW_LEGS",
+   "name": "稻草人腳部",
+   "part": "LEGS",
+   "series": "EVENT_HALLOWEEN_2026",
+   "seriesName": "活動：萬聖節2026",
+   "event": "MH Now Halloween 2026",
+   "manual": true,
+   "estimatedLevels": true,
+   "note": "GameWith無逐件頁(連結404)；G6起始/凶会心Lv2/漂移槽G8解放依官方公告，逐階防禦依共通曲線推估",
+   "manualData": {
+    "kind": "armor",
+    "grades": [
+     {
+      "g": 6,
+      "defenseRange": [
+       100,
+       113
+      ],
+      "skills": [
+       [
+        "凶会心",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "defenseRange": [
+       119,
+       132
+      ],
+      "skills": [
+       [
+        "凶会心",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "defenseRange": [
+       139,
+       153
+      ],
+      "skills": [
+       [
+        "凶会心",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "defenseRange": [
+       160,
+       175
+      ],
+      "skills": [
+       [
+        "凶会心",
+        2
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "defenseRange": [
+       182,
+       197
+      ],
+      "skills": [
+       [
+        "凶会心",
+        2
+       ]
+      ]
+     }
+    ],
+    "slotGrades": [
+     8,
+     null
+    ]
+   }
+  },
+  {
+   "id": "EVENT_GUARDIAN_HEAD",
+   "name": "守護者頭盔",
+   "part": "HEAD",
+   "series": "EVENT_3RD_ANNIVERSARY",
+   "seriesName": "活動：3週年守護者系列",
+   "event": "3週年感謝祭2026",
+   "pending": true,
+   "nameUnverified": true,
+   "note": "第二期：部位中文名與數值待確認"
+  },
+  {
+   "id": "EVENT_GUARDIAN_CHEST",
+   "name": "守護者鎧甲",
+   "part": "CHEST",
+   "series": "EVENT_3RD_ANNIVERSARY",
+   "seriesName": "活動：3週年守護者系列",
+   "event": "3週年感謝祭2026",
+   "pending": true,
+   "nameUnverified": true,
+   "note": "第二期：部位中文名與數值待確認"
+  },
+  {
+   "id": "EVENT_GUARDIAN_ARMS",
+   "name": "守護者腕甲",
+   "part": "ARMS",
+   "series": "EVENT_3RD_ANNIVERSARY",
+   "seriesName": "活動：3週年守護者系列",
+   "event": "3週年感謝祭2026",
+   "pending": true,
+   "nameUnverified": true,
+   "note": "第二期：部位中文名與數值待確認"
+  },
+  {
+   "id": "EVENT_GUARDIAN_TORSO",
+   "name": "守護者腰甲",
+   "part": "TORSO",
+   "series": "EVENT_3RD_ANNIVERSARY",
+   "seriesName": "活動：3週年守護者系列",
+   "event": "3週年感謝祭2026",
+   "pending": true,
+   "nameUnverified": true,
+   "note": "第二期：部位中文名與數值待確認"
+  },
+  {
+   "id": "EVENT_GUARDIAN_LEGS",
+   "name": "守護者護腿",
+   "part": "LEGS",
+   "series": "EVENT_3RD_ANNIVERSARY",
+   "seriesName": "活動：3週年守護者系列",
+   "event": "3週年感謝祭2026",
+   "pending": true,
+   "nameUnverified": true,
+   "note": "第二期：部位中文名與數值待確認"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_HEAD",
+   "name": "Carnival 2026頭盔",
+   "part": "HEAD",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：GameWith未收錄"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_CHEST",
+   "name": "Carnival 2026鎧甲",
+   "part": "CHEST",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：GameWith未收錄"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_ARMS",
+   "name": "Carnival 2026腕甲",
+   "part": "ARMS",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：GameWith未收錄"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_TORSO",
+   "name": "Carnival 2026腰甲",
+   "part": "TORSO",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：GameWith未收錄"
+  },
+  {
+   "id": "EVENT_CARNIVAL2026_LEGS",
+   "name": "Carnival 2026護腿",
+   "part": "LEGS",
+   "series": "EVENT_CARNIVAL_2026",
+   "seriesName": "活動：Carnival 2026",
+   "event": "Carnival 2026",
+   "pending": true,
+   "note": "第二期：GameWith未收錄"
+  }
+ ]
+}

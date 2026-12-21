@@ -342,6 +342,32 @@ describe("bundled game data integrity", () => {
     expect(referenced.filter((id) => !skillIds.has(id))).toEqual([]);
   });
 
+  it("includes event gear merged from GameWith data", () => {
+    const eventWeapons = data.weapons.filter(
+      (entry) => entry.id.startsWith("EVENT_") || entry.id.startsWith("HOPE_"),
+    );
+    const eventArmor = data.armor.filter((entry) => entry.id.startsWith("EVENT_"));
+    expect(eventWeapons).toHaveLength(37);
+    expect(eventArmor).toHaveLength(15);
+    // Every event weapon reaches G10 except none; armor may cap lower
+    // (e.g. 新年快樂眼鏡2024 caps at G4).
+    expect(eventWeapons.every((entry) => entry.grades[entry.grades.length - 1]?.g === 10)).toBe(true);
+    expect(eventArmor.every((entry) => entry.grades.length > 0)).toBe(true);
+    const skull = data.weapons.find((entry) => entry.id === "EVENT_SKULL_WHISTLE");
+    expect(skull?.name).toBe("骸骨之笛");
+    expect(skull?.grades[skull.grades.length - 1]?.levels[4]).toEqual([1912, 417, 0]);
+    expect(data.weapons.some((entry) => entry.name.includes("MrBeast"))).toBe(false);
+  });
+
+  it("round-trips a share code containing an event weapon", () => {
+    const build = fullBuild();
+    build.weapon = { id: "EVENT_SKULL_WHISTLE", grade: 10, level: 5, style: "echo-attack" };
+    build.armor.HEAD = { id: "EVENT_JACK_O_HEAD", grade: 10, level: 5, drifts: [] };
+    const decoded = decodeBuild(encodeBuild(build));
+    expect(decoded?.weapon?.id).toBe("EVENT_SKULL_WHISTLE");
+    expect(decoded?.armor.HEAD?.id).toBe("EVENT_JACK_O_HEAD");
+  });
+
   it("keeps weapon spec fields from the data pipeline", () => {
     const glaives = data.weapons.filter((entry) => entry.type === "INSECT_GLAIVE");
     expect(glaives.length).toBeGreaterThan(0);

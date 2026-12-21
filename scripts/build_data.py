@@ -93,6 +93,233 @@ def load(name):
     return json.loads((RAW / name).read_text(encoding="utf-8"))
 
 
+# ---------------------------------------------------------------- event gear
+# Event-exclusive weapons/armor are absent from the official guide site.
+# They are curated in scripts/event_gear.json (stable ids, zh G10-5 names,
+# GameWith URLs) with stat tables cached by scripts/scrape_gamewith.py in
+# scripts/raw/gamewith/. build_data merges them into the official data;
+# entries marked "pending" (later phases) are listed but not merged.
+
+EVENT_MANIFEST = Path(__file__).parent / "event_gear.json"
+EVENT_CACHE = RAW / "gamewith"
+
+# SP skill kind per weapon type (official data uses one kind per type,
+# except heavy bowgun which also has a wyvernsnipe variant).
+SP_KINDS = {
+    "GREAT_SWORD": "SPECIAL_ATTACK_GREATSWORD",
+    "SWORD_SHIELD": "SPECIAL_ATTACK_SWORDSHIELD",
+    "DUAL_BLADES": "SPECIAL_ATTACK_DUALBLADE_HEAVENLY_BLADE_DANCE",
+    "LONG_SWORD": "SPECIAL_ATTACK_LONGSWORD",
+    "HAMMER": "SPECIAL_ATTACK_HAMMER",
+    "HUNTING_HORN": "SPECIAL_ATTACK_HUNTING_HORN",
+    "LANCE": "SPECIAL_ATTACK_LANCE_DASH_ATTACK",
+    "GUNLANCE": "SPECIAL_ATTACK_GUNLANCE",
+    "SWITCH_AXE": "SPECIAL_ATTACK_ZERO_SUM_DISCHARGE",
+    "CHARGE_BLADE": "SPECIAL_ATTACK_CHARGEBLADE",
+    "INSECT_GLAIVE": "SPECIAL_ATTACK_INSECTGLAIVE",
+    "BOW": "SPECIAL_ATTACK_BOW",
+    "HEAVY_BOWGUN": "SPECIAL_ATTACK_HEAVYBOWGUN_WYVERNHEART",
+    "LIGHT_BOWGUN": "SPECIAL_ATTACK_LIGHTBOWGUN",
+}
+
+ARMOR_PART_ICONS = {"HEAD": "head", "CHEST": "chest", "ARMS": "arms", "TORSO": "waist", "LEGS": "legs"}
+
+
+def _event_cache(entry):
+    if entry.get("manual"):
+        return entry["manualData"]
+    path = EVENT_CACHE / f"{entry['id']}.json"
+    if not path.exists():
+        raise SystemExit(
+            f"event gear cache missing for {entry['id']}; run scripts/scrape_gamewith.py first"
+        )
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _map_skills(jp_skills, skill_map, owner):
+    mapped = []
+    for name, level in jp_skills:
+        sid = skill_map.get(name)
+        if not sid:
+            raise SystemExit(f"event gear {owner}: unmapped JP skill {name!r}; add it to skillMap")
+        mapped.append([sid, level])
+    return mapped
+
+
+def _interp_levels(grade, top, is_top_grade):
+    """GameWith gives each grade's Lv1 plus G10 Lv5. Within-grade Lv2-5 are
+    interpolated with the G10 Lv5/Lv1 ratio (official weapons grow by a
+    near-constant ratio within a grade); G10 endpoints stay exact."""
+    atk_ratio = top["attack"] / grade["attack"] if top and grade["attack"] else 1.198
+    elem_ratio = (
+        top["elementAttack"] / grade["elementAttack"]
+        if top and grade["elementAttack"]
+        else atk_ratio
+    )
+    levels = []
+    for step in range(5):
+        frac = step / 4
+        attack = round(grade["attack"] * (1 + (atk_ratio - 1) * frac))
+        element = round(grade["elementAttack"] * (1 + (elem_ratio - 1) * frac))
+        critical = top["critical"] if (is_top_grade and step == 4 and top) else grade["critical"]
+        levels.append([attack, element, critical])
+    if is_top_grade and top:
+        levels[4] = [top["attack"], top["elementAttack"], top["critical"]]
+    return levels
+
+
+def build_event_weapons(manifest, skill_map):
+    rows = []
+    for entry in manifest.get("weapons", []):
+        if entry.get("pending"):
+            continue
+        cache = _event_cache(entry)
+        grades_raw = sorted(cache["grades"], key=lambda g: g["g"])
+        # GameWith sometimes omits status values (Carnival 2024 blast);
+        # the manifest can supply them per grade.
+        for grade in grades_raw:
+            override = (entry.get("elementAttackByGrade") or {}).get(str(grade["g"]))
+            if override is not None:
+                grade["elementAttack"] = override
+        top = cache.get("top")
+        if top and entry.get("topElementAttack") is not None:
+            top = {**top, "elementAttack": entry["topElementAttack"]}
+        top_grade = top["g"] if top else grades_raw[-1]["g"]
+        first_grade = grades_raw[0]["g"]
+        names = entry.get("gradeNames") or {}
+        grades = []
+        for grade in grades_raw:
+            g = grade["g"]
+            if names.get("low") and names.get("high") and g >= 6:
+                grade_name = f"{names['high']} {g - 5}"
+            elif names.get("low"):
+                grade_name = f"{names['low']} {g - first_grade + 1}"
+            else:
+                grade_name = f"{entry['name']} {g - first_grade + 1}"
+            grades.append(
+                {
+                    "g": g,
+                    "name": grade_name,
+                    "levels": _interp_levels(grade, top, g == top_grade),
+                    "skills": _map_skills(grade["skills"], skill_map, entry["id"]),
+                    "sp": [entry.get("spKind") or SP_KINDS[entry["type"]], grade["spLevel"]]
+                    if grade.get("spLevel")
+                    else None,
+                }
+            )
+        row = {
+            "id": entry["id"],
+            "name": entry["name"],
+            "type": entry["type"],
+            "element": entry["element"],
+            "series": entry["series"],
+            "seriesName": entry["seriesName"],
+            # Placeholder until event art is sourced; thumb() prefixes BASE_URL.
+            "image": entry.get("image") or f"assets/weapon-types/{entry['type'].lower()}.svg",
+            "grades": grades,
+        }
+        if entry.get("styleSelectable"):
+            row["customizationSpec"] = {"customizable": True, "styleSelectable": True}
+        for field, value in (entry.get("spec") or {}).items():
+            if field not in WEAPON_SPEC_FIELDS:
+                raise SystemExit(f"event gear {entry['id']}: unknown spec field {field}")
+            row[field] = value
+        rows.append(row)
+    return rows
+
+
+def build_event_armor(manifest, skill_map, official_armor):
+    # Official armor defense is a universal per-grade curve; reuse it when
+    # the GameWith range endpoints match, else interpolate the range.
+    curve = {}
+    for piece in official_armor:
+        for grade in piece["grades"]:
+            curve.setdefault(grade["g"], grade["def"])
+    rows = []
+    for entry in manifest.get("armor", []):
+        if entry.get("pending"):
+            continue
+        cache = _event_cache(entry)
+        slot_grades = entry.get("slotGrades") or cache.get("slotGrades") or [None, None]
+        grades = []
+        for grade in sorted(cache["grades"], key=lambda g: g["g"]):
+            g = grade["g"]
+            lo, hi = grade["defenseRange"]
+            standard = curve.get(g)
+            if standard and standard[0] == lo and (standard[-1] == hi or hi == lo):
+                defense = list(standard)
+            else:
+                print(f"  ! event armor {entry['id']} G{g} defense {lo}-{hi} off-template; interpolated")
+                defense = [round(lo + (hi - lo) * step / 4) for step in range(5)]
+            grades.append(
+                {
+                    "g": g,
+                    "def": defense,
+                    "slots": sum(1 for sg in slot_grades if sg and sg <= g),
+                    "skills": _map_skills(grade["skills"], skill_map, entry["id"]),
+                }
+            )
+        rows.append(
+            {
+                "id": entry["id"],
+                "name": entry["name"],
+                "part": entry["part"],
+                "series": entry["series"],
+                "seriesName": entry["seriesName"],
+                "image": entry.get("image") or f"assets/armor-parts/{ARMOR_PART_ICONS[entry['part']]}.svg",
+                "grades": grades,
+            }
+        )
+    return rows
+
+
+def merge_event_gear(data):
+    if not EVENT_MANIFEST.exists():
+        return data
+    manifest = json.loads(EVENT_MANIFEST.read_text(encoding="utf-8"))
+    skill_map = manifest.get("skillMap", {})
+
+    skill_ids = {s["id"] for s in data["skills"]}
+    for skill in manifest.get("skills", []):
+        if skill["id"] in skill_ids:
+            raise SystemExit(f"event skill {skill['id']} collides with an official skill")
+        data["skills"].append(skill)
+        skill_ids.add(skill["id"])
+    data["skills"].sort(key=lambda s: s["name"])
+    unmapped_targets = sorted(set(skill_map.values()) - skill_ids)
+    if unmapped_targets:
+        raise SystemExit(f"skillMap targets missing from skill list: {unmapped_targets}")
+
+    weapons = build_event_weapons(manifest, skill_map)
+    armor = build_event_armor(manifest, skill_map, data["armor"])
+    for label, rows, existing in (
+        ("weapon", weapons, data["weapons"]),
+        ("armor", armor, data["armor"]),
+    ):
+        seen = {r["id"] for r in existing}
+        for row in rows:
+            if row["id"] in seen:
+                raise SystemExit(f"event {label} id collision: {row['id']}")
+            seen.add(row["id"])
+        existing.extend(rows)
+
+    order = [t[0] for t in WEAPON_TYPES]
+    data["weapons"].sort(
+        key=lambda r: (order.index(r["type"]) if r["type"] in order else 99, r["seriesName"], r["name"])
+    )
+    part_order = [p[0] for p in ARMOR_PARTS]
+    data["armor"].sort(key=lambda r: (part_order.index(r["part"]), r["seriesName"], r["name"]))
+
+    missing = sorted(
+        {s[0] for r in weapons + armor for g in r["grades"] for s in g["skills"]} - skill_ids
+    )
+    if missing:
+        raise SystemExit(f"event gear references missing skills: {missing}")
+    data["meta"]["source"] = "https://monsterhunternow.com/zh + GameWith event gear (scripts/event_gear.json)"
+    print(f"event gear merged: {len(weapons)} weapons, {len(armor)} armor")
+    return data
+
+
 def clean_name(value):
     """'皮製頭飾 1' -> '皮製頭飾' (the official site appends a grade index)."""
     return re.sub(r"\s+\d+$", "", value.strip())
@@ -342,6 +569,7 @@ def main():
         "monsters": build_monsters(monsters_page, details),
         "driftstones": build_driftstones(skills_page),
     }
+    data = merge_event_gear(data)
     data["meta"]["counts"] = {
         "skills": len(data["skills"]),
         "armor": len(data["armor"]),

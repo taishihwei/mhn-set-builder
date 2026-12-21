@@ -8,6 +8,8 @@ export function elementStyle(color: string): CSSProperties {
 /** Google-hosted art can be resized on the fly, which keeps the list views light. */
 export function thumb(url: string, width = 160): string {
   if (!url) return "";
+  // Event gear ships placeholder art as a site-relative asset path.
+  if (!/^https?:\/\//.test(url)) return `${import.meta.env.BASE_URL}${url.replace(/^\//, "")}`;
   if (url.includes("lh3.googleusercontent.com") && !url.includes("=")) {
     return `${url}=w${width}`;
   }
