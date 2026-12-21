@@ -12,6 +12,7 @@ import type {
   Weapon,
   WeaponSelection,
 } from "../types";
+import { styleName, validStyleId } from "./styles";
 
 export const PARTS = ["HEAD", "CHEST", "ARMS", "TORSO", "LEGS"] as const;
 
@@ -155,7 +156,7 @@ export function currentSkillLevel(total: SkillTotal) {
 
 type PackedBuild = {
   n?: string;
-  w?: [string, number, number];
+  w?: [string, number, number] | [string, number, number, string];
   a?: Record<string, [string, number, number, string[]] | null>;
   t?: string;
 };
@@ -163,7 +164,11 @@ type PackedBuild = {
 export function packBuild(build: Build): PackedBuild {
   const packed: PackedBuild = {};
   if (build.name) packed.n = build.name;
-  if (build.weapon) packed.w = [build.weapon.id, build.weapon.grade, build.weapon.level];
+  if (build.weapon) {
+    packed.w = build.weapon.style
+      ? [build.weapon.id, build.weapon.grade, build.weapon.level, build.weapon.style]
+      : [build.weapon.id, build.weapon.grade, build.weapon.level];
+  }
   if (build.target) packed.t = build.target;
   const armor: PackedBuild["a"] = {};
   PARTS.forEach((part) => {
@@ -177,7 +182,10 @@ export function packBuild(build: Build): PackedBuild {
 export function unpackBuild(packed: PackedBuild): Build {
   const build = emptyBuild();
   build.name = packed.n ?? "";
-  if (packed.w) build.weapon = { id: packed.w[0], grade: packed.w[1], level: packed.w[2] };
+  if (packed.w) {
+    build.weapon = { id: packed.w[0], grade: packed.w[1], level: packed.w[2] };
+    if (packed.w[3]) build.weapon.style = packed.w[3];
+  }
   if (packed.t) build.target = packed.t;
   PARTS.forEach((part) => {
     const entry = packed.a?.[part];
@@ -240,7 +248,8 @@ export function describeWeapon(weapon: WeaponSelection | null, data: GameData) {
   if (!weapon) return "未選擇武器";
   const found = data.weapons.find((entry) => entry.id === weapon.id);
   if (!found) return "未選擇武器";
-  return `${found.name} G${weapon.grade}・Lv${weapon.level}`;
+  const style = styleName(found.type, weapon.style);
+  return `${found.name} G${weapon.grade}・Lv${weapon.level}${style ? `・${style}` : ""}`;
 }
 
 /* -------------------------------------------------------- skill optimizer */
@@ -354,7 +363,14 @@ export function optimizeSkillBuilds(
       const build: Build = {
         name: "",
         target: targetMonster,
-        weapon: weaponOption ? { id: weaponOption.weapon.id, grade: weaponOption.grade.g, level: 1 } : null,
+        weapon: weaponOption
+          ? {
+              id: weaponOption.weapon.id,
+              grade: weaponOption.grade.g,
+              level: 1,
+              style: fixedWeapon ? validStyleId(weaponOption.weapon.type, fixedWeapon.style) : null,
+            }
+          : null,
         armor,
       };
       results.push({ build, completion: targetScore(driftResult.totals, targets), achieved: driftResult.totals });

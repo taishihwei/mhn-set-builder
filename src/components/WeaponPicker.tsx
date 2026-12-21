@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import Modal from "./Modal";
 import { elementIcon, thumb, weaponTypeIcon } from "../lib/ui";
+import { stylesForType } from "../lib/styles";
 import type { GameData } from "../types";
 
 interface Props {
@@ -17,6 +18,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
   const [attackType, setAttackType] = useState("ALL");
   const [parameterType, setParameterType] = useState("ALL");
   const [attackAttribute, setAttackAttribute] = useState("ALL");
+  const [styleOnly, setStyleOnly] = useState(false);
   const skillName = (id: string) => data.skills.find((skill) => skill.id === id)?.name ?? id;
 
   const insectGlaives = useMemo(() => data.weapons.filter((weapon) => weapon.type === "INSECT_GLAIVE" && weapon.insectGlaiveSpec), [data.weapons]);
@@ -49,6 +51,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
     return data.weapons.filter((weapon) => {
       if (type !== "ALL" && weapon.type !== type) return false;
       if (element !== "ALL" && weapon.element !== element) return false;
+      if (styleOnly && !weapon.customizationSpec?.styleSelectable) return false;
       if (type === "INSECT_GLAIVE" && weapon.insectGlaiveSpec) {
         if (attackType !== "ALL" && weapon.insectGlaiveSpec.attackType !== attackType) return false;
         if (parameterType !== "ALL" && weapon.insectGlaiveSpec.parameterType !== parameterType) return false;
@@ -58,10 +61,11 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
       return (
         weapon.name.toLowerCase().includes(needle) ||
         weapon.seriesName.toLowerCase().includes(needle) ||
-        weapon.grades.some((grade) => grade.name.toLowerCase().includes(needle))
+        weapon.grades.some((grade) => grade.name.toLowerCase().includes(needle)) ||
+        stylesForType(weapon.type).some((style) => style.name.includes(needle))
       );
     });
-  }, [attackAttribute, attackType, data.weapons, element, parameterType, query, type]);
+  }, [attackAttribute, attackType, data.weapons, element, parameterType, query, styleOnly, type]);
 
   return (
     <Modal title="選擇武器" onClose={onClose}>
@@ -95,6 +99,10 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
             </option>
           ))}
         </select>
+        <label className="check-label">
+          <input type="checkbox" checked={styleOnly} onChange={(event) => setStyleOnly(event.target.checked)} />
+          <span>可選風格</span>
+        </label>
         {type === "INSECT_GLAIVE" && (
           <>
             <select aria-label="獵蟲類型" value={attackType} onChange={(event) => setAttackType(event.target.value)}>
@@ -134,6 +142,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
                       <img src={elementIcon(weapon.element)} alt={elementInfo.name} />
                     </span>
                   )}
+                  {weapon.customizationSpec?.styleSelectable && <span className="chip muted">可選風格</span>}
                   {highestGrade.skills.map(([id, level]) => (
                     <span className="chip" key={id}>
                       {skillName(id)} Lv{level}

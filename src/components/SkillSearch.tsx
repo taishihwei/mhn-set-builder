@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { armorGradeOf, computeStats, indexData, optimizeSkillBuilds, PARTS, weaponGradeOf } from "../lib/game";
 import WeaponPicker from "./WeaponPicker";
+import { canSelectStyle, styleName, stylesForType } from "../lib/styles";
 import { elementIcon, thumb, weaponTypeIcon } from "../lib/ui";
 import type { Build, GameData, SkillSearchOptions, SkillSearchResult, SkillSearchTarget } from "../types";
 
@@ -175,7 +176,12 @@ export default function SkillSearch({ data, build, onChange }: Props) {
         image: resultWeapon.image,
         monsterIcon: monster?.icon ?? resultWeapon.image,
         monsterName: monster?.name ?? resultWeapon.seriesName,
-        skills: grade.skills.map(([id, level]) => `${skillName(id)} Lv${level}`),
+        skills: [
+          ...(styleName(resultWeapon.type, result.build.weapon.style)
+            ? [`風格：${styleName(resultWeapon.type, result.build.weapon.style)}`]
+            : []),
+          ...grade.skills.map(([id, level]) => `${skillName(id)} Lv${level}`),
+        ],
         weaponType: resultWeapon.type,
       });
     }
@@ -378,6 +384,25 @@ export default function SkillSearch({ data, build, onChange }: Props) {
                 </div>
               </div>
               <div className="search-weapon-controls">
+                {canSelectStyle(weapon, build.weapon.grade) && (
+                  <select
+                    aria-label="選擇風格"
+                    value={build.weapon.style ?? ""}
+                    onChange={(event) =>
+                      onChange({
+                        ...build,
+                        weapon: { ...build.weapon!, style: event.target.value || null },
+                      })
+                    }
+                  >
+                    <option value="">無風格</option>
+                    {stylesForType(weapon.type).map((style) => (
+                      <option key={style.id} value={style.id}>
+                        {style.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
                 <button
                   className="btn btn-ghost btn-sm"
                   type="button"

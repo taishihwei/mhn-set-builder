@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { currentSkillLevel, skillLevelText, type BuildStats } from "../lib/game";
 import { elementStyle } from "../lib/ui";
+import { styleName } from "../lib/styles";
 import type { Build, GameData } from "../types";
 
 interface Props {
@@ -60,6 +61,12 @@ export default function StatsPanel({ data, stats, build, onName, onSave, onShare
               {stats.sp ? `【SP】${stats.sp.name} Lv${stats.sp.level}` : "—"}
             </span>
           </div>
+          {stats.weapon && styleName(stats.weapon.type, build.weapon?.style) && (
+            <div style={{ display: "flex", justifyContent: "space-between", color: "var(--muted)" }}>
+              <span>風格</span>
+              <span style={{ color: "var(--text)" }}>{styleName(stats.weapon.type, build.weapon?.style)}</span>
+            </div>
+          )}
           <div style={{ display: "flex", justifyContent: "space-between", color: "var(--muted)" }}>
             <span>裝備件數</span>
             <span style={{ color: "var(--text)" }}>

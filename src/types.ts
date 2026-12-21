@@ -193,6 +193,8 @@ export interface WeaponSelection {
   id: string;
   grade: number;
   level: number;
+  /** Selected weapon style id (see lib/styles.ts); null/absent = no style. */
+  style?: string | null;
 }
 
 export interface Build {

@@ -14,6 +14,7 @@ import {
   unpackBuild,
   weaponGradeOf,
 } from "./game";
+import { canSelectStyle, styleName, WEAPON_STYLES } from "./styles";
 import type { ArmorPiece, Build, GameData, Skill, Weapon } from "../types";
 
 function skill(id: string, name: string, category: string, max: number): Skill {
@@ -344,5 +345,71 @@ describe("bundled game data integrity", () => {
     expect(glaives.length).toBeGreaterThan(0);
     expect(glaives.every((entry) => entry.insectGlaiveSpec)).toBe(true);
     expect(data.weapons.some((entry) => entry.customizationSpec?.styleSelectable)).toBe(true);
+  });
+});
+
+describe("weapon styles", () => {
+  it("round-trips the selected style through share codes", () => {
+    const build = fullBuild();
+    build.weapon = { ...build.weapon!, style: "rage-slash" };
+    expect(decodeBuild(encodeBuild(build))?.weapon?.style).toBe("rage-slash");
+  });
+
+  it("decodes old share codes without a style", () => {
+    const build = fullBuild();
+    const packed = packBuild(build);
+    expect(packed.w).toHaveLength(3);
+    expect(unpackBuild(packed).weapon?.style).toBeUndefined();
+  });
+
+  it("optimizer keeps the fixed weapon's style", () => {
+    const results = optimizeSkillBuilds(
+      makeData(),
+      [{ id: "CRITICAL_EYE", level: 2 }],
+      { includeWeaponSkills: true, includeDrifts: false },
+      null,
+      { id: "TEST_GREATSWORD", grade: 10, level: 5, style: "surge-slash" },
+    );
+    expect(results[0].build.weapon?.style).toBe("surge-slash");
+  });
+
+  it("optimizer drops a style that belongs to another weapon type", () => {
+    const results = optimizeSkillBuilds(
+      makeData(),
+      [{ id: "CRITICAL_EYE", level: 2 }],
+      { includeWeaponSkills: true, includeDrifts: false },
+      null,
+      { id: "TEST_GREATSWORD", grade: 10, level: 5, style: "kinsect-slash" },
+    );
+    expect(results[0].build.weapon?.style).toBeNull();
+  });
+});
+
+describe("style table", () => {
+  it("has two styles for every weapon type in the bundled data", () => {
+    const data = JSON.parse(fs.readFileSync("public/data/game.json", "utf8")) as GameData;
+    for (const type of data.weaponTypes) {
+      expect(WEAPON_STYLES[type.id], type.id).toHaveLength(2);
+    }
+    expect(Object.keys(WEAPON_STYLES)).toHaveLength(data.weaponTypes.length);
+  });
+
+  it("style ids are unique within a weapon type", () => {
+    for (const styles of Object.values(WEAPON_STYLES)) {
+      expect(new Set(styles.map((style) => style.id)).size).toBe(styles.length);
+    }
+  });
+
+  it("canSelectStyle requires styleSelectable and grade 8+", () => {
+    const selectable: Weapon = { ...weapon, customizationSpec: { customizable: true, styleSelectable: true } };
+    expect(canSelectStyle(selectable, 8)).toBe(true);
+    expect(canSelectStyle(selectable, 7)).toBe(false);
+    expect(canSelectStyle(weapon, 10)).toBe(false);
+  });
+
+  it("styleName resolves known ids and rejects unknown ones", () => {
+    expect(styleName("LONG_SWORD", "spirit-reckoning")).toBe("氣刃無雙斬");
+    expect(styleName("LONG_SWORD", "kinsect-slash")).toBeNull();
+    expect(styleName("LONG_SWORD", null)).toBeNull();
   });
 });
