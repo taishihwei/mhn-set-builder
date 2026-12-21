@@ -1460,13 +1460,24 @@ a {
 
 .search-options {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  margin: 16px 0 10px;
-  padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 8px;
+  margin: 12px 0 10px;
+}
+
+.search-options .check-label {
+  flex: 1;
+  justify-content: center;
+  padding: 10px 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.search-options .check-label:has(input:checked) {
+  border-color: var(--gold);
+  background: rgba(214, 178, 98, 0.14);
+  color: var(--gold-bright);
 }
 
 .check-label,
@@ -1495,17 +1506,19 @@ a {
 
 .search-flow-state {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
   margin-top: 10px;
-  padding: 10px 12px;
+  padding: 8px 12px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(0, 0, 0, 0.2);
 }
 
 .search-flow-state > div {
-  display: grid;
-  gap: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
   min-width: 0;
 }
 
@@ -1525,7 +1538,6 @@ a {
   width: 9px;
   height: 9px;
   flex: 0 0 9px;
-  margin-top: 4px;
   border-radius: 50%;
   background: var(--muted);
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
@@ -1593,10 +1605,7 @@ a {
 }
 
 .selected-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 10px 0;
+  margin: 4px 0 2px;
 }
 
 .selected-skills-section {
@@ -1641,30 +1650,67 @@ a {
 }
 
 .selected-skill {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 6px 4px 9px;
+  gap: 6px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(214, 178, 98, 0.1);
+  font-size: 14px;
+}
+
+.selected-skill:last-child {
+  border-bottom: 0;
+}
+
+.selected-skill-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.level-stepper {
+  display: flex;
+  flex: none;
+  align-items: center;
+  overflow: hidden;
   border: 1px solid var(--line-strong);
-  background: rgba(214, 178, 98, 0.1);
+  border-radius: 6px;
+}
+
+.level-stepper button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.level-stepper button:disabled {
+  color: rgba(145, 155, 159, 0.35);
+  cursor: default;
+}
+
+.level-stepper b {
+  min-width: 40px;
   color: var(--gold-bright);
-  font-size: 12px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
-.selected-skill select {
-  border: 1px solid var(--line);
-  background: var(--panel-soft);
-  font-size: 11px;
-  padding: 2px 4px;
-}
-
-.selected-skill button {
+.selected-skill-remove {
+  flex: none;
   border: 0;
   background: transparent;
   color: var(--muted);
   font-size: 17px;
   line-height: 1;
-  padding: 0 2px;
+  padding: 4px;
+  cursor: pointer;
 }
 
 .skill-search-list {

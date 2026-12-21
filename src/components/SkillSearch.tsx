@@ -308,33 +308,29 @@ export default function SkillSearch({ data, build, onChange }: Props) {
             <button type="button" onClick={clearSkillConditions}>清除技能</button>
           </div>
           <div className="selected-skills">
-            {targets.map((target) => (
-              <span className="selected-skill" key={target.id}>
-                {skillName(target.id)}
-                <select
-                  value={target.level}
-                  aria-label={`${skillName(target.id)}目標等級`}
-                  onChange={(event) => {
-                    setSelected((current) => ({ ...current, [target.id]: Number(event.target.value) }));
-                    cancelPendingSearch();
-                    setResults([]);
-                    setHasSearched(false);
-                    setValidation("");
-                  }}
-                >
-                  {Array.from({ length: data.skills.find((skill) => skill.id === target.id)?.max ?? target.level }, (_, i) => i + 1).map(
-                    (level) => (
-                      <option key={level} value={level}>
-                        Lv{level}
-                      </option>
-                    ),
-                  )}
-                </select>
-                <button type="button" onClick={() => toggleSkill(target.id, target.level)} aria-label={`移除${skillName(target.id)}`}>
-                  ×
-                </button>
-              </span>
-            ))}
+            {targets.map((target) => {
+              const max = data.skills.find((skill) => skill.id === target.id)?.max ?? target.level;
+              const setLevel = (level: number) => {
+                setSelected((current) => ({ ...current, [target.id]: Math.min(max, Math.max(1, level)) }));
+                cancelPendingSearch();
+                setResults([]);
+                setHasSearched(false);
+                setValidation("");
+              };
+              return (
+                <div className="selected-skill" key={target.id}>
+                  <span className="selected-skill-name">{skillName(target.id)}</span>
+                  <span className="level-stepper" role="group" aria-label={`${skillName(target.id)}目標等級`}>
+                    <button type="button" disabled={target.level <= 1} onClick={() => setLevel(target.level - 1)} aria-label="降低等級">−</button>
+                    <b>Lv{target.level}</b>
+                    <button type="button" disabled={target.level >= max} onClick={() => setLevel(target.level + 1)} aria-label="提高等級">＋</button>
+                  </span>
+                  <button type="button" className="selected-skill-remove" onClick={() => toggleSkill(target.id, target.level)} aria-label={`移除${skillName(target.id)}`}>
+                    ×
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
