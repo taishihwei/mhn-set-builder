@@ -234,17 +234,6 @@ export default function SkillSearch({ data, build, onChange }: Props) {
     return rows;
   }, [indexes.armor, indexes.armorParts, indexes.weapons, officialMonsterIcon, skillName]);
 
-  const searchState = searching
-    ? { tone: "searching", title: "正在計算最佳配裝", detail: "正在依照目前技能與搜尋選項整理結果。" }
-    : hasSearched && results.length > 0
-      ? { tone: "success", title: `已找到 ${results.length} 組配裝`, detail: "結果已依完成率由高到低排列。" }
-      : hasSearched
-        ? { tone: "empty", title: "沒有符合的配裝", detail: "可以降低技能等級，或調整武器技能與漂流石選項。" }
-        : !targets.length
-          ? { tone: "idle", title: "第 1 步：搜尋並選擇技能", detail: "輸入技能名稱後勾選技能，開始建立搜尋條件。" }
-          : options.includeWeaponSkills && !build.weapon
-            ? { tone: "warning", title: "還需要選擇武器", detail: "包含武器技能時，請先選擇一把武器。" }
-            : { tone: "ready", title: "條件已準備", detail: `已選 ${targets.length} 項技能，可調整等級後搜尋。` };
 
   const resultComparison = useMemo(() => {
     if (!results.length) return null;
@@ -289,14 +278,6 @@ export default function SkillSearch({ data, build, onChange }: Props) {
           placeholder="搜尋技能名稱…"
           aria-label="搜尋技能名稱"
         />
-      </div>
-
-      <div className={`search-flow-state ${searchState.tone}`} role="status" aria-live="polite">
-        <span className="search-flow-indicator" aria-hidden="true" />
-        <div>
-          <strong>{searchState.title}</strong>
-          <span>{searchState.detail}</span>
-        </div>
       </div>
 
       {validation && <p className="search-validation">{validation}</p>}
