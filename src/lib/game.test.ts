@@ -274,6 +274,22 @@ describe("build sharing", () => {
     expect(uncounted.completion).toBeCloseTo(6 / 8);
   });
 
+  it("decodes the pre-compaction object-form armor encoding", () => {
+    const oldPacked = {
+      w: ["TEST_GREATSWORD", 10, 5],
+      a: Object.fromEntries(
+        PARTS.map((part) => [part, [`${part}_ATK`, 10, 5, part === "HEAD" ? ["CRITICAL_EYE"] : []]]),
+      ),
+      s: [["ATTACK_BOOST", 5]],
+      o: [0, 1],
+    };
+    const code = btoa(JSON.stringify(oldPacked)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    const decoded = decodeShared(code);
+    expect(decoded?.build.weapon).toEqual({ id: "TEST_GREATSWORD", grade: 10, level: 5 });
+    expect(decoded?.build.armor.HEAD).toEqual({ id: "HEAD_ATK", grade: 10, level: 5, drifts: ["CRITICAL_EYE"] });
+    expect(decoded?.targets).toEqual([{ id: "ATTACK_BOOST", level: 5 }]);
+  });
+
   it("formats a plain-text build summary with link", () => {
     const text = formatBuildText(
       makeData(),
@@ -282,11 +298,31 @@ describe("build sharing", () => {
       { includeWeaponSkills: true, includeDrifts: true },
       "https://example.com/#b=abc",
     );
-    expect(text).toContain("【MHN 配裝】測試大劍 10");
-    expect(text).toContain("目標：攻擊 Lv5");
-    expect(text).toContain("頭：HEAD atk G10（漂流石：看破）");
-    expect(text).toContain("技能：攻擊 Lv5");
+    expect(text).toContain("【MHN 配裝】測試大劍 10｜完成率 100%");
+    expect(text).toContain("頭 HEAD atk＋石 看破");
+    expect(text).not.toContain("G10");
+    expect(text).toContain("技能：攻擊 Lv5（目標全達成）");
+    expect(text).toContain("額外技能：看破 Lv3");
     expect(text).toContain("連結：https://example.com/#b=abc");
+  });
+
+  it("omits the weapon from the title and marks unachieved targets", () => {
+    const build = fullBuild();
+    build.weapon = null;
+    build.armor.HEAD = { id: "HEAD_ATK", grade: 8, level: 1, drifts: [] };
+    const text = formatBuildText(
+      makeData(),
+      build,
+      [
+        { id: "ATTACK_BOOST", level: 5 },
+        { id: "CRITICAL_EYE", level: 5 },
+      ],
+      { includeWeaponSkills: false, includeDrifts: true },
+    );
+    expect(text).toContain("【MHN 配裝】完成率 50%");
+    expect(text).not.toContain("未選武器");
+    expect(text).toContain("頭 HEAD atk G8");
+    expect(text).toContain("技能：攻擊 Lv5、看破 Lv0/5（目標未全達成）");
   });
 });
 
