@@ -2272,12 +2272,40 @@ a {
   border-top: 1px solid var(--line);
 }
 
+.result-targets-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
 .result-targets-title {
   color: var(--gold);
   font-size: 11px;
   letter-spacing: 0.12em;
-  margin-bottom: 7px;
 }
+
+.skill-legend {
+  display: flex;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.skill-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.skill-legend i.eq { background: var(--gold); }
+.skill-legend i.dr { background: #7fb3d5; }
+.skill-legend i.ot { background: #8a8574; }
 
 .result-target-grid {
   display: grid;
@@ -2285,15 +2313,60 @@ a {
   gap: 8px 16px;
 }
 
-.result-actual-skills {
+.result-skill-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(214, 178, 98, 0.08);
+  font-size: 13px;
 }
 
-.result-actual-skills .chip {
-  padding: 3px 7px;
-  font-size: 11px;
+.result-skill-row:last-child {
+  border-bottom: none;
+}
+
+.result-skill-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-skill-row.other .result-skill-name {
+  color: var(--muted);
+}
+
+.skill-segments {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.skill-segments i {
+  width: 14px;
+  height: 8px;
+  border: 1px solid rgba(214, 178, 98, 0.25);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.skill-segments i.eq { background: var(--gold); border-color: var(--gold); }
+.skill-segments i.dr { background: #7fb3d5; border-color: #7fb3d5; }
+.skill-segments i.ot { background: #8a8574; border-color: #8a8574; }
+
+.result-skill-level {
+  flex: none;
+  width: 30px;
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.result-skill-row.other .result-skill-level {
+  color: var(--muted);
 }
 
 .result-target > div:first-child {

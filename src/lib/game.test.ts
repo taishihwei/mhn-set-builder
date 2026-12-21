@@ -177,6 +177,8 @@ describe("computeStats", () => {
     expect(byId.ATTACK_BOOST.level).toBe(5);
     // weapon Lv2 + one drift
     expect(byId.CRITICAL_EYE.level).toBe(3);
+    expect(byId.CRITICAL_EYE.driftLevel).toBe(1);
+    expect(byId.ATTACK_BOOST.driftLevel).toBe(0);
     expect(byId.CRITICAL_EYE.sources).toContain("HEAD atk（漂移）");
     expect(byId.UNKNOWN_SKILL).toBeUndefined();
   });
@@ -203,7 +205,7 @@ describe("computeStats", () => {
 
 describe("skill level helpers", () => {
   it("caps displayed and effective level at the skill maximum", () => {
-    const total = { skill: skill("ATTACK_BOOST", "攻擊", "ATTACK_BOOST", 5), level: 8, sources: [] };
+    const total = { skill: skill("ATTACK_BOOST", "攻擊", "ATTACK_BOOST", 5), level: 8, driftLevel: 0, sources: [] };
     expect(skillLevelText(total)).toBe("5/5");
     expect(currentSkillLevel(total).lv).toBe(5);
   });

@@ -74,6 +74,8 @@ export function equippedArmor(data: GameData, build: Build): (EquippedArmor | nu
 export interface SkillTotal {
   skill: Skill;
   level: number;
+  /** Portion of `level` contributed by driftstones. */
+  driftLevel: number;
   sources: string[];
 }
 
@@ -94,11 +96,12 @@ export function computeStats(data: GameData, build: Build): BuildStats {
   const armor = equippedArmor(data, build);
   const totals = new Map<string, SkillTotal>();
 
-  const addSkill = (skillId: string, level: number, source: string) => {
+  const addSkill = (skillId: string, level: number, source: string, fromDrift = false) => {
     const skill = data.skills.find((entry) => entry.id === skillId);
     if (!skill) return;
-    const current = totals.get(skillId) ?? { skill, level: 0, sources: [] };
+    const current = totals.get(skillId) ?? { skill, level: 0, driftLevel: 0, sources: [] };
     current.level += level;
+    if (fromDrift) current.driftLevel += level;
     if (!current.sources.includes(source)) current.sources.push(source);
     totals.set(skillId, current);
   };
@@ -115,7 +118,7 @@ export function computeStats(data: GameData, build: Build): BuildStats {
     if (!entry) return;
     entry.grade.skills.forEach(([id, level]) => addSkill(id, level, entry.piece.name));
     entry.selection.drifts.forEach((id) => {
-      if (id) addSkill(id, 1, `${entry.piece.name}（漂移）`);
+      if (id) addSkill(id, 1, `${entry.piece.name}（漂移）`, true);
     });
   });
 

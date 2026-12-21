@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { armorGradeOf, computeStats, indexData, optimizeSkillBuilds, PARTS, weaponGradeOf } from "../lib/game";
+import type { SkillTotal } from "../lib/game";
 import WeaponPicker from "./WeaponPicker";
 import { canSelectStyle, styleName, stylesForType } from "../lib/styles";
 import { elementIcon, thumb, weaponTypeIcon } from "../lib/ui";
@@ -36,6 +37,30 @@ function ResultPartIcon({ part, weaponType }: { part: ResultPart; weaponType?: s
   }
   const iconName = armorPartIcons[part];
   return <img src={`${import.meta.env.BASE_URL}assets/armor-parts/${iconName}.svg`} alt={armorPartLabels[part]} />;
+}
+
+/**
+ * Stacked level blocks: one block per max level. Equipment levels fill in
+ * gold (selected target) or gray (other skill); driftstone levels fill blue.
+ */
+function SkillLevelSegments({ total, isTarget }: { total: SkillTotal; isTarget: boolean }) {
+  const max = total.skill.max;
+  const equipment = Math.min(total.level - total.driftLevel, max);
+  const drift = Math.min(total.driftLevel, max - equipment);
+  return (
+    <span
+      className="skill-segments"
+      role="img"
+      aria-label={`${total.skill.name} Lv${Math.min(total.level, max)}/${max}${total.driftLevel ? `，含漂流石 +${total.driftLevel}` : ""}`}
+    >
+      {Array.from({ length: max }, (_, index) => (
+        <i
+          key={index}
+          className={index < equipment ? (isTarget ? "eq" : "ot") : index < equipment + drift ? "dr" : ""}
+        />
+      ))}
+    </span>
+  );
 }
 
 export default function SkillSearch({ data, build, onChange }: Props) {
@@ -512,11 +537,27 @@ export default function SkillSearch({ data, build, onChange }: Props) {
                   ))}
                 </div>
                 <div className="result-targets">
-                  <div className="result-targets-title">目前技能</div>
-                  <div className="result-actual-skills">
-                    {stats.skills.map((total) => (
-                      <span className="chip skill" key={total.skill.id}>{total.skill.name} Lv{Math.min(total.level, total.skill.max)}</span>
-                    ))}
+                  <div className="result-targets-head">
+                    <span className="result-targets-title">目前技能</span>
+                    <span className="skill-legend">
+                      <span><i className="eq" />已選技能</span>
+                      <span><i className="dr" />漂流石</span>
+                      <span><i className="ot" />其他</span>
+                    </span>
+                  </div>
+                  <div className="result-skill-list">
+                    {[...stats.skills]
+                      .sort((a, b) => Number(targets.some((t) => t.id === b.skill.id)) - Number(targets.some((t) => t.id === a.skill.id)))
+                      .map((total) => {
+                        const isTarget = targets.some((t) => t.id === total.skill.id);
+                        return (
+                          <div className={`result-skill-row${isTarget ? "" : " other"}`} key={total.skill.id}>
+                            <span className="result-skill-name">{total.skill.name}</span>
+                            <SkillLevelSegments total={total} isTarget={isTarget} />
+                            <span className="result-skill-level">{Math.min(total.level, total.skill.max)}/{total.skill.max}</span>
+                          </div>
+                        );
+                      })}
                   </div>
                 </div>
               </article>
