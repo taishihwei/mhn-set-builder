@@ -124,6 +124,52 @@ SP_KINDS = {
 
 ARMOR_PART_ICONS = {"HEAD": "head", "CHEST": "chest", "ARMS": "arms", "TORSO": "waist", "LEGS": "legs"}
 
+# Chronological series order ("seriesOrder" in game.json): official gear
+# carries the guide data's seriesId, which increases as series are added to
+# the game (1 = ore, 2 = bone, launch monsters, ... 111 = winter holiday
+# 2026). Event gear is absent from the guide's item lists, but the guide's
+# series table still defines its series, so each manifest series maps to
+# that official series id. New event series must be added here; the build
+# fails loudly otherwise so pickers never sort them arbitrarily.
+EVENT_SERIES_ORDER = {
+    "EVENT_HALLOWEEN_2023": 21,  # SERIES_HALLOWEEN
+    "EVENT_WINTER_2023": 26,  # SERIES_NEWYEAR_2024
+    "EVENT_LUNAR_NEW_YEAR_2024": 28,  # SERIES_LUNAR_NEWYEAR_2024
+    "EVENT_CARNIVAL_2024": 52,  # SERIES_CARNIVAL_SHIBUYA_2024
+    "EVENT_HALLOWEEN_2024": 53,  # SERIES_HALLOWEEN_2024
+    "EVENT_LUNAR_NEW_YEAR_2025": 61,  # SERIES_LUNAR_NEWYEAR_LIGHT_BOWGUN_2025
+    "HOPE": 67,  # SERIES_HOPE
+    "EVENT_EASTER_2025": 68,  # SERIES_EASTER_2025
+    "EVENT_SUMMER_2025": 79,  # SERIES_SUMMER_HUNT_2025
+    "EVENT_HALLOWEEN_2025": 85,  # SERIES_HALLOWEEN_HUNTING_HORN_2025
+    "EVENT_WINTER_2025": 89,  # SERIES_WINTER_HOLIDAY_DUAL_BLADES_2025
+    "EVENT_LUNAR_NEW_YEAR_2026": 91,  # SERIES_LUNAR_NEWYEAR_2026
+    "EVENT_SPRING_2026": 96,  # SERIES_SPRING_FEST_LIGHT_BOWGUN_2026
+    "EVENT_SUMMER_2026": 101,  # SERIES_SUMMER_FEST_GUNLANCE_2026
+    "EVENT_3RD_ANNIVERSARY": 105,  # SERIES_GUARDIAN
+    "EVENT_CARNIVAL_2026": 106,  # SERIES_CARNIVAL_OSAKA_2026
+    "EVENT_HALLOWEEN_2026": 107,  # SERIES_HALLOWEEN_2026
+    "EVENT_WINTER_2026": 111,  # SERIES_WINTER_HOLIDAY_SWORD_SHIELD_2026
+}
+
+# Items whose official series differs from their manifest series group.
+EVENT_ITEM_ORDER_OVERRIDES = {
+    "EVENT_DESPAIR_VALNAROS": 51,  # SERIES_HALLOWEEN_WEAPON_2024_LONG_SWORD
+    "EVENT_SUMMER_CANNON": 78,  # SERIES_SUMMER_HUNT_HEAVY_BOWGUN_2025
+}
+
+
+def event_series_order(entry):
+    if entry["id"] in EVENT_ITEM_ORDER_OVERRIDES:
+        return EVENT_ITEM_ORDER_OVERRIDES[entry["id"]]
+    order = EVENT_SERIES_ORDER.get(entry["series"])
+    if order is None:
+        raise SystemExit(
+            f"event gear {entry['id']}: series {entry['series']} missing from "
+            "EVENT_SERIES_ORDER in build_data.py (map it to the official series id)"
+        )
+    return order
+
 
 def _event_cache(entry):
     if entry.get("manual"):
@@ -214,6 +260,7 @@ def build_event_weapons(manifest, skill_map):
             "element": entry["element"],
             "series": entry["series"],
             "seriesName": entry["seriesName"],
+            "seriesOrder": event_series_order(entry),
             # Placeholder until event art is sourced; thumb() prefixes BASE_URL.
             "image": entry.get("image") or f"assets/weapon-types/{entry['type'].lower()}.svg",
             "grades": grades,
@@ -266,6 +313,7 @@ def build_event_armor(manifest, skill_map, official_armor):
                 "part": entry["part"],
                 "series": entry["series"],
                 "seriesName": entry["seriesName"],
+                "seriesOrder": event_series_order(entry),
                 "image": entry.get("image") or f"assets/armor-parts/{ARMOR_PART_ICONS[entry['part']]}.svg",
                 "grades": grades,
             }
@@ -391,6 +439,7 @@ def build_armor(page, skills, translations):
                 "part": piece["category"],
                 "series": piece["series"],
                 "seriesName": tr.get(f"SERIES_NAME_{series_id}", piece["series"]),
+                "seriesOrder": series_id,
                 "image": piece.get("mImageUrl", ""),
                 "grades": grades,
             }
@@ -446,6 +495,7 @@ def build_weapons(page, skills, translations):
                 f"SERIES_NAME_{weapon['seriesId']}",
                 BONE_SERIES.get(weapon["series"], weapon["series"]),
             ),
+            "seriesOrder": weapon["seriesId"],
             "image": weapon["grades"][0].get("imageUrl", ""),
             "grades": grades,
         }

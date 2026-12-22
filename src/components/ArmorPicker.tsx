@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import Modal from "./Modal";
-import { seriesIcon, thumb } from "../lib/ui";
+import { compareReleaseOrder, seriesIcon, thumb } from "../lib/ui";
 import type { ArmorPiece, GameData } from "../types";
 
 interface Props {
@@ -43,7 +43,7 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
       if (skill !== "ALL" && !piece.grades.some((grade) => grade.skills.some(([id]) => id === skill))) return false;
       if (!needle) return true;
       return piece.name.toLowerCase().includes(needle) || piece.seriesName.toLowerCase().includes(needle);
-    });
+    }).sort(compareReleaseOrder);
   }, [pool, query, skill, slot]);
 
   const skillName = (id: string) => data.skills.find((entry) => entry.id === id)?.name ?? id;

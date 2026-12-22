@@ -328,6 +328,14 @@ describe("bundled game data integrity", () => {
     });
   });
 
+  it("every weapon and armor piece carries a chronological series order", () => {
+    expect(data.weapons.every((entry) => typeof entry.seriesOrder === "number" && entry.seriesOrder > 0)).toBe(true);
+    expect(data.armor.every((entry) => typeof entry.seriesOrder === "number" && entry.seriesOrder > 0)).toBe(true);
+    const ore = data.weapons.find((entry) => entry.id === "ORE_SWORDSHIELD");
+    const carnival2026 = data.weapons.find((entry) => entry.id === "EVENT_CARNIVAL2026_SWORD_SHIELD");
+    expect(ore?.seriesOrder).toBeLessThan(carnival2026?.seriesOrder ?? 0);
+  });
+
   it("weapon and armor ids are unique", () => {
     expect(new Set(data.weapons.map((entry) => entry.id)).size).toBe(data.weapons.length);
     expect(new Set(data.armor.map((entry) => entry.id)).size).toBe(data.armor.length);

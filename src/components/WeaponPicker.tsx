@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import Modal from "./Modal";
-import { elementIcon, thumb, weaponTypeIcon } from "../lib/ui";
+import { compareReleaseOrder, elementIcon, thumb, weaponTypeIcon } from "../lib/ui";
 import { stylesForType } from "../lib/styles";
 import type { GameData } from "../types";
 
@@ -80,7 +80,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
         weapon.grades.some((grade) => grade.name.toLowerCase().includes(needle)) ||
         stylesForType(weapon.type).some((style) => style.name.includes(needle))
       );
-    });
+    }).sort(compareReleaseOrder);
   }, [attackAttribute, attackType, bonusKind, data.weapons, element, parameterType, query, styleOnly, type]);
 
   return (

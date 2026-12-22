@@ -98,3 +98,4 @@ wrote .../public/data/game.json (1882 KB)
   - 武器風格：官方資料只有 `customizationSpec.styleSelectable` 布林值（標示該武器可選風格），風格名稱與效果不在攻略站資料中，需另尋來源。
 - **抓取禮儀**：`scrape.py` 對魔物詳情頁有 0.15 秒間隔，不要拿掉；官方站若改版導致解析失敗，先檢查 `<root-island>` 結構是否改變。`scrape_gamewith.py` 有 0.5 秒間隔與失敗自動重試一次，同樣不要拿掉。
 - **活動裝備數值**：GameWith 只給每階 Lv1 與 G10 Lv5，階內 Lv2–5 以 G10 端點比例推估（manifest 標 `estimatedLevels`）；防具防禦以官方共通曲線還原。活動裝備圖片目前為武器種／部位佔位圖。
+- **登場順序 `seriesOrder`**：武器／防具選擇器依系列登場先後排序（小到大）。官方裝備直接用攻略資料的 `seriesId`（隨系列加入遊戲遞增，如礦石 1、骨 2、冬日祭 2026 單手劍 111）；活動裝備不在官方清單中，由 `build_data.py` 的 `EVENT_SERIES_ORDER` 把 manifest 的系列對應到官方系列表中的 id（少數單件用 `EVENT_ITEM_ORDER_OVERRIDES`）。新增活動系列時必須補對應，否則 build 會報錯中止。

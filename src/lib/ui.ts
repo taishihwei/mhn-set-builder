@@ -49,3 +49,15 @@ export function monsterForSeries(monsters: Map<string, Monster>, series: string)
 export function seriesIcon(monsters: Map<string, Monster>, series: string, fallback: string): string {
   return monsterForSeries(monsters, series)?.icon ?? fallback;
 }
+
+/**
+ * Release order for picker lists: by chronological series sequence,
+ * earliest first. Items without an order (older data) go last; ties keep
+ * their existing data order (Array.prototype.sort is stable).
+ */
+export function compareReleaseOrder(
+  a: { seriesOrder?: number },
+  b: { seriesOrder?: number },
+): number {
+  return (a.seriesOrder ?? Number.POSITIVE_INFINITY) - (b.seriesOrder ?? Number.POSITIVE_INFINITY);
+}

@@ -43,6 +43,8 @@ export interface ArmorPiece {
   part: string;
   series: string;
   seriesName: string;
+  /** Chronological series sequence from the official data (higher = released later). */
+  seriesOrder?: number;
   image: string;
   grades: ArmorGrade[];
 }
@@ -110,6 +112,8 @@ export interface Weapon {
   element: ElementCode;
   series: string;
   seriesName: string;
+  /** Chronological series sequence from the official data (higher = released later). */
+  seriesOrder?: number;
   image: string;
   grades: WeaponGrade[];
   customizationSpec?: CustomizationSpec;
