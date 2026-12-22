@@ -1,6 +1,6 @@
 # MHN 配裝模擬器
 
-線上版本：<https://taishihwei.github.io/mhn-set-builder/>
+線上版本：<https://mhnice.pages.dev>（鏡像：<https://taishihwei.github.io/mhn-set-builder/>）
 
 以《Monster Hunter Now》官方繁中網站（monsterhunternow.com/zh）的魔物、武器、防具、技能資料為基礎的配裝模擬器。可自由組合武器與頭、身、腕、腰、腳五部位防具，即時計算防禦力、攻擊力、屬性攻擊、會心率與技能總等級，並查詢魔物弱點作為配裝參考。
 
@@ -42,9 +42,9 @@ pnpm preview    # 預覽正式建置
 
 ## 部署
 
-GitHub Pages 的發佈來源為 **GitHub Actions**。推送到 `main`（或在 Actions 頁面手動觸發 workflow）後，`.github/workflows/deploy.yml` 會以 pnpm 安裝相依套件、執行 `pnpm build`，再透過 `actions/upload-pages-artifact` 與 `actions/deploy-pages` 將 `dist/` 部署到 GitHub Pages，不需手動推送任何分支。
+主要站台部署在 **Cloudflare Pages**（<https://mhnice.pages.dev>），GitHub Pages（<https://taishihwei.github.io/mhn-set-builder/>）為並行鏡像。推送到 `main` 後兩邊都會自動建置部署：Cloudflare Pages 執行 `pnpm test && pnpm build` 後發佈 `dist/`；GitHub Pages 由 `.github/workflows/deploy.yml`（GitHub Actions）執行測試與建置，再透過 `actions/upload-pages-artifact` 與 `actions/deploy-pages` 發佈，不需手動推送任何分支。
 
-舊的 `gh-pages` 分支已不再使用（最後更新於 2026-12-05），保留僅供歷史參考。Vite 使用相對路徑（`base: "./"`），因此同時適用於 `https://<帳號>.github.io/<專案>/` 與自訂網域。
+舊的 `gh-pages` 分支已不再使用（最後更新於 2026-12-05），保留僅供歷史參考。Vite 使用相對路徑（`base: "./"`），因此同時適用於根目錄（pages.dev／自訂網域）與 `https://<帳號>.github.io/<專案>/` 子路徑。
 
 ## 免責聲明
 
