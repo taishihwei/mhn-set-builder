@@ -60,7 +60,7 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
         ) : undefined
       }
     >
-      <div className="filters">
+      <div className="filters armor-picker-filters">
         <input
           className="search-input"
           type="search"

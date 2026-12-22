@@ -3256,3 +3256,23 @@ select {
     flex-basis: 100%;
   }
 }
+
+/* Armor picker filters: search on its own row, skill/slot selects side by side. */
+.armor-picker-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.armor-picker-filters .search-input {
+  grid-column: 1 / -1;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.armor-picker-filters select {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 44px;
+}
