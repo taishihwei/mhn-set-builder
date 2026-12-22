@@ -3,7 +3,7 @@ import { armorGradeOf, computeStats, indexData, optimizeSkillBuilds, PARTS, weap
 import type { SkillTotal } from "../lib/game";
 import WeaponPicker from "./WeaponPicker";
 import { canSelectStyle, styleName, stylesForType } from "../lib/styles";
-import { elementIcon, thumb, weaponTypeIcon } from "../lib/ui";
+import { elementIcon, monsterForSeries, thumb, weaponTypeIcon } from "../lib/ui";
 import type { Build, GameData, SkillSearchOptions, SkillSearchResult, SkillSearchTarget } from "../types";
 
 interface Props {
@@ -182,10 +182,10 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
     setHasSearched(false);
     setWeaponPickerOpen(false);
   };
-  const officialMonsterIcon = useCallback((series: string) => {
-    const monsterId = series.replace(/^SERIES_/, "").toLowerCase();
-    return indexes.monsters.get(monsterId) ?? null;
-  }, [indexes.monsters]);
+  const officialMonsterIcon = useCallback(
+    (series: string) => monsterForSeries(indexes.monsters, series),
+    [indexes.monsters],
+  );
   const equipmentRows = useCallback((result: SkillSearchResult) => {
     const rows: { key: string; part: ResultPart; label: string; name: string; meta: string; image: string; monsterIcon: string; monsterName: string; skills: string[]; weaponType?: string }[] = [];
     const resultWeapon = result.build.weapon ? indexes.weapons.get(result.build.weapon.id) ?? null : null;

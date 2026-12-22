@@ -15,7 +15,7 @@ import {
   weaponGradeOf,
 } from "../lib/game";
 import { canSelectStyle, stylesForType } from "../lib/styles";
-import { thumb } from "../lib/ui";
+import { seriesIcon, thumb } from "../lib/ui";
 import type { ArmorSelection, Build, GameData, SavedBuild } from "../types";
 
 interface Props {
@@ -242,7 +242,7 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
             <div className="manual-row" key={part}>
               {piece && selection && grade ? (
                 <>
-                  <img className="manual-row-image" src={thumb(piece.image, 120)} alt={piece.name} />
+                  <img className="manual-row-image" src={thumb(seriesIcon(indexes.monsters, piece.series, piece.image), 120)} alt={piece.name} />
                   <div className="manual-row-main">
                     <div className="manual-row-title">
                       <span className="manual-part-label">{partName(part)}</span>

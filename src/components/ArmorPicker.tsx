@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import Modal from "./Modal";
-import { thumb } from "../lib/ui";
+import { seriesIcon, thumb } from "../lib/ui";
 import type { ArmorPiece, GameData } from "../types";
 
 interface Props {
@@ -17,6 +17,7 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
   const [skill, setSkill] = useState("ALL");
   const [slot, setSlot] = useState("ALL");
 
+  const monsters = useMemo(() => new Map(data.monsters.map((monster) => [monster.id, monster])), [data.monsters]);
   const partName = data.armorParts.find((entry) => entry.id === part)?.name ?? part;
   const pool = useMemo(() => data.armor.filter((piece) => piece.part === part), [data.armor, part]);
 
@@ -96,7 +97,7 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
               className={`pick-item ${currentId === piece.id ? "selected" : ""}`}
               onClick={() => onSelect(piece.id)}
             >
-              <img src={thumb(piece.image, 120)} alt="" loading="lazy" />
+              <img src={thumb(seriesIcon(monsters, piece.series, piece.image), 120)} alt="" loading="lazy" />
               <span style={{ minWidth: 0 }}>
                 <span className="pick-name">{piece.name}</span>
                 <span className="pick-meta">

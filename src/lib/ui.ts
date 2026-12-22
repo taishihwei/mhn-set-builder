@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { Monster } from "../types";
 
 /** Element colours are passed to CSS through a custom property. */
 export function elementStyle(color: string): CSSProperties {
@@ -36,4 +37,15 @@ export function weightPercent(weight: number, total: number): string {
   if (!total) return "—";
   const percent = (weight / total) * 100;
   return percent >= 10 ? `${percent.toFixed(0)}%` : `${percent.toFixed(1)}%`;
+}
+
+/** Monster behind an equipment series id ("SERIES_RATHALOS" -> rathalos), if any. */
+export function monsterForSeries(monsters: Map<string, Monster>, series: string): Monster | null {
+  const monsterId = series.replace(/^SERIES_/, "").toLowerCase();
+  return monsters.get(monsterId) ?? null;
+}
+
+/** Monster icon for an equipment series, falling back to the equipment image. */
+export function seriesIcon(monsters: Map<string, Monster>, series: string, fallback: string): string {
+  return monsterForSeries(monsters, series)?.icon ?? fallback;
 }
