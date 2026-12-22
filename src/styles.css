@@ -2915,3 +2915,344 @@ select {
   border-color: rgba(96, 165, 250, 0.55);
   color: #93c5fd;
 }
+
+/* ---------------------------------------------------------------- drift guide */
+
+.drift-calc {
+  padding: 16px;
+  margin-bottom: 28px;
+  scroll-margin-top: 16px;
+}
+
+.drift-calc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.drift-calc-head h2,
+.drift-section-title {
+  font-size: 19px;
+  letter-spacing: 0.08em;
+}
+
+.drift-section-title {
+  margin: 0 0 14px;
+}
+
+.drift-match-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.drift-match-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.drift-match-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.drift-match-add {
+  flex: none;
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.drift-targets,
+.drift-attempts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.drift-targets-label {
+  flex: none;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.drift-targets-empty {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.drift-target-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  background: rgba(214, 178, 98, 0.12);
+  color: var(--gold-bright);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.drift-target-chip span {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.drift-stepper input {
+  width: 58px;
+  border: 0;
+  background: transparent;
+  color: var(--gold-bright);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.drift-slider {
+  flex: 1;
+  min-width: 120px;
+  accent-color: var(--gold);
+}
+
+.drift-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drift-row {
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+}
+
+.drift-row.best {
+  border-color: var(--line-strong);
+  background: rgba(214, 178, 98, 0.06);
+}
+
+.drift-row-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.drift-row-head img,
+.drift-card-head img {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  object-fit: contain;
+}
+
+.drift-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+.chip.drift-badge-guaranteed {
+  border-color: rgba(96, 165, 250, 0.55);
+  color: #93c5fd;
+  background: rgba(96, 165, 250, 0.1);
+  font-weight: 700;
+}
+
+.chip.drift-badge-best {
+  border-color: var(--line-strong);
+  color: var(--gold-bright);
+  background: rgba(214, 178, 98, 0.12);
+  font-weight: 700;
+}
+
+.drift-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.drift-stats div {
+  min-width: 0;
+}
+
+.drift-stats span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.drift-stats b {
+  display: block;
+  color: var(--text);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.drift-bar,
+.drift-pool-bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.drift-bar span,
+.drift-pool-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #3b82f6, #93c5fd);
+  transition: width 0.2s ease;
+}
+
+.drift-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.drift-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 14px;
+}
+
+.drift-card {
+  padding: 14px 16px;
+}
+
+.drift-card-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.drift-card-head h3 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+.drift-pure-skill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  color: #93c5fd;
+}
+
+.drift-top-skills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.drift-top-note {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.drift-expand {
+  margin-top: 12px;
+  min-height: 36px;
+}
+
+.drift-pool {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.drift-pool-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 52px;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 6px 2px;
+  border: 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.drift-pool-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.drift-pool-row.target .drift-pool-name {
+  color: var(--gold-bright);
+}
+
+.drift-pool-row b {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .nav button {
+    padding: 9px 7px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .drift-calc {
+    padding: 14px 12px;
+  }
+
+  .drift-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 8px;
+  }
+
+  .drift-slider {
+    flex-basis: 100%;
+  }
+}

@@ -8,6 +8,7 @@ import Builder from "../src/components/Builder";
 import ManualBuild from "../src/components/ManualBuild";
 import MonsterGuide from "../src/components/MonsterGuide";
 import SkillGuide from "../src/components/SkillGuide";
+import DriftGuide from "../src/components/DriftGuide";
 import AboutView from "../src/components/AboutView";
 import SavedDrawer from "../src/components/SavedDrawer";
 import StatsPanel from "../src/components/StatsPanel";
@@ -42,6 +43,7 @@ const views: Record<string, string> = {
   ),
   monsters: renderToString(<MonsterGuide data={data} />),
   skills: renderToString(<SkillGuide data={data} />),
+  driftstones: renderToString(<DriftGuide data={data} />),
   about: renderToString(<AboutView data={data} counts={data.meta.counts} />),
   saved: renderToString(
     <SavedDrawer
@@ -77,6 +79,8 @@ const assert = (condition: boolean, label: string) => {
   if (!condition) failed = true;
 };
 assert(html0Includes(views.manual, "手動配裝"), "manual build rendered");
+assert(html0Includes(views.driftstones, "期望值計算"), "drift guide rendered");
+assert(html0Includes(views.driftstones, "漂流純石【鬥氣活性】"), "drift guide shows pure stone");
 assert(stats.skills.some((skill) => skill.skill.id === "CRITICAL_EYE"), "drift skill counted");
 assert(stats.skills.some((skill) => skill.skill.id === "ATTACK_BOOST"), "armor skill counted");
 

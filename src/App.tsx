@@ -3,11 +3,12 @@ import Header from "./components/Header";
 import Builder from "./components/Builder";
 import MonsterGuide from "./components/MonsterGuide";
 import SkillGuide from "./components/SkillGuide";
+import DriftGuide from "./components/DriftGuide";
 import AboutView from "./components/AboutView";
 import { buildFromLocation, emptyBuild, encodeBuild, loadGameData } from "./lib/game";
 import type { Build, GameData } from "./types";
 
-export type View = "builder" | "monsters" | "skills" | "about";
+export type View = "builder" | "monsters" | "skills" | "driftstones" | "about";
 
 export default function App() {
   const [data, setData] = useState<GameData | null>(null);
@@ -89,6 +90,7 @@ export default function App() {
           <MonsterGuide data={data} />
         )}
         {view === "skills" && <SkillGuide data={data} />}
+        {view === "driftstones" && <DriftGuide data={data} />}
         {view === "about" && <AboutView data={data} counts={counts ?? {}} />}
       </main>
 

@@ -4,6 +4,7 @@ const NAV: { id: View; label: string }[] = [
   { id: "builder", label: "配裝模擬" },
   { id: "monsters", label: "魔物圖鑑" },
   { id: "skills", label: "技能一覽" },
+  { id: "driftstones", label: "漂流石" },
   { id: "about", label: "資料來源" },
 ];
 
