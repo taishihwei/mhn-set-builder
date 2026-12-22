@@ -14,18 +14,11 @@ interface Props {
 
 export default function ArmorPicker({ data, part, currentId, onSelect, onRemove, onClose }: Props) {
   const [query, setQuery] = useState("");
-  const [series, setSeries] = useState("ALL");
   const [skill, setSkill] = useState("ALL");
   const [slot, setSlot] = useState("ALL");
 
   const partName = data.armorParts.find((entry) => entry.id === part)?.name ?? part;
   const pool = useMemo(() => data.armor.filter((piece) => piece.part === part), [data.armor, part]);
-
-  const seriesOptions = useMemo(() => {
-    const seen = new Map<string, string>();
-    pool.forEach((piece) => seen.set(piece.series, piece.seriesName));
-    return [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1], "zh-Hant"));
-  }, [pool]);
 
   const skillOptions = useMemo(() => {
     const seen = new Map<string, string>();
@@ -45,13 +38,12 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
   const results = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return pool.filter((piece) => {
-      if (series !== "ALL" && piece.series !== series) return false;
       if (slot !== "ALL" && topGrade(piece).slots !== Number(slot)) return false;
       if (skill !== "ALL" && !piece.grades.some((grade) => grade.skills.some(([id]) => id === skill))) return false;
       if (!needle) return true;
       return piece.name.toLowerCase().includes(needle) || piece.seriesName.toLowerCase().includes(needle);
     });
-  }, [pool, query, series, skill, slot]);
+  }, [pool, query, skill, slot]);
 
   const skillName = (id: string) => data.skills.find((entry) => entry.id === id)?.name ?? id;
 
@@ -77,14 +69,6 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-        <select value={series} onChange={(event) => setSeries(event.target.value)}>
-          <option value="ALL">全部系列</option>
-          {seriesOptions.map(([id, name]) => (
-            <option key={id} value={id}>
-              {name}
-            </option>
-          ))}
-        </select>
         <select value={skill} onChange={(event) => setSkill(event.target.value)}>
           <option value="ALL">全部技能</option>
           {skillOptions.map(([id, name]) => (
