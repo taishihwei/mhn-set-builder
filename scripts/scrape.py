@@ -8,8 +8,15 @@ breakable part names, hunting tips and localized material names, which we read
 from the server-rendered HTML.
 
 Usage:
-    python3 scripts/scrape.py            # list pages + monster details
-    python3 scripts/scrape.py --details  # monster details only
+    python3 scripts/scrape.py            # zh list pages + monster details
+    python3 scripts/scrape.py --details  # zh monster details only
+    python3 scripts/scrape.py --locale en            # English, into scripts/raw/en/
+    python3 scripts/scrape.py --locale en --lists-only
+
+Locales: zh is the default and keeps the historical scripts/raw/ layout;
+other locales are isolated under scripts/raw/<locale>/ so caches never mix.
+The English guide lives at the site root (no path prefix); zh/ja/ko use a
+/<locale> prefix (ja/ko prefixes are assumed, not yet verified).
 """
 import html
 import json
@@ -19,8 +26,17 @@ import time
 import urllib.request
 from pathlib import Path
 
+LOCALE_PREFIX = {"zh": "/zh", "en": "", "ja": "/ja", "ko": "/ko"}
+
+# Headings on monster detail pages, per locale (server-rendered HTML).
+DETAIL_LABELS = {
+    "zh": {"species": "種族", "size": "魔物尺寸", "parts": "可破壞部位", "tips": "有用的資訊"},
+    "en": {"species": "Species", "size": "Monster Size", "parts": "Breakable Parts", "tips": "Useful Information"},
+}
+
 BASE = "https://monsterhunternow.com/zh"
 RAW = Path(__file__).parent / "raw"
+LABELS = DETAIL_LABELS["zh"]
 UA = {"User-Agent": "Mozilla/5.0 (compatible; MHN-Set-Builder data fetch)"}
 
 
@@ -62,9 +78,9 @@ def scrape_monster_details(monsters):
             return text(m.group(1)) if m else ""
 
         desc = re.search(r"<h1>[^<]*</h1>.*?<p>(.*?)</p>", doc, re.S)
-        parts_block = re.search(r"可破壞部位</h3>(.*?)</ul>", doc, re.S)
+        parts_block = re.search(rf"{re.escape(LABELS['parts'])}</h3>(.*?)</ul>", doc, re.S)
         parts = [text(x) for x in re.findall(r"<li>(.*?)</li>", parts_block.group(1), re.S)] if parts_block else []
-        tips = re.search(r"有用的資訊</h3>(.*?)</p>", doc, re.S)
+        tips = re.search(rf"{re.escape(LABELS['tips'])}</h3>(.*?)</p>", doc, re.S)
 
         items = {}
         for comp, data in islands(doc):
@@ -73,8 +89,8 @@ def scrape_monster_details(monsters):
 
         details[mon["id"]] = {
             "description": text(desc.group(1)) if desc else "",
-            "speciesName": block("種族"),
-            "size": block("魔物尺寸"),
+            "speciesName": block(LABELS["species"]),
+            "size": block(LABELS["size"]),
             "parts": parts,
             "tips": text(tips.group(1)) if tips else "",
             "items": items,
@@ -86,11 +102,23 @@ def scrape_monster_details(monsters):
 
 
 def main():
+    global BASE, RAW, LABELS
+    locale = "zh"
+    if "--locale" in sys.argv:
+        locale = sys.argv[sys.argv.index("--locale") + 1]
+    if locale not in LOCALE_PREFIX:
+        raise SystemExit(f"unknown locale {locale!r}; expected one of {sorted(LOCALE_PREFIX)}")
+    BASE = f"https://monsterhunternow.com{LOCALE_PREFIX[locale]}"
+    RAW = Path(__file__).parent / "raw" if locale == "zh" else Path(__file__).parent / "raw" / locale
+    LABELS = DETAIL_LABELS.get(locale, DETAIL_LABELS["zh"])
     if "--details" not in sys.argv:
         scrape_list("monsters")
         scrape_list("weapons")
         scrape_list("armor")
         scrape_list("skills")
+    if "--lists-only" in sys.argv:
+        print("done (lists only)")
+        return
     monsters = json.loads((RAW / "monsters.json").read_text(encoding="utf-8"))["monsters"]
     scrape_monster_details(monsters)
     print("done")

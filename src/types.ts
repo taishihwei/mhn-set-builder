@@ -25,6 +25,8 @@ export interface SkillLevel {
 export interface Skill {
   id: string;
   name: string;
+  /** Original zh name kept for search when a locale overlay is applied. */
+  aliases?: string;
   category: string;
   max: number;
   levels: SkillLevel[];
@@ -40,6 +42,7 @@ export interface ArmorGrade {
 export interface ArmorPiece {
   id: string;
   name: string;
+  aliases?: string;
   part: string;
   series: string;
   seriesName: string;
@@ -108,6 +111,7 @@ export interface HuntingHornSpec {
 export interface Weapon {
   id: string;
   name: string;
+  aliases?: string;
   type: string;
   element: ElementCode;
   series: string;
@@ -140,6 +144,7 @@ export interface MonsterItem {
 export interface Monster {
   id: string;
   name: string;
+  aliases?: string;
   weakness: ElementCode[];
   element: ElementCode[];
   habitat: string[];
@@ -158,6 +163,7 @@ export interface Monster {
 export interface Driftstone {
   id: string;
   name: string;
+  aliases?: string;
   points: number;
   image: string;
   skills: [string, number, number][];
@@ -184,6 +190,8 @@ export interface GameData {
   weapons: Weapon[];
   monsters: Monster[];
   driftstones: Driftstone[];
+  /** Localized official spec terms (kinsect types/bonuses), overlay only. */
+  terms?: Record<string, string>;
 }
 
 export interface ArmorSelection {

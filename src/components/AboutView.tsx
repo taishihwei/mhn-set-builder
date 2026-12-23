@@ -1,5 +1,5 @@
-import { formatDate } from "../lib/ui";
 import type { GameData } from "../types";
+import { useI18n } from "../lib/i18n";
 
 interface Props {
   data: GameData;
@@ -7,34 +7,41 @@ interface Props {
 }
 
 export default function AboutView({ data, counts }: Props) {
+  const { locale, t } = useI18n();
+  const [year, month, day] = data.meta.generatedAt.split("-");
+  const updated = data.meta.generatedAt
+    ? t("about.date", { year, month: Number(month), day: Number(day) })
+    : "—";
+  const sourceUrl = locale === "en" ? "https://monsterhunternow.com" : "https://monsterhunternow.com/zh";
+  const sourceLabel = locale === "en" ? "monsterhunternow.com" : "monsterhunternow.com/zh";
   return (
     <div>
       <div className="page-intro">
-        <h1>資料來源與說明</h1>
-        <p>本站的每一筆數值都來自 Monster Hunter Now 官方繁中網站的攻略資料，並在離線階段轉換成結構化資料。</p>
+        <h1>{t("about.title")}</h1>
+        <p>{t("about.intro")}</p>
       </div>
 
       <div className="about-grid">
         <section className="card panel">
           <div className="panel-head">
-            <h3>資料概況</h3>
+            <h3>{t("about.overview")}</h3>
           </div>
           <div className="panel-body">
             <ul className="fact-list">
               <li>
-                <span>資料來源</span>
+                <span>{t("about.source")}</span>
                 <b>
-                  <a href="https://monsterhunternow.com/zh" target="_blank" rel="noreferrer">
-                    monsterhunternow.com/zh
+                  <a href={sourceUrl} target="_blank" rel="noreferrer">
+                    {sourceLabel}
                   </a>
                 </b>
               </li>
               <li>
-                <span>資料更新</span>
-                <b>{formatDate(data.meta.generatedAt)}</b>
+                <span>{t("about.updated")}</span>
+                <b>{updated}</b>
               </li>
               <li>
-                <span>網站原始碼</span>
+                <span>{t("about.repo")}</span>
                 <b>
                   <a href="https://github.com/taishihwei/mhn-set-builder" target="_blank" rel="noreferrer">
                     GitHub・mhn-set-builder
@@ -42,24 +49,24 @@ export default function AboutView({ data, counts }: Props) {
                 </b>
               </li>
               <li>
-                <span>防具</span>
-                <b>{counts.armor ?? 0} 件</b>
+                <span>{t("about.armorLabel")}</span>
+                <b>{t("about.armorCount", { count: counts.armor ?? 0 })}</b>
               </li>
               <li>
-                <span>武器</span>
-                <b>{counts.weapons ?? 0} 把</b>
+                <span>{t("about.weaponLabel")}</span>
+                <b>{t("about.weaponCount", { count: counts.weapons ?? 0 })}</b>
               </li>
               <li>
-                <span>技能</span>
-                <b>{counts.skills ?? 0} 個</b>
+                <span>{t("about.skillLabel")}</span>
+                <b>{t("about.skillCount", { count: counts.skills ?? 0 })}</b>
               </li>
               <li>
-                <span>魔物</span>
-                <b>{counts.monsters ?? 0} 隻</b>
+                <span>{t("about.monsterLabel")}</span>
+                <b>{t("about.monsterCount", { count: counts.monsters ?? 0 })}</b>
               </li>
               <li>
-                <span>漂流石</span>
-                <b>{counts.driftstones ?? 0} 種</b>
+                <span>{t("about.driftstoneLabel")}</span>
+                <b>{t("about.driftstoneCount", { count: counts.driftstones ?? 0 })}</b>
               </li>
             </ul>
           </div>
@@ -67,31 +74,31 @@ export default function AboutView({ data, counts }: Props) {
 
         <section className="card panel">
           <div className="panel-head">
-            <h3>計算方式</h3>
+            <h3>{t("about.howCalculated")}</h3>
           </div>
           <div className="panel-body prose" style={{ margin: 0 }}>
             <p style={{ marginTop: 0 }}>
-              防禦力為五部位防具在目前級別與強化等級下的數值總和；攻擊力、屬性值與會心率取自武器該級別與等級的資料。
+              {t("about.calc1")}
             </p>
             <p>
-              技能合計會累加武器、五部位防具與漂移鑲嵌所提供的能力，超過上限時以綠色標示超額部分；技能效果文字取自官方網站各等級說明。
+              {t("about.calc2")}
             </p>
             <p style={{ marginBottom: 0 }}>
-              漂移鑲嵌的機率依官方漂流石權重換算，僅供參考，實際結果仍以遊戲內為準。
+              {t("about.calc3")}
             </p>
           </div>
         </section>
 
         <section className="card panel">
           <div className="panel-head">
-            <h3>資料更新流程</h3>
+            <h3>{t("about.updateFlow")}</h3>
           </div>
           <div className="panel-body prose" style={{ margin: 0 }}>
             <p style={{ marginTop: 0 }}>
-              官方網站改版時，只要重新執行專案內的抓取腳本，就會再次解析魔物、武器、防具、技能與漂流石資料，並重新產生網站使用的資料檔。
+              {t("about.update1")}
             </p>
             <p style={{ marginBottom: 0 }}>
-              本站為玩家自製的非官方工具，與 Capcom、Niantic 無任何隸屬關係；遊戲名稱、圖像與資料版權屬原權利人所有。
+              {t("about.update2")}
             </p>
           </div>
         </section>

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { armorGradeOf, computeStats, indexData, optimizeSkillBuilds, PARTS, weaponGradeOf } from "../lib/game";
 import type { SkillTotal } from "../lib/game";
 import WeaponPicker from "./WeaponPicker";
-import { canSelectStyle, styleName, stylesForType } from "../lib/styles";
+import { canSelectStyle, styleDisplayName, styleName, stylesForType } from "../lib/styles";
+import { useI18n } from "../lib/i18n";
 import { elementIcon, monsterForSeries, thumb, weaponTypeIcon } from "../lib/ui";
 import type { Build, GameData, SkillSearchOptions, SkillSearchResult, SkillSearchTarget } from "../types";
 
@@ -23,20 +24,12 @@ const armorPartIcons: Record<Exclude<ResultPart, "weapon">, string> = {
   LEGS: "legs",
 };
 
-const armorPartLabels: Record<Exclude<ResultPart, "weapon">, string> = {
-  HEAD: "頭部",
-  CHEST: "身體",
-  ARMS: "腕部",
-  TORSO: "腰部",
-  LEGS: "腳部",
-};
-
-function ResultPartIcon({ part, weaponType }: { part: ResultPart; weaponType?: string }) {
+function ResultPartIcon({ part, weaponType, label }: { part: ResultPart; weaponType?: string; label: string }) {
   if (part === "weapon") {
-    return <img src={weaponTypeIcon(weaponType ?? "GREAT_SWORD")} alt="武器" />;
+    return <img src={weaponTypeIcon(weaponType ?? "GREAT_SWORD")} alt={label} />;
   }
   const iconName = armorPartIcons[part];
-  return <img src={`${import.meta.env.BASE_URL}assets/armor-parts/${iconName}.svg`} alt={armorPartLabels[part]} />;
+  return <img src={`${import.meta.env.BASE_URL}assets/armor-parts/${iconName}.svg`} alt={label} />;
 }
 
 /**
@@ -44,6 +37,7 @@ function ResultPartIcon({ part, weaponType }: { part: ResultPart; weaponType?: s
  * gold (selected target) or gray (other skill); driftstone levels fill blue.
  */
 function SkillLevelSegments({ total, isTarget }: { total: SkillTotal; isTarget: boolean }) {
+  const { t } = useI18n();
   const max = total.skill.max;
   const equipment = Math.min(total.level - total.driftLevel, max);
   const drift = Math.min(total.driftLevel, max - equipment);
@@ -51,7 +45,7 @@ function SkillLevelSegments({ total, isTarget }: { total: SkillTotal; isTarget: 
     <span
       className="skill-segments"
       role="img"
-      aria-label={`${total.skill.name} Lv${Math.min(total.level, max)}/${max}${total.driftLevel ? `，含漂流石 +${total.driftLevel}` : ""}`}
+      aria-label={`${t("search.segmentsAria", { name: total.skill.name, level: Math.min(total.level, max), max })}${total.driftLevel ? t("search.segmentsDrift", { count: total.driftLevel }) : ""}`}
     >
       {Array.from({ length: max }, (_, index) => (
         <i
@@ -64,6 +58,7 @@ function SkillLevelSegments({ total, isTarget }: { total: SkillTotal; isTarget: 
 }
 
 export default function SkillSearch({ data, build, onApply, onChange }: Props) {
+  const { locale, t } = useI18n();
   const [selected, setSelected] = useState<Record<string, number>>({});
   const [query, setQuery] = useState("");
   const [options, setOptions] = useState<SkillSearchOptions>({ includeWeaponSkills: false, includeDrifts: true });
@@ -88,7 +83,12 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
 
   const normalizedQuery = query.trim().toLowerCase();
   const skills = useMemo(
-    () => data.skills.filter((skill) => skill.name.toLowerCase().includes(normalizedQuery)),
+    () =>
+      data.skills.filter(
+        (skill) =>
+          skill.name.toLowerCase().includes(normalizedQuery) ||
+          (skill.aliases ?? "").toLowerCase().includes(normalizedQuery),
+      ),
     [data.skills, normalizedQuery],
   );
   const hasSkillQuery = query.trim().length > 0;
@@ -120,11 +120,11 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
 
   const search = () => {
     if (!targets.length) {
-      setValidation("請先選擇至少一項技能，再開始搜尋。");
+      setValidation(t("search.validationNoSkill"));
       return;
     }
     if (options.includeWeaponSkills && !build.weapon) {
-      setValidation("已勾選包含武器技能，請先選擇武器。");
+      setValidation(t("search.validationNeedWeapon"));
       return;
     }
     setValidation("");
@@ -195,15 +195,15 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
       rows.push({
         key: "weapon",
         part: "weapon",
-        label: "武器",
+        label: t("common.weapon"),
         name: grade.name,
         meta: "",
         image: resultWeapon.image,
         monsterIcon: monster?.icon ?? resultWeapon.image,
         monsterName: monster?.name ?? resultWeapon.seriesName,
         skills: [
-          ...(styleName(resultWeapon.type, result.build.weapon.style)
-            ? [`風格：${styleName(resultWeapon.type, result.build.weapon.style)}`]
+          ...(styleName(resultWeapon.type, result.build.weapon.style, locale)
+            ? [t("search.styleChip", { name: styleName(resultWeapon.type, result.build.weapon.style, locale)! })]
             : []),
           ...grade.skills.map(([id, level]) => `${skillName(id)} Lv${level}`),
         ],
@@ -227,12 +227,12 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
         monsterName: monster?.name ?? piece.seriesName,
         skills: [
           ...grade.skills.map(([id, level]) => `${skillName(id)} Lv${level}`),
-          ...selection.drifts.filter(Boolean).map((id) => `${skillName(id)}（漂移）`),
+          ...selection.drifts.filter(Boolean).map((id) => t("search.driftChip", { name: skillName(id) })),
         ],
       });
     });
     return rows;
-  }, [indexes.armor, indexes.armorParts, indexes.weapons, officialMonsterIcon, skillName]);
+  }, [indexes.armor, indexes.armorParts, indexes.weapons, locale, officialMonsterIcon, skillName, t]);
 
 
   const resultComparison = useMemo(() => {
@@ -275,8 +275,8 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
           enterKeyHint="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="搜尋技能名稱…"
-          aria-label="搜尋技能名稱"
+          placeholder={t("search.skillPlaceholder")}
+          aria-label={t("search.skillAria")}
         />
       </div>
 
@@ -284,7 +284,7 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
 
       {hasSkillQuery && (
         <>
-          <div className="result-count skill-result-count">符合 {skills.length} 項技能</div>
+          <div className="result-count skill-result-count">{t("search.matchingSkills", { count: skills.length })}</div>
           {skills.length > 0 ? (
             <div className="skill-search-list">
               {skills.map((skill) => (
@@ -297,7 +297,7 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
               ))}
             </div>
           ) : (
-            <div className="empty-hint skill-empty-hint">找不到符合「{query}」的技能</div>
+            <div className="empty-hint skill-empty-hint">{t("search.noSkillMatch", { query })}</div>
           )}
         </>
       )}
@@ -305,8 +305,8 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
       {targets.length > 0 && (
         <div className="selected-skills-section">
           <div className="selected-skills-heading">
-            <span>已選技能 <b>{targets.length}</b></span>
-            <button type="button" onClick={clearSkillConditions}>清除技能</button>
+            <span>{t("search.selectedSkills")} <b>{targets.length}</b></span>
+            <button type="button" onClick={clearSkillConditions}>{t("search.clearSkills")}</button>
           </div>
           <div className="selected-skills">
             {targets.map((target) => {
@@ -321,12 +321,12 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
               return (
                 <div className="selected-skill" key={target.id}>
                   <span className="selected-skill-name">{skillName(target.id)}</span>
-                  <span className="level-stepper" role="group" aria-label={`${skillName(target.id)}目標等級`}>
-                    <button type="button" disabled={target.level <= 1} onClick={() => setLevel(target.level - 1)} aria-label="降低等級">−</button>
+                  <span className="level-stepper" role="group" aria-label={t("search.targetLevelAria", { name: skillName(target.id) })}>
+                    <button type="button" disabled={target.level <= 1} onClick={() => setLevel(target.level - 1)} aria-label={t("common.levelDown")}>−</button>
                     <b>Lv{target.level}</b>
-                    <button type="button" disabled={target.level >= max} onClick={() => setLevel(target.level + 1)} aria-label="提高等級">＋</button>
+                    <button type="button" disabled={target.level >= max} onClick={() => setLevel(target.level + 1)} aria-label={t("common.levelUp")}>＋</button>
                   </span>
-                  <button type="button" className="selected-skill-remove" onClick={() => toggleSkill(target.id, target.level)} aria-label={`移除${skillName(target.id)}`}>
+                  <button type="button" className="selected-skill-remove" onClick={() => toggleSkill(target.id, target.level)} aria-label={t("search.removeSkillAria", { name: skillName(target.id) })}>
                     ×
                   </button>
                 </div>
@@ -348,7 +348,7 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
               setHasSearched(false);
             }}
           />
-          <span>包含漂流石技能</span>
+          <span>{t("search.includeDrifts")}</span>
         </label>
         <label className="check-label">
           <input
@@ -362,7 +362,7 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
               setHasSearched(false);
             }}
           />
-          <span>包含武器技能</span>
+          <span>{t("search.includeWeaponSkills")}</span>
         </label>
       </div>
 
@@ -379,7 +379,7 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
                     <img src={elementIcon(weapon.element)} alt={weaponElement.name} />
                   </span>
                 ) : (
-                  <span className="chip muted">無屬性</span>
+                  <span className="chip muted">{t("common.noElement")}</span>
                 )}
                 <strong>{weaponGrade.name}</strong>
                 <div className="weapon-skills search-weapon-skills">
@@ -389,8 +389,8 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
               </div>
               <div className="search-weapon-controls">
                 {canSelectStyle(weapon, build.weapon.grade) && (
-                  <div className="style-segmented" role="group" aria-label="選擇風格">
-                    {[{ id: "", name: "無風格" }, ...stylesForType(weapon.type)].map((style) => (
+                  <div className="style-segmented" role="group" aria-label={t("search.chooseStyleAria")}>
+                    {[{ id: "", name: t("search.noStyle") }, ...stylesForType(weapon.type).map((style) => ({ id: style.id, name: styleDisplayName(style, locale) }))].map((style) => (
                       <button
                         key={style.id || "none"}
                         type="button"
@@ -418,7 +418,7 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
                     onChange({ ...build, weapon: null });
                   }}
                 >
-                  卸下
+                  {t("common.remove")}
                 </button>
               </div>
             </>
@@ -427,13 +427,13 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
               <button
                 className="search-weapon-empty"
                 type="button"
-                aria-label="選擇武器"
+                aria-label={t("search.selectWeapon")}
                 onClick={() => setWeaponPickerOpen(true)}
               >
                 ＋
               </button>
               <div>
-                <strong>請先選擇武器</strong>
+                <strong>{t("search.selectWeaponFirst")}</strong>
               </div>
             </>
           )}
@@ -443,7 +443,7 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
       <div className="skill-search-toolbar skill-search-actions">
         <div className="search-actions">
           <button className="btn btn-primary" type="button" onClick={search} disabled={!targets.length || searching || (options.includeWeaponSkills && !build.weapon)}>
-            {searching ? "搜尋中…" : "搜尋最佳配裝"}
+            {searching ? t("search.searching") : t("search.searchBest")}
           </button>
           <button
             className="btn btn-ghost"
@@ -451,15 +451,15 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
             onClick={clearSearch}
             disabled={!targets.length && !query && !results.length && !options.includeWeaponSkills && !options.includeDrifts && !build.weapon}
           >
-            清除
+            {t("common.clear")}
           </button>
         </div>
       </div>
 
       {options.includeWeaponSkills && !build.weapon && (
         <p className="search-validation search-validation-action">
-          <span>請先選擇武器，才能搜尋包含武器技能的組合。</span>
-          <button type="button" onClick={() => setWeaponPickerOpen(true)}>選擇武器</button>
+          <span>{t("search.needWeaponHint")}</span>
+          <button type="button" onClick={() => setWeaponPickerOpen(true)}>{t("search.selectWeapon")}</button>
         </p>
       )}
       {validation && <p className="search-validation">{validation}</p>}
@@ -468,14 +468,14 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
         <div className="search-results">
           <div className="results-heading">
             <div>
-              <h3>最佳配裝結果</h3>
-              <span>完成率由高到低排列</span>
+              <h3>{t("search.resultsTitle")}</h3>
+              <span>{t("search.resultsSort")}</span>
             </div>
             {resultComparison && (
-              <div className="result-comparison" aria-label="配裝結果比較摘要">
-                <span><b>{resultComparison.best}%</b> 最高</span>
-                <span><b>{resultComparison.average}%</b> 平均</span>
-                <span><b>{resultComparison.completeCount}</b> 組全達成</span>
+              <div className="result-comparison" aria-label={t("search.comparisonAria")}>
+                <span><b>{resultComparison.best}%</b> {t("search.best")}</span>
+                <span><b>{resultComparison.average}%</b> {t("search.average")}</span>
+                <span><b>{resultComparison.completeCount}</b> {t("search.completeSets")}</span>
               </div>
             )}
           </div>
@@ -485,23 +485,23 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
                   <div className="result-rank">#{index + 1}</div>
                   <div>
                     <strong className="result-percent">{percent}%</strong>
-                    <span className="result-percent-label">完成率</span>
+                    <span className="result-percent-label">{t("search.completion")}</span>
                   </div>
                   <div className="result-card-status">
                     <b>{achievedTargets}/{targets.length}</b>
-                    <span>目標技能</span>
+                    <span>{t("search.targetSkills")}</span>
                   </div>
                 </div>
                 <div className="completion-track"><i style={{ width: `${percent}%` }} /></div>
                 <div className="result-card-meta">
-                  <span>{missingTargets ? `尚缺 ${missingTargets} 項目標技能` : "已達成全部目標技能"}</span>
-                  {index === 0 && <span className="result-best-badge">推薦首選</span>}
+                  <span>{missingTargets ? t("search.missingTargets", { count: missingTargets }) : t("search.allTargetsMet")}</span>
+                  {index === 0 && <span className="result-best-badge">{t("search.topPick")}</span>}
                 </div>
                 <div className="result-equipment-list">
                   {rows.map((row) => (
                     <div className="result-equipment" key={row.key}>
                       <span className="result-equipment-label" aria-label={row.label} title={row.label}>
-                        <ResultPartIcon part={row.part} weaponType={row.weaponType} />
+                        <ResultPartIcon part={row.part} weaponType={row.weaponType} label={row.label} />
                       </span>
                       <span className="result-equipment-monster" title={row.monsterName}>
                         <img src={thumb(row.monsterIcon, 96)} alt={row.monsterName} loading="lazy" />
@@ -510,7 +510,7 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
                         <strong>{row.name}</strong>
                         {row.meta && <small>{row.meta}</small>}
                         <div className="result-equipment-skills">
-                          {row.skills.length ? row.skills.map((skill) => <span className="chip skill" key={skill}>{skill}</span>) : <span className="chip muted">無技能</span>}
+                          {row.skills.length ? row.skills.map((skill) => <span className="chip skill" key={skill}>{skill}</span>) : <span className="chip muted">{t("common.noSkill")}</span>}
                         </div>
                       </div>
                     </div>
@@ -518,11 +518,11 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
                 </div>
                 <div className="result-targets">
                   <div className="result-targets-head">
-                    <span className="result-targets-title">目前技能</span>
+                    <span className="result-targets-title">{t("search.currentSkills")}</span>
                     <span className="skill-legend">
-                      <span><i className="eq" />已選技能</span>
-                      <span><i className="dr" />漂流石</span>
-                      <span><i className="ot" />其他</span>
+                      <span><i className="eq" />{t("search.legendSelected")}</span>
+                      <span><i className="dr" />{t("search.legendDrift")}</span>
+                      <span><i className="ot" />{t("search.legendOther")}</span>
                     </span>
                   </div>
                   <div className="result-skill-list">
@@ -558,7 +558,7 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
                     })
                   }
                 >
-                  套用這組並手動調整
+                  {t("search.applyAndAdjust")}
                 </button>
               </article>
           ))}
@@ -567,8 +567,8 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
 
       {hasSearched && !searching && results.length === 0 && (
         <div className="search-empty-state">
-          <strong>目前沒有符合條件的組合</strong>
-          <span>請嘗試降低目標技能等級，或調整武器技能與漂流石選項後再搜尋。</span>
+          <strong>{t("search.emptyTitle")}</strong>
+          <span>{t("search.emptyHint")}</span>
         </div>
       )}
 

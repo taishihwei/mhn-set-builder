@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react";
 import type { GameData } from "../types";
+import { useI18n } from "../lib/i18n";
 
 interface Props {
   data: GameData;
 }
 
 export default function SkillGuide({ data }: Props) {
+  const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("ALL");
 
@@ -43,15 +45,19 @@ export default function SkillGuide({ data }: Props) {
     return data.skills.filter((skill) => {
       if (category !== "ALL" && skill.category !== category) return false;
       if (!needle) return true;
-      return skill.name.toLowerCase().includes(needle) || skill.levels.some((level) => level.desc.toLowerCase().includes(needle));
+      return (
+        skill.name.toLowerCase().includes(needle) ||
+        (skill.aliases ?? "").toLowerCase().includes(needle) ||
+        skill.levels.some((level) => level.desc.toLowerCase().includes(needle))
+      );
     });
   }, [category, data.skills, query]);
 
   return (
     <div>
       <div className="page-intro">
-        <h1>技能一覽</h1>
-        <p>共 {data.skills.length} 個技能，含各等級效果與可習得此技能的防具。</p>
+        <h1>{t("skills.title")}</h1>
+        <p>{t("skills.intro", { count: data.skills.length })}</p>
       </div>
 
       <div className="filters">
@@ -60,7 +66,7 @@ export default function SkillGuide({ data }: Props) {
           type="search"
           inputMode="search"
           enterKeyHint="search"
-          placeholder="搜尋技能名稱或效果，例如：攻擊力、會心率…"
+          placeholder={t("skills.placeholder")}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
@@ -68,7 +74,7 @@ export default function SkillGuide({ data }: Props) {
 
       <div className="tabs">
         <button className={category === "ALL" ? "active" : ""} onClick={() => setCategory("ALL")}>
-          全部
+          {t("common.all")}
         </button>
         {data.skillCategories.map((entry) => (
           <button key={entry.id} className={category === entry.id ? "active" : ""} onClick={() => setCategory(entry.id)}>
@@ -77,7 +83,7 @@ export default function SkillGuide({ data }: Props) {
         ))}
       </div>
 
-      <div className="result-count">共 {results.length} 個技能</div>
+      <div className="result-count">{t("skills.count", { count: results.length })}</div>
 
       <div className="skill-grid">
         {results.map((skill) => {
@@ -87,7 +93,7 @@ export default function SkillGuide({ data }: Props) {
             <article key={skill.id} className="card skill-card">
               <div className="skill-card-head">
                 <h3>{skill.name}</h3>
-                <span className="chip muted">最大 Lv{skill.max}</span>
+                <span className="chip muted">{t("skills.maxLevel", { max: skill.max })}</span>
               </div>
               <div>
                 {skill.levels.map((level) => (
@@ -99,16 +105,17 @@ export default function SkillGuide({ data }: Props) {
               </div>
               <div className="source-line">
                 {armor.length > 0
-                  ? `防具：${armor.slice(0, 6).join("、")}${armor.length > 6 ? ` 等 ${armor.length} 件` : ""}`
-                  : "防具：無（僅能透過漂移鑲嵌或武器取得）"}
-                {source && source.weapons > 0 ? `｜武器：${source.weapons} 把` : ""}
+                  ? `${t("skills.armorSource", { names: armor.slice(0, 6).join("、") })}${armor.length > 6 ? t("skills.armorSourceMore", { count: armor.length }) : ""}`
+                  : t("skills.armorSourceNone")}
+                {source && source.weapons > 0 ? t("skills.weaponSource", { count: source.weapons }) : ""}
+                {source && source.weapons > 0 ? t("skills.weaponSource", { count: source.weapons }) : ""}
               </div>
             </article>
           );
         })}
       </div>
 
-      {results.length === 0 && <div className="empty-hint">找不到符合的技能。</div>}
+      {results.length === 0 && <div className="empty-hint">{t("skills.empty")}</div>}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import Modal from "./Modal";
 import { thumb, weightPercent } from "../lib/ui";
 import type { ArmorPiece, GameData } from "../types";
+import { useI18n } from "../lib/i18n";
 
 interface Props {
   data: GameData;
@@ -13,6 +14,7 @@ interface Props {
 }
 
 export default function DriftPicker({ data, piece, slotIndex, currentSkill, onSelect, onClose }: Props) {
+  const { t } = useI18n();
   const initialStone = useMemo(() => {
     const owner = data.driftstones.find((stone) => stone.skills.some(([id]) => id === currentSkill));
     return owner?.id ?? data.driftstones[0]?.id ?? "";
@@ -26,18 +28,18 @@ export default function DriftPicker({ data, piece, slotIndex, currentSkill, onSe
 
   return (
     <Modal
-      title={`${piece.name}・漂移鑲嵌槽 ${slotIndex + 1}`}
+      title={t("driftPicker.title", { piece: piece.name, slot: slotIndex + 1 })}
       onClose={onClose}
       actions={
         currentSkill ? (
           <button className="btn btn-ghost btn-sm" onClick={() => onSelect(null)}>
-            清除此槽
+            {t("driftPicker.clearSlot")}
           </button>
         ) : undefined
       }
     >
       <p className="prose" style={{ marginTop: 0 }}>
-        選擇漂流石種類後，再挑選想鑲嵌的技能。百分比為該石頭抽出此技能的機率（依官方資料權重換算）。
+        {t("driftPicker.intro")}
       </p>
 
       <div className="stone-grid">
@@ -53,7 +55,7 @@ export default function DriftPicker({ data, piece, slotIndex, currentSkill, onSe
         ))}
       </div>
 
-      <div className="result-count">{stone?.skills.length ?? 0} 種可鑲嵌技能</div>
+      <div className="result-count">{t("driftPicker.meldableCount", { count: stone?.skills.length ?? 0 })}</div>
 
       <div className="pick-grid">
         {stone?.skills.map(([id, level, weight]) => {
@@ -68,7 +70,7 @@ export default function DriftPicker({ data, piece, slotIndex, currentSkill, onSe
                 <span className="pick-name">{info?.name ?? id}</span>
                 <span className="pick-meta">
                   <span className="chip skill">Lv{level}</span>
-                  <span className="chip muted">機率 {weightPercent(weight, totalWeight)}</span>
+                  <span className="chip muted">{t("driftPicker.chance", { percent: weightPercent(weight, totalWeight) })}</span>
                 </span>
                 <span className="pick-meta" style={{ color: "var(--muted)", lineHeight: 1.5 }}>
                   {info?.levels.find((entry) => entry.lv === level)?.desc}

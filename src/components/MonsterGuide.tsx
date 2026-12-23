@@ -2,12 +2,14 @@ import { useMemo, useState } from "react";
 import Modal from "./Modal";
 import { elementIcon, elementStyle, thumb } from "../lib/ui";
 import type { ElementCode, GameData, Monster } from "../types";
+import { useI18n } from "../lib/i18n";
 
 interface Props {
   data: GameData;
 }
 
 export default function MonsterGuide({ data }: Props) {
+  const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [weakness, setWeakness] = useState("ALL");
   const [selected, setSelected] = useState<Monster | null>(null);
@@ -17,15 +19,19 @@ export default function MonsterGuide({ data }: Props) {
     return data.monsters.filter((monster) => {
       if (weakness !== "ALL" && !monster.weakness.includes(weakness as ElementCode)) return false;
       if (!needle) return true;
-      return monster.name.toLowerCase().includes(needle) || monster.species.includes(needle);
+      return (
+        monster.name.toLowerCase().includes(needle) ||
+        monster.species.toLowerCase().includes(needle) ||
+        (monster.aliases ?? "").toLowerCase().includes(needle)
+      );
     });
   }, [data.monsters, query, weakness]);
 
   return (
     <div>
       <div className="page-intro">
-        <h1>魔物圖鑑</h1>
-        <p>依弱點屬性篩選魔物，查看可破壞部位與素材，決定這趟狩獵該帶哪套裝備。</p>
+        <h1>{t("monsters.title")}</h1>
+        <p>{t("monsters.intro")}</p>
       </div>
 
       <div className="filters">
@@ -34,7 +40,7 @@ export default function MonsterGuide({ data }: Props) {
           type="search"
           inputMode="search"
           enterKeyHint="search"
-          placeholder="搜尋魔物名稱…"
+          placeholder={t("monsters.placeholder")}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
@@ -42,7 +48,7 @@ export default function MonsterGuide({ data }: Props) {
 
       <div className="tabs">
         <button className={weakness === "ALL" ? "active" : ""} onClick={() => setWeakness("ALL")}>
-          全部（{data.monsters.length}）
+          {t("monsters.allCount", { count: data.monsters.length })}
         </button>
         {Object.entries(data.elements).filter(([code]) => code !== "NO_ELEMENT").map(([code, info]) => {
           const count = data.monsters.filter((monster) => monster.weakness.includes(code as ElementCode)).length;
@@ -54,13 +60,13 @@ export default function MonsterGuide({ data }: Props) {
               style={elementStyle(info.color)}
               onClick={() => setWeakness(code)}
             >
-              弱點 <img className="monster-element-icon" src={elementIcon(code)} alt={info.name} />（{count}）
+              {t("monsters.weaknessTab")} <img className="monster-element-icon" src={elementIcon(code)} alt={info.name} />（{count}）
             </button>
           );
         })}
       </div>
 
-      <div className="result-count">共 {results.length} 隻魔物</div>
+      <div className="result-count">{t("monsters.count", { count: results.length })}</div>
 
       <div className="monster-grid">
         {results.map((monster) => (
@@ -79,14 +85,14 @@ export default function MonsterGuide({ data }: Props) {
                     <img src={elementIcon(code)} alt={data.elements[code].name} />
                   </span>
                 ))}
-                {monster.weakness.length === 0 && <span className="chip muted">無弱點</span>}
+                {monster.weakness.length === 0 && <span className="chip muted">{t("monsters.noWeakness")}</span>}
               </div>
             </div>
           </button>
         ))}
       </div>
 
-      {results.length === 0 && <div className="empty-hint">沒有符合條件的魔物。</div>}
+      {results.length === 0 && <div className="empty-hint">{t("monsters.empty")}</div>}
 
       {selected && (
         <Modal
@@ -101,7 +107,7 @@ export default function MonsterGuide({ data }: Props) {
                   <h2>{selected.name}</h2>
                   <p>
                     {selected.species}・{selected.size}
-                    {selected.release ? `・${selected.release} 登場` : ""}
+                    {selected.release ? `・${t("monsters.debut", { date: selected.release })}` : ""}
                   </p>
                 </div>
               </div>
@@ -112,7 +118,7 @@ export default function MonsterGuide({ data }: Props) {
               )}
               {selected.tips && (
                 <>
-                  <h3 style={{ fontSize: 14, margin: "16px 0 6px", color: "var(--gold)" }}>狩獵提示</h3>
+                  <h3 style={{ fontSize: 14, margin: "16px 0 6px", color: "var(--gold)" }}>{t("monsters.tips")}</h3>
                   <p className="prose">{selected.tips}</p>
                 </>
               )}
@@ -120,45 +126,45 @@ export default function MonsterGuide({ data }: Props) {
 
             <div className="info-list">
               <dl className="info-row" style={{ margin: 0 }}>
-                <dt>弱點屬性</dt>
+                <dt>{t("monsters.weakness")}</dt>
                 <dd>
                   {selected.weakness.map((code) => (
                     <span key={code} className="chip weakness monster-element-chip" style={elementStyle(data.elements[code].color)} title={data.elements[code].name} aria-label={data.elements[code].name}>
                       <img src={elementIcon(code)} alt={data.elements[code].name} />
                     </span>
                   ))}
-                  {selected.weakness.length === 0 && <span className="chip muted">無</span>}
+                  {selected.weakness.length === 0 && <span className="chip muted">{t("common.none")}</span>}
                 </dd>
               </dl>
               <dl className="info-row" style={{ margin: 0 }}>
-                <dt>攻擊屬性</dt>
+                <dt>{t("monsters.attackElement")}</dt>
                 <dd>
                   {selected.element.map((code) => (
                     <span key={code} className="chip element monster-element-chip" style={elementStyle(data.elements[code].color)} title={data.elements[code].name} aria-label={data.elements[code].name}>
                       <img src={elementIcon(code)} alt={data.elements[code].name} />
                     </span>
                   ))}
-                  {selected.element.length === 0 && <span className="chip muted">無屬性</span>}
+                  {selected.element.length === 0 && <span className="chip muted">{t("common.noElement")}</span>}
                 </dd>
               </dl>
               <dl className="info-row" style={{ margin: 0 }}>
-                <dt>出現區域</dt>
+                <dt>{t("monsters.habitat")}</dt>
                 <dd>{selected.habitat.join("、") || "—"}</dd>
               </dl>
               <dl className="info-row" style={{ margin: 0 }}>
-                <dt>可破壞部位</dt>
+                <dt>{t("monsters.breakableParts")}</dt>
                 <dd>
                   {selected.parts.map((part) => (
                     <span key={part.name} className="chip">
                       {part.name}
-                      {part.break === "SEVER_ONLY" ? "（切斷）" : part.break === "BLUNT_ONLY" ? "（打擊）" : ""}
+                      {part.break === "SEVER_ONLY" ? t("monsters.severOnly") : part.break === "BLUNT_ONLY" ? t("monsters.bluntOnly") : ""}
                     </span>
                   ))}
-                  {selected.parts.length === 0 && <span className="chip muted">無</span>}
+                  {selected.parts.length === 0 && <span className="chip muted">{t("common.none")}</span>}
                 </dd>
               </dl>
               <div>
-                <h3 style={{ fontSize: 14, marginBottom: 8, color: "var(--gold)" }}>可獲得素材</h3>
+                <h3 style={{ fontSize: 14, marginBottom: 8, color: "var(--gold)" }}>{t("monsters.materials")}</h3>
                 <div className="item-grid">
                   {selected.items.map((item) => (
                     <div key={item.name} className="item-chip">

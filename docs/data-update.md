@@ -51,6 +51,11 @@ python3 scripts/scrape_gamewith.py
 
 # 4. 轉換成網站資料 public/data/game.json（官方＋活動裝備合併）
 python3 scripts/build_data.py
+
+# 5. 更新英文名稱對照表（見下方「英文對照表」）
+python3 scripts/scrape.py --locale en
+python3 scripts/scrape_sp.py --locale en
+python3 scripts/build_locale.py --locale en
 ```
 
 `build_data.py` 完成後會印出檔案大小與各類筆數，例如：
@@ -64,6 +69,16 @@ wrote .../public/data/game.json (1882 KB)
 筆數含活動裝備（武器 +37、防具 +15、活動專屬技能 +9）；官方部分基準為武器 775、防具 375、技能 146。`build_data.py` 對活動裝備 id 衝突、技能參照缺失、日文技能未對應（`skillMap` 缺條目）會直接報錯中止，先補 `scripts/event_gear.json` 再重跑。
 
 只想重抓魔物詳情（例如詳情頁改版、清單沒變）時，可用 `python3 scripts/scrape.py --details` 跳過清單頁。
+
+## 英文對照表（locale-en.json）
+
+網站多語系採「介面字典＋名稱對照表」：數值只有一份（繁中 `game.json`），英文模式另外載入 `public/data/locale-en.json`，依 id 把武器／防具／技能／魔物／漂流石／系列／屬性／類型等文字覆蓋上去；對照表缺的項目自動 fallback 繁中，搜尋同時比對英文名與繁中名（`aliases`）。
+
+- 英文官方攻略站是根路徑（`monsterhunternow.com/weapons` 等，無 `/zh` 前綴），內嵌資料結構與 id 與繁中相同（2026-12-23 驗證）。`scrape.py --locale en` 把快取隔離在 `scripts/raw/en/`，不與繁中 raw 混用；魔物詳情頁標題（Species／Monster Size／Breakable Parts／Useful Information）由 `DETAIL_LABELS` 對應。
+- `build_locale.py --locale en` 重用 `build_data.py` 的 builder 在英文頁面上跑同一套名稱邏輯（grade 名、改名編號一致），輸出對照表。**每次更新官方繁中資料後，要接著重跑英文三步**，否則新裝備在英文模式會 fallback 繁中。
+- 活動裝備不在官方清單，英文名維護在 `build_locale.py` 的 `EVENT_NAMES_EN`／`EVENT_SKILL_NAMES_EN`，只收錄有官方來源（官方新聞／官方社群貼文）查證者；查不到的（目前 Carnival 2026 武器 14＋防具 5、守護者防具 5、活動技能 2）刻意不填、fallback 繁中，不要自行翻譯捏造。新增活動裝備時同步查官方英文名補進去。系列名（`EVENT_SERIES_NAMES_EN`）為英文描述標籤，非官方名稱。
+- 武器風格英文名來自官方 Helpshift 英文頁，維護在 `src/lib/styles.ts` 的 `nameEn`（與 `build_locale.py` 的 `STYLE_NAMES_EN` 保持一致，測試會比對）。
+- 之後加日文／韓文：`scrape.py` 已預留 `--locale ja|ko`（URL 前綴 `/ja`、`/ko` 為推測、未驗證，魔物詳情標題需補 `DETAIL_LABELS`），再比照英文補字典、對照表與活動裝備名稱來源。
 
 ## 更新後檢查清單
 
@@ -85,8 +100,9 @@ wrote .../public/data/game.json (1882 KB)
    pnpm preview   # 開啟後抽查：武器選擇（含操蟲棍篩選）、魔物圖鑑、技能一覽
    ```
 
-5. **同步文件數字**：筆數有變時，一併更新 `README.md` 功能段落與 `index.html` 的 `og:description` 數字。
-6. **提交**：commit message 沿用慣例，例如 `data: update MHN official game data`。push 到 `main` 後 GitHub Actions 會自動部署，部署完成後到線上站確認資料日期（關於頁顯示 `meta.generatedAt`）已更新。
+5. **英文對照表**：重跑後 `locale-en.json` 覆蓋率測試（`src/lib/i18n.test.ts`）應通過；若官方新增裝備使 fallback 數量改變，先確認是活動裝備未查證名稱還是英文站尚未同步，再調整測試預期。
+6. **同步文件數字**：筆數有變時，一併更新 `README.md` 功能段落與 `index.html` 的 `og:description` 數字。
+7. **提交**：commit message 沿用慣例，例如 `data: update MHN official game data`。push 到 `main` 後 GitHub Actions 會自動部署，部署完成後到線上站確認資料日期（關於頁顯示 `meta.generatedAt`）已更新。
 
 ## 注意事項
 

@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from "react";
+import { useI18n } from "../lib/i18n";
 
 interface Props {
   title: string;
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export default function Modal({ title, onClose, children, actions }: Props) {
+  const { t } = useI18n();
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
@@ -36,7 +38,7 @@ export default function Modal({ title, onClose, children, actions }: Props) {
           <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
             {actions}
             <button className="btn btn-ghost btn-sm" onClick={onClose}>
-              關閉
+              {t("common.close")}
             </button>
           </div>
         </div>

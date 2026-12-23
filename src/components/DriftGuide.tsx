@@ -10,6 +10,7 @@ import {
 } from "../lib/drift";
 import { thumb } from "../lib/ui";
 import type { Driftstone, GameData } from "../types";
+import { useI18n } from "../lib/i18n";
 
 interface Props {
   data: GameData;
@@ -17,9 +18,12 @@ interface Props {
 
 type StoneCategory = "ALL" | "COLORED" | "PURE";
 
-const isPure = (stone: Driftstone) => stone.name.includes("純石");
+// Pure driftstones yield exactly one skill; do not key off the zh name,
+// which changes under a locale overlay.
+const isPure = (stone: Driftstone) => stone.skills.length === 1;
 
 export default function DriftGuide({ data }: Props) {
+  const { locale, t } = useI18n();
   const skillById = useMemo(() => new Map(data.skills.map((skill) => [skill.id, skill])), [data.skills]);
 
   // Every skill obtainable through drift melding, for the target picker.
@@ -47,7 +51,8 @@ export default function DriftGuide({ data }: Props) {
         (skill) =>
           driftSkillIds.has(skill.id) &&
           !targetIds.includes(skill.id) &&
-          skill.name.toLowerCase().includes(needle),
+          (skill.name.toLowerCase().includes(needle) ||
+            (skill.aliases ?? "").toLowerCase().includes(needle)),
       )
       .slice(0, 10);
   }, [data.skills, driftSkillIds, skillQuery, targetIds]);
@@ -70,8 +75,8 @@ export default function DriftGuide({ data }: Props) {
       data.driftstones
         .map((stone) => ({ stone, probability: targetProbability(stone, targetIds) }))
         .filter((row) => row.probability > 0)
-        .sort((a, b) => b.probability - a.probability || a.stone.name.localeCompare(b.stone.name, "zh-Hant")),
-    [data.driftstones, targetIds],
+        .sort((a, b) => b.probability - a.probability || a.stone.name.localeCompare(b.stone.name, locale === "en" ? "en" : "zh-Hant")),
+    [data.driftstones, locale, targetIds],
   );
 
   const coloredCount = data.driftstones.filter((stone) => !isPure(stone)).length;
@@ -84,7 +89,14 @@ export default function DriftGuide({ data }: Props) {
       if (category === "PURE" && !isPure(stone)) return false;
       if (!needle) return true;
       if (stone.name.toLowerCase().includes(needle)) return true;
-      return stone.skills.some(([id]) => skillById.get(id)?.name.toLowerCase().includes(needle));
+      if ((stone.aliases ?? "").toLowerCase().includes(needle)) return true;
+      return stone.skills.some(([id]) => {
+        const skill = skillById.get(id);
+        return (
+          skill?.name.toLowerCase().includes(needle) ||
+          (skill?.aliases ?? "").toLowerCase().includes(needle)
+        );
+      });
     });
   }, [category, data.driftstones, skillById, stoneQuery]);
 
@@ -94,17 +106,16 @@ export default function DriftGuide({ data }: Props) {
   return (
     <div>
       <div className="page-intro">
-        <h1>漂流石圖鑑</h1>
+        <h1>{t("drift.title")}</h1>
         <p>
-          共 {data.driftstones.length} 種漂流石（彩色漂流石 {coloredCount} 種、漂流純石 {pureCount} 種），
-          可鑲嵌 {driftSkillIds.size} 種技能。機率依官方資料權重換算。
+          {t("drift.intro", { total: data.driftstones.length, colored: coloredCount, pure: pureCount, skills: driftSkillIds.size })}
         </p>
       </div>
 
-      <section ref={calculatorRef} className="card drift-calc" aria-label="漂流石期望值計算">
+      <section ref={calculatorRef} className="card drift-calc" aria-label={t("drift.calcAria")}>
         <div className="drift-calc-head">
-          <h2>期望值計算</h2>
-          <span className="chip muted">可複選，計算抽中任一目標技能的機率</span>
+          <h2>{t("drift.calcTitle")}</h2>
+          <span className="chip muted">{t("drift.calcHint")}</span>
         </div>
 
         <div className="filters">
@@ -113,7 +124,7 @@ export default function DriftGuide({ data }: Props) {
             type="search"
             inputMode="search"
             enterKeyHint="search"
-            placeholder="搜尋想熔的技能，例如：鬥氣活性、看破、連擊…"
+            placeholder={t("drift.skillPlaceholder")}
             value={skillQuery}
             onChange={(event) => setSkillQuery(event.target.value)}
           />
@@ -124,23 +135,23 @@ export default function DriftGuide({ data }: Props) {
             {matchingSkills.map((skill) => (
               <button key={skill.id} className="drift-match-item" onClick={() => addTarget(skill.id)}>
                 <span className="drift-match-name">{skill.name}</span>
-                <span className="chip skill">最高機率 {formatPercent(bestProbability(skill.id))}</span>
-                <span className="drift-match-add">＋加入目標</span>
+                <span className="chip skill">{t("drift.bestChance", { percent: formatPercent(bestProbability(skill.id)) })}</span>
+                <span className="drift-match-add">{t("drift.addTarget")}</span>
               </button>
             ))}
-            {matchingSkills.length === 0 && <div className="empty-hint">找不到可透過漂流石取得的技能。</div>}
+            {matchingSkills.length === 0 && <div className="empty-hint">{t("drift.noMeldableSkill")}</div>}
           </div>
         )}
 
         <div className="drift-targets">
-          <span className="drift-targets-label">目標技能</span>
-          {targetIds.length === 0 && <span className="drift-targets-empty">尚未選擇，請先搜尋並加入技能。</span>}
+          <span className="drift-targets-label">{t("drift.targetSkills")}</span>
+          {targetIds.length === 0 && <span className="drift-targets-empty">{t("drift.noTarget")}</span>}
           {targetIds.map((id) => (
             <button
               key={id}
               className="drift-target-chip"
               onClick={() => setTargetIds((current) => current.filter((entry) => entry !== id))}
-              aria-label={`移除目標技能 ${skillById.get(id)?.name ?? id}`}
+              aria-label={t("drift.removeTargetAria", { name: skillById.get(id)?.name ?? id })}
             >
               {skillById.get(id)?.name ?? id}
               <span aria-hidden="true">×</span>
@@ -149,9 +160,9 @@ export default function DriftGuide({ data }: Props) {
         </div>
 
         <div className="drift-attempts">
-          <span className="drift-targets-label">熔鍊次數</span>
+          <span className="drift-targets-label">{t("drift.attempts")}</span>
           <div className="level-stepper drift-stepper">
-            <button onClick={() => clampAttempts(attempts - 1)} disabled={attempts <= 1} aria-label="減少熔鍊次數">
+            <button onClick={() => clampAttempts(attempts - 1)} disabled={attempts <= 1} aria-label={t("drift.attemptsDown")}>
               −
             </button>
             <input
@@ -161,9 +172,9 @@ export default function DriftGuide({ data }: Props) {
               max={999}
               value={attempts}
               onChange={(event) => clampAttempts(Number(event.target.value))}
-              aria-label="熔鍊次數"
+              aria-label={t("drift.attempts")}
             />
-            <button onClick={() => clampAttempts(attempts + 1)} disabled={attempts >= 999} aria-label="增加熔鍊次數">
+            <button onClick={() => clampAttempts(attempts + 1)} disabled={attempts >= 999} aria-label={t("drift.attemptsUp")}>
               ＋
             </button>
           </div>
@@ -174,12 +185,12 @@ export default function DriftGuide({ data }: Props) {
             max={100}
             value={Math.min(100, attempts)}
             onChange={(event) => clampAttempts(Number(event.target.value))}
-            aria-label="熔鍊次數滑桿"
+            aria-label={t("drift.attemptsSlider")}
           />
         </div>
 
         {targetIds.length > 0 && rows.length === 0 && (
-          <div className="empty-hint">沒有漂流石可以熔出所選技能。</div>
+          <div className="empty-hint">{t("drift.noStoneForTargets")}</div>
         )}
 
         <div className="drift-rows">
@@ -192,31 +203,31 @@ export default function DriftGuide({ data }: Props) {
                 <div className="drift-row-head">
                   <img src={thumb(stone.image, 80)} alt="" loading="lazy" />
                   <span className="drift-row-name">{stone.name}</span>
-                  {probability >= 1 && <span className="chip drift-badge-guaranteed">必出</span>}
-                  {index === 0 && probability < 1 && <span className="chip drift-badge-best">機率最高</span>}
+                  {probability >= 1 && <span className="chip drift-badge-guaranteed">{t("drift.guaranteed")}</span>}
+                  {index === 0 && probability < 1 && <span className="chip drift-badge-best">{t("drift.highestChance")}</span>}
                 </div>
                 <div className="drift-stats">
                   <div>
-                    <span>單次機率</span>
+                    <span>{t("drift.singleChance")}</span>
                     <b>{formatPercent(probability)}</b>
                   </div>
                   <div>
-                    <span>期望次數</span>
-                    <b>{expected === null ? "—" : `約 ${formatAttempts(expected)} 次`}</b>
+                    <span>{t("drift.expectedAttempts")}</span>
+                    <b>{expected === null ? "—" : t("drift.expectedValue", { count: formatAttempts(expected) })}</b>
                   </div>
                   <div>
-                    <span>熔 {attempts} 次至少一次</span>
+                    <span>{t("drift.atLeastOnce", { attempts })}</span>
                     <b>{formatPercent(cumulative)}</b>
                   </div>
                   <div>
-                    <span>95% 把握需熔</span>
-                    <b>{for95 === null ? "—" : `${for95} 次`}</b>
+                    <span>{t("drift.for95")}</span>
+                    <b>{for95 === null ? "—" : t("drift.times", { count: for95 })}</b>
                   </div>
                 </div>
                 <div
                   className="drift-bar"
                   role="img"
-                  aria-label={`熔 ${attempts} 次至少抽中一次的機率 ${formatPercent(cumulative)}`}
+                  aria-label={t("drift.barAria", { attempts, percent: formatPercent(cumulative) })}
                 >
                   <span style={{ width: `${Math.min(100, cumulative * 100)}%` }} />
                 </div>
@@ -226,12 +237,11 @@ export default function DriftGuide({ data }: Props) {
         </div>
 
         <p className="drift-note">
-          期望次數是長期平均，不保證熔到該次數就一定抽中；「95% 把握需熔」表示熔滿該次數後，至少抽中一次的機率達
-          95%。漂流純石必出指定技能。
+          {t("drift.note")}
         </p>
       </section>
 
-      <h2 className="drift-section-title">全部漂流石</h2>
+      <h2 className="drift-section-title">{t("drift.allStones")}</h2>
 
       <div className="filters">
         <input
@@ -239,7 +249,7 @@ export default function DriftGuide({ data }: Props) {
           type="search"
           inputMode="search"
           enterKeyHint="search"
-          placeholder="搜尋漂流石或技能名稱…"
+          placeholder={t("drift.stonePlaceholder")}
           value={stoneQuery}
           onChange={(event) => setStoneQuery(event.target.value)}
         />
@@ -247,17 +257,17 @@ export default function DriftGuide({ data }: Props) {
 
       <div className="tabs">
         <button className={category === "ALL" ? "active" : ""} onClick={() => setCategory("ALL")}>
-          全部（{data.driftstones.length}）
+          {t("drift.allCount", { count: data.driftstones.length })}
         </button>
         <button className={category === "COLORED" ? "active" : ""} onClick={() => setCategory("COLORED")}>
-          彩色漂流石（{coloredCount}）
+          {t("drift.coloredCount", { count: coloredCount })}
         </button>
         <button className={category === "PURE" ? "active" : ""} onClick={() => setCategory("PURE")}>
-          漂流純石（{pureCount}）
+          {t("drift.pureCount", { count: pureCount })}
         </button>
       </div>
 
-      <div className="result-count">共 {visibleStones.length} 種漂流石</div>
+      <div className="result-count">{t("drift.count", { count: visibleStones.length })}</div>
 
       <div className="drift-grid">
         {visibleStones.map((stone) => {
@@ -267,21 +277,27 @@ export default function DriftGuide({ data }: Props) {
           const expanded = expandedId === stone.id;
           const needle = stoneQuery.trim().toLowerCase();
           const matchedSkills = needle
-            ? pool.filter(([id]) => skillById.get(id)?.name.toLowerCase().includes(needle))
+            ? pool.filter(([id]) => {
+                const skill = skillById.get(id);
+                return (
+                  skill?.name.toLowerCase().includes(needle) ||
+                  (skill?.aliases ?? "").toLowerCase().includes(needle)
+                );
+              })
             : [];
           return (
             <article key={stone.id} className="card drift-card">
               <div className="drift-card-head">
                 <img src={thumb(stone.image, 80)} alt="" loading="lazy" />
                 <h3>{stone.name}</h3>
-                <span className="chip muted">{pure ? "必出 1 種技能" : `${stone.skills.length} 種技能`}</span>
+                <span className="chip muted">{pure ? t("drift.pureChip") : t("drift.skillCountChip", { count: stone.skills.length })}</span>
               </div>
 
               {pure ? (
                 <div className="drift-pure-skill">
                   <span>{skillById.get(pool[0][0])?.name ?? pool[0][0]} Lv{pool[0][1]}</span>
                   <button className="btn btn-ghost btn-sm" onClick={() => addTargetAndScroll(pool[0][0])}>
-                    設為目標
+                    {t("drift.setTarget")}
                   </button>
                 </div>
               ) : (
@@ -292,11 +308,11 @@ export default function DriftGuide({ data }: Props) {
                         {skillById.get(id)?.name ?? id} {formatPercent(weight / totalWeight)}
                       </span>
                     ))}
-                    <span className="drift-top-note">機率最高的前 3 種</span>
+                    <span className="drift-top-note">{t("drift.top3Note")}</span>
                   </div>
                   {matchedSkills.length > 0 && (
                     <div className="source-line">
-                      符合搜尋：{matchedSkills.map(([id]) => skillById.get(id)?.name ?? id).join("、")}
+                      {t("drift.matchedSkills", { names: matchedSkills.map(([id]) => skillById.get(id)?.name ?? id).join("、") })}
                     </div>
                   )}
                   <button
@@ -304,7 +320,7 @@ export default function DriftGuide({ data }: Props) {
                     onClick={() => setExpandedId(expanded ? null : stone.id)}
                     aria-expanded={expanded}
                   >
-                    {expanded ? "收合技能池" : `查看全部 ${stone.skills.length} 種技能機率`}
+                    {expanded ? t("drift.collapsePool") : t("drift.expandPool", { count: stone.skills.length })}
                   </button>
                   {expanded && (
                     <div className="drift-pool">
@@ -316,11 +332,11 @@ export default function DriftGuide({ data }: Props) {
                             key={`${id}-${level}`}
                             className={`drift-pool-row ${isTarget ? "target" : ""}`}
                             onClick={() => addTargetAndScroll(id)}
-                            title="加入期望值計算的目標技能"
+                            title={t("drift.poolRowTitle")}
                           >
                             <span className="drift-pool-name">
                               {skillById.get(id)?.name ?? id} Lv{level}
-                              {isTarget && <span className="chip drift-badge-best">目標</span>}
+                              {isTarget && <span className="chip drift-badge-best">{t("drift.targetBadge")}</span>}
                             </span>
                             <span className="drift-pool-bar">
                               <span style={{ width: `${Math.max(4, (weight / pool[0][2]) * 100)}%` }} />
@@ -329,7 +345,7 @@ export default function DriftGuide({ data }: Props) {
                           </button>
                         );
                       })}
-                      <p className="drift-note">點任一技能可加入上方期望值計算。</p>
+                      <p className="drift-note">{t("drift.poolNote")}</p>
                     </div>
                   )}
                 </>
@@ -339,7 +355,7 @@ export default function DriftGuide({ data }: Props) {
         })}
       </div>
 
-      {visibleStones.length === 0 && <div className="empty-hint">找不到符合的漂流石。</div>}
+      {visibleStones.length === 0 && <div className="empty-hint">{t("drift.empty")}</div>}
     </div>
   );
 }

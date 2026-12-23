@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import Modal from "./Modal";
 import { compareReleaseOrder, seriesIcon, thumb } from "../lib/ui";
 import type { ArmorPiece, GameData } from "../types";
+import { useI18n } from "../lib/i18n";
 
 interface Props {
   data: GameData;
@@ -13,6 +14,7 @@ interface Props {
 }
 
 export default function ArmorPicker({ data, part, currentId, onSelect, onRemove, onClose }: Props) {
+  const { locale, t } = useI18n();
   const [query, setQuery] = useState("");
   const [skill, setSkill] = useState("ALL");
   const [slot, setSlot] = useState("ALL");
@@ -31,8 +33,8 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
         }),
       ),
     );
-    return [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1], "zh-Hant"));
-  }, [data.skills, pool]);
+    return [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1], locale === "en" ? "en" : "zh-Hant"));
+  }, [data.skills, locale, pool]);
 
   const topGrade = (piece: ArmorPiece) => piece.grades[piece.grades.length - 1];
 
@@ -42,7 +44,11 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
       if (slot !== "ALL" && topGrade(piece).slots !== Number(slot)) return false;
       if (skill !== "ALL" && !piece.grades.some((grade) => grade.skills.some(([id]) => id === skill))) return false;
       if (!needle) return true;
-      return piece.name.toLowerCase().includes(needle) || piece.seriesName.toLowerCase().includes(needle);
+      return (
+        piece.name.toLowerCase().includes(needle) ||
+        piece.seriesName.toLowerCase().includes(needle) ||
+        (piece.aliases ?? "").toLowerCase().includes(needle)
+      );
     }).sort(compareReleaseOrder);
   }, [pool, query, skill, slot]);
 
@@ -50,12 +56,12 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
 
   return (
     <Modal
-      title={`選擇${partName}防具`}
+      title={t("armorPicker.title", { part: partName })}
       onClose={onClose}
       actions={
         currentId ? (
           <button className="btn btn-ghost btn-sm" onClick={onRemove}>
-            卸下
+            {t("common.remove")}
           </button>
         ) : undefined
       }
@@ -66,12 +72,12 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
           type="search"
           inputMode="search"
           enterKeyHint="search"
-          placeholder="搜尋防具或系列名稱…"
+          placeholder={t("armorPicker.placeholder")}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
         <select value={skill} onChange={(event) => setSkill(event.target.value)}>
-          <option value="ALL">全部技能</option>
+          <option value="ALL">{t("armorPicker.allSkills")}</option>
           {skillOptions.map(([id, name]) => (
             <option key={id} value={id}>
               {name}
@@ -79,14 +85,14 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
           ))}
         </select>
         <select value={slot} onChange={(event) => setSlot(event.target.value)}>
-          <option value="ALL">不限鑲嵌槽</option>
-          <option value="0">無鑲嵌槽</option>
-          <option value="1">1 個鑲嵌槽</option>
-          <option value="2">2 個鑲嵌槽</option>
+          <option value="ALL">{t("armorPicker.anySlots")}</option>
+          <option value="0">{t("armorPicker.noSlots")}</option>
+          <option value="1">{t("armorPicker.slots1")}</option>
+          <option value="2">{t("armorPicker.slots2")}</option>
         </select>
       </div>
 
-      <div className="result-count">共 {results.length} 件{partName}防具</div>
+      <div className="result-count">{t("armorPicker.count", { count: results.length, part: partName })}</div>
 
       <div className="pick-grid">
         {results.map((piece) => {
@@ -102,23 +108,23 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
                 <span className="pick-name">{piece.name}</span>
                 <span className="pick-meta">
                   <span>{piece.seriesName}</span>
-                  <span className="chip muted">G{top.g} 防禦 {top.def[top.def.length - 1]}</span>
+                  <span className="chip muted">{t("armorPicker.defenseChip", { grade: top.g, defense: top.def[top.def.length - 1] })}</span>
                 </span>
                 <span className="pick-meta">
-                  {top.skills.length === 0 && <span className="chip muted">無技能</span>}
+                  {top.skills.length === 0 && <span className="chip muted">{t("common.noSkill")}</span>}
                   {top.skills.map(([id, level]) => (
                     <span key={id} className="chip skill">
                       {skillName(id)} Lv{level}
                     </span>
                   ))}
-                  {top.slots > 0 && <span className="chip">鑲嵌槽 {top.slots}</span>}
+                  {top.slots > 0 && <span className="chip">{t("armorPicker.slotChip", { count: top.slots })}</span>}
                 </span>
               </span>
             </button>
           );
         })}
       </div>
-      {results.length === 0 && <div className="empty-hint">沒有符合條件的防具，試著放寬篩選。</div>}
+      {results.length === 0 && <div className="empty-hint">{t("armorPicker.empty")}</div>}
     </Modal>
   );
 }

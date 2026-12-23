@@ -1,6 +1,7 @@
 import Modal from "./Modal";
 import { describeWeapon } from "../lib/game";
 import type { GameData, SavedBuild } from "../types";
+import { useI18n } from "../lib/i18n";
 
 interface Props {
   data: GameData;
@@ -11,9 +12,10 @@ interface Props {
 }
 
 export default function SavedDrawer({ data, builds, onClose, onLoad, onDelete }: Props) {
+  const { locale, t } = useI18n();
   return (
-    <Modal title="我的配裝" onClose={onClose}>
-      {builds.length === 0 && <div className="empty-hint">還沒有儲存的配裝。<br />在配裝頁面設定好裝備後按下「儲存配裝」。</div>}
+    <Modal title={t("saved.title")} onClose={onClose}>
+      {builds.length === 0 && <div className="empty-hint">{t("saved.empty")}<br />{t("saved.emptyHint")}</div>}
       <div className="saved-list">
         {builds.map((entry) => {
           const parts = Object.values(entry.armor).filter(Boolean).length;
@@ -22,19 +24,19 @@ export default function SavedDrawer({ data, builds, onClose, onLoad, onDelete }:
               <div style={{ minWidth: 0 }}>
                 <strong>{entry.name}</strong>
                 <span>
-                  {describeWeapon(entry.weapon, data)}・{parts} 件防具
-                  {entry.target ? `・目標：${data.monsters.find((m) => m.id === entry.target)?.name ?? ""}` : ""}
+                  {describeWeapon(entry.weapon, data, locale)}・{t("saved.armorCount", { count: parts })}
+                  {entry.target ? `・${t("saved.target", { name: data.monsters.find((m) => m.id === entry.target)?.name ?? "" })}` : ""}
                 </span>
                 <span style={{ display: "block" }}>
-                  更新於 {new Date(entry.updatedAt).toLocaleString("zh-TW", { hour12: false })}
+                  {t("saved.updatedAt", { date: new Date(entry.updatedAt).toLocaleString(locale === "en" ? "en-US" : "zh-TW", { hour12: false }) })}
                 </span>
               </div>
               <div className="saved-actions">
                 <button className="btn btn-sm" onClick={() => onLoad(entry)}>
-                  載入
+                  {t("saved.load")}
                 </button>
                 <button className="btn btn-danger btn-sm" onClick={() => onDelete(entry.savedId)}>
-                  刪除
+                  {t("saved.delete")}
                 </button>
               </div>
             </div>

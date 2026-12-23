@@ -2,6 +2,7 @@ import { useState } from "react";
 import ManualBuild from "./ManualBuild";
 import SkillSearch from "./SkillSearch";
 import type { Build, GameData } from "../types";
+import { useI18n } from "../lib/i18n";
 
 interface Props {
   data: GameData;
@@ -11,23 +12,24 @@ interface Props {
 }
 
 export default function Builder({ data, build, onChange, notify }: Props) {
+  const { t } = useI18n();
   const [mode, setMode] = useState<"search" | "manual">("search");
 
   const applyResult = (applied: Build) => {
     onChange(applied);
     setMode("manual");
-    notify("已套用這組配裝，可手動調整");
+    notify(t("builder.applied"));
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <div>
       <div className="page-intro">
-        <h1>配裝模擬</h1>
-        <p>設定技能搜尋最佳五部位組合，或套用結果後逐件手動調整。</p>
+        <h1>{t("builder.title")}</h1>
+        <p>{t("builder.intro")}</p>
       </div>
 
-      <div className="builder-mode-tabs" role="tablist" aria-label="配裝模式">
+      <div className="builder-mode-tabs" role="tablist" aria-label={t("builder.modeAria")}>
         <button
           type="button"
           role="tab"
@@ -35,7 +37,7 @@ export default function Builder({ data, build, onChange, notify }: Props) {
           className={mode === "search" ? "on" : ""}
           onClick={() => setMode("search")}
         >
-          技能搜尋
+          {t("builder.modeSearch")}
         </button>
         <button
           type="button"
@@ -44,7 +46,7 @@ export default function Builder({ data, build, onChange, notify }: Props) {
           className={mode === "manual" ? "on" : ""}
           onClick={() => setMode("manual")}
         >
-          手動配裝
+          {t("builder.modeManual")}
         </button>
       </div>
 

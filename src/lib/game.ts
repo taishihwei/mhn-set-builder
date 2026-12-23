@@ -13,6 +13,7 @@ import type {
   WeaponSelection,
 } from "../types";
 import { styleName, validStyleId } from "./styles";
+import { translate, type Locale } from "./i18n";
 
 export const PARTS = ["HEAD", "CHEST", "ARMS", "TORSO", "LEGS"] as const;
 
@@ -28,7 +29,7 @@ export function emptyBuild(): Build {
 export async function loadGameData(): Promise<GameData> {
   const url = `${import.meta.env.BASE_URL}data/game.json`;
   const response = await fetch(url);
-  if (!response.ok) throw new Error(`無法載入裝備資料（HTTP ${response.status}）`);
+  if (!response.ok) throw new Error(String(response.status));
   return (await response.json()) as GameData;
 }
 
@@ -247,11 +248,11 @@ export function persistSavedBuilds(builds: SavedBuild[]) {
   }
 }
 
-export function describeWeapon(weapon: WeaponSelection | null, data: GameData) {
-  if (!weapon) return "未選擇武器";
+export function describeWeapon(weapon: WeaponSelection | null, data: GameData, locale: Locale = "zh") {
+  if (!weapon) return translate(locale, "saved.noWeapon");
   const found = data.weapons.find((entry) => entry.id === weapon.id);
-  if (!found) return "未選擇武器";
-  const style = styleName(found.type, weapon.style);
+  if (!found) return translate(locale, "saved.noWeapon");
+  const style = styleName(found.type, weapon.style, locale);
   return `${found.name} G${weapon.grade}・Lv${weapon.level}${style ? `・${style}` : ""}`;
 }
 

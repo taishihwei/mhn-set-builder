@@ -14,7 +14,8 @@ import {
   persistSavedBuilds,
   weaponGradeOf,
 } from "../lib/game";
-import { canSelectStyle, stylesForType } from "../lib/styles";
+import { canSelectStyle, styleDisplayName, stylesForType } from "../lib/styles";
+import { useI18n } from "../lib/i18n";
 import { seriesIcon, thumb } from "../lib/ui";
 import type { ArmorSelection, Build, GameData, SavedBuild } from "../types";
 
@@ -26,6 +27,7 @@ interface Props {
 }
 
 export default function ManualBuild({ data, build, onChange, notify }: Props) {
+  const { locale, t } = useI18n();
   const [weaponOpen, setWeaponOpen] = useState(false);
   const [armorPart, setArmorPart] = useState<string | null>(null);
   const [driftTarget, setDriftTarget] = useState<{ part: string; slot: number } | null>(null);
@@ -107,7 +109,7 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
   const saveBuild = (name: string) => {
     const entry: SavedBuild = {
       ...build,
-      name: name.trim() || "未命名配裝",
+      name: name.trim() || t("manual.untitled"),
       savedId: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       updatedAt: Date.now(),
     };
@@ -115,14 +117,14 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
     setSavedBuilds(next);
     persistSavedBuilds(next);
     onChange({ ...build, name: entry.name });
-    notify("已儲存配裝");
+    notify(t("manual.saved"));
   };
 
   const loadBuild = (entry: SavedBuild) => {
     const { savedId: _savedId, updatedAt: _updatedAt, ...rest } = entry;
     onChange(rest);
     setSavedOpen(false);
-    notify("已載入配裝");
+    notify(t("manual.loaded"));
   };
 
   const deleteBuild = (savedId: string) => {
@@ -138,9 +140,9 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
     <div className="manual-build">
       <section className="panel">
         <div className="panel-head">
-          <h3>手動配裝</h3>
+          <h3>{t("manual.title")}</h3>
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSavedOpen(true)}>
-            我的配裝{savedBuilds.length ? `（${savedBuilds.length}）` : ""}
+            {savedBuilds.length ? t("manual.myBuildsCount", { count: savedBuilds.length }) : t("manual.myBuilds")}
           </button>
         </div>
 
@@ -150,10 +152,10 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
               <img className="manual-row-image" src={thumb(weapon.image, 120)} alt={weapon.name} />
               <div className="manual-row-main">
                 <div className="manual-row-title">
-                  <span className="manual-part-label">武器</span>
+                  <span className="manual-part-label">{t("common.weapon")}</span>
                   <strong>{weaponGrade.name}</strong>
                   <button type="button" className="btn btn-ghost btn-sm" onClick={() => setWeaponOpen(true)}>
-                    更換
+                    {t("common.change")}
                   </button>
                 </div>
                 <div className="manual-chips">
@@ -169,7 +171,7 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
                     <select
                       value={build.weapon.grade}
                       onChange={(event) => setWeaponGrade(Number(event.target.value))}
-                      aria-label="武器 Grade"
+                      aria-label={t("manual.weaponGradeAria")}
                     >
                       {weapon.grades.map((grade) => (
                         <option key={grade.g} value={grade.g}>
@@ -178,14 +180,14 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
                       ))}
                     </select>
                   </label>
-                  <span className="level-stepper" role="group" aria-label="武器等級">
+                  <span className="level-stepper" role="group" aria-label={t("manual.weaponLevelAria")}>
                     <button
                       type="button"
                       disabled={build.weapon.level <= 1}
                       onClick={() =>
                         onChange({ ...build, weapon: { ...build.weapon!, level: build.weapon!.level - 1 } })
                       }
-                      aria-label="降低武器等級"
+                      aria-label={t("manual.weaponLevelDown")}
                     >
                       −
                     </button>
@@ -196,15 +198,15 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
                       onClick={() =>
                         onChange({ ...build, weapon: { ...build.weapon!, level: build.weapon!.level + 1 } })
                       }
-                      aria-label="提高武器等級"
+                      aria-label={t("manual.weaponLevelUp")}
                     >
                       ＋
                     </button>
                   </span>
                 </div>
                 {canSelectStyle(weapon, build.weapon.grade) && (
-                  <div className="style-segmented manual-style" role="group" aria-label="選擇風格">
-                    {[{ id: "", name: "無風格" }, ...stylesForType(weapon.type)].map((style) => (
+                  <div className="style-segmented manual-style" role="group" aria-label={t("search.chooseStyleAria")}>
+                    {[{ id: "", name: t("search.noStyle") }, ...stylesForType(weapon.type).map((style) => ({ id: style.id, name: styleDisplayName(style, locale) }))].map((style) => (
                       <button
                         key={style.id || "none"}
                         type="button"
@@ -224,10 +226,10 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
           ) : (
             <div className="manual-row-main">
               <div className="manual-row-title">
-                <span className="manual-part-label">武器</span>
-                <strong>尚未選擇</strong>
+                <span className="manual-part-label">{t("common.weapon")}</span>
+                <strong>{t("manual.notSelected")}</strong>
                 <button type="button" className="btn btn-ghost btn-sm" onClick={() => setWeaponOpen(true)}>
-                  選擇
+                  {t("common.select")}
                 </button>
               </div>
             </div>
@@ -248,7 +250,7 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
                       <span className="manual-part-label">{partName(part)}</span>
                       <strong>{piece.name}</strong>
                       <button type="button" className="btn btn-ghost btn-sm" onClick={() => setArmorPart(part)}>
-                        更換
+                        {t("common.change")}
                       </button>
                     </div>
                     <div className="manual-chips">
@@ -259,7 +261,7 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
                           </span>
                         ))
                       ) : (
-                        <span className="chip muted">無技能</span>
+                        <span className="chip muted">{t("common.noSkill")}</span>
                       )}
                     </div>
                     <div className="manual-controls">
@@ -268,7 +270,7 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
                         <select
                           value={selection.grade}
                           onChange={(event) => updateArmor(part, { grade: Number(event.target.value) })}
-                          aria-label={`${partName(part)} Grade`}
+                          aria-label={t("manual.partGradeAria", { part: partName(part) })}
                         >
                           {piece.grades.map((entry) => (
                             <option key={entry.g} value={entry.g}>
@@ -277,12 +279,12 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
                           ))}
                         </select>
                       </label>
-                      <span className="level-stepper" role="group" aria-label={`${partName(part)}等級`}>
+                      <span className="level-stepper" role="group" aria-label={t("manual.partLevelAria", { part: partName(part) })}>
                         <button
                           type="button"
                           disabled={selection.level <= 1}
                           onClick={() => updateArmor(part, { level: selection.level - 1 })}
-                          aria-label="降低等級"
+                          aria-label={t("common.levelDown")}
                         >
                           −
                         </button>
@@ -291,7 +293,7 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
                           type="button"
                           disabled={selection.level >= grade.def.length}
                           onClick={() => updateArmor(part, { level: selection.level + 1 })}
-                          aria-label="提高等級"
+                          aria-label={t("common.levelUp")}
                         >
                           ＋
                         </button>
@@ -299,7 +301,7 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
                     </div>
                     {grade.slots > 0 && (
                       <div className="manual-drifts">
-                        <span className="manual-drift-label">漂流石</span>
+                        <span className="manual-drift-label">{t("manual.driftstone")}</span>
                         {Array.from({ length: grade.slots }, (_, slot) => {
                           const drift = selection.drifts[slot];
                           return (
@@ -309,7 +311,7 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
                               className={`manual-drift-slot${drift ? " filled" : ""}`}
                               onClick={() => setDriftTarget({ part, slot })}
                             >
-                              {drift ? skillName(drift) : "空槽"}
+                              {drift ? skillName(drift) : t("manual.emptySlot")}
                             </button>
                           );
                         })}
@@ -321,9 +323,9 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
                 <div className="manual-row-main">
                   <div className="manual-row-title">
                     <span className="manual-part-label">{partName(part)}</span>
-                    <strong>尚未選擇</strong>
+                    <strong>{t("manual.notSelected")}</strong>
                     <button type="button" className="btn btn-ghost btn-sm" onClick={() => setArmorPart(part)}>
-                      選擇
+                      {t("common.select")}
                     </button>
                   </div>
                 </div>
@@ -341,7 +343,7 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
         onSave={saveBuild}
         onClear={() => {
           onChange(emptyBuild());
-          notify("已清空目前配裝");
+          notify(t("manual.cleared"));
         }}
       />
 

@@ -6,12 +6,34 @@ import SkillGuide from "./components/SkillGuide";
 import DriftGuide from "./components/DriftGuide";
 import AboutView from "./components/AboutView";
 import { buildFromLocation, emptyBuild, encodeBuild, loadGameData } from "./lib/game";
+import {
+  detectLocale,
+  I18nProvider,
+  LOCALE_STORAGE_KEY,
+  translate,
+  type Locale,
+} from "./lib/i18n";
+import { applyLocale, loadLocaleOverlay, type LocaleOverlay } from "./lib/localeData";
 import type { Build, GameData } from "./types";
 
 export type View = "builder" | "monsters" | "skills" | "driftstones" | "about";
 
+function initialLocale(): Locale {
+  try {
+    return detectLocale(
+      window.location.search,
+      window.localStorage.getItem(LOCALE_STORAGE_KEY),
+      window.navigator.language,
+    );
+  } catch {
+    return "zh";
+  }
+}
+
 export default function App() {
-  const [data, setData] = useState<GameData | null>(null);
+  const [baseData, setBaseData] = useState<GameData | null>(null);
+  const [overlay, setOverlay] = useState<LocaleOverlay | null>(null);
+  const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const [error, setError] = useState("");
   const [view, setView] = useState<View>("builder");
   const [build, setBuild] = useState<Build>(() => buildFromLocation() ?? emptyBuild());
@@ -24,11 +46,62 @@ export default function App() {
     toastTimer.current = window.setTimeout(() => setToast(""), 2600);
   }, []);
 
+  const t = useCallback(
+    (key: Parameters<typeof translate>[1], vars?: Record<string, string | number>) =>
+      translate(locale, key, vars),
+    [locale],
+  );
+
   useEffect(() => {
     loadGameData()
-      .then(setData)
+      .then(setBaseData)
       .catch((err: Error) => setError(err.message));
   }, []);
+
+  // Lazy-load the name overlay for non-zh locales; zh needs none because
+  // game.json already carries the zh text. On failure, fall back to zh.
+  useEffect(() => {
+    if (locale === "zh") {
+      setOverlay(null);
+      return;
+    }
+    let cancelled = false;
+    loadLocaleOverlay(locale)
+      .then((loaded) => {
+        if (!cancelled) setOverlay(loaded);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setOverlay(null);
+        setLocaleState("zh");
+        notify(translate("zh", "app.localeLoadFailed"));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [locale, notify]);
+
+  const setLocale = useCallback((next: Locale) => {
+    setLocaleState(next);
+    try {
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
+    } catch {
+      /* storage may be unavailable in private mode */
+    }
+    // Sync ?lang= without touching the #b= share hash.
+    const url = new URL(window.location.href);
+    if (next === "zh") url.searchParams.delete("lang");
+    else url.searchParams.set("lang", next);
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = locale === "en" ? "en" : "zh-Hant";
+    document.title =
+      locale === "en"
+        ? "MHN Set Builder | Monster Hunter Now Equipment Calculator"
+        : "MHN 配裝模擬器｜Monster Hunter Now 裝備組合計算";
+  }, [locale]);
 
   // Keep the URL in sync so a build can be shared simply by copying the link.
   useEffect(() => {
@@ -42,22 +115,27 @@ export default function App() {
       if (shared) {
         setBuild(shared);
         setView("builder");
-        notify("已載入分享的配裝");
+        notify(translate(locale, "app.sharedLoaded"));
       }
     };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
-  }, [notify]);
+  }, [locale, notify]);
 
+  const data = useMemo(
+    () => (baseData && overlay && locale !== "zh" ? applyLocale(baseData, overlay) : baseData),
+    [baseData, overlay, locale],
+  );
   const counts = useMemo(() => data?.meta.counts, [data]);
+  const i18n = useMemo(() => ({ locale, t, setLocale }), [locale, t, setLocale]);
 
   if (error) {
     return (
       <div className="loading-screen">
         <div>
           <div className="loading-mark" />
-          <h1>資料載入失敗</h1>
-          <p style={{ color: "var(--muted)" }}>{error}</p>
+          <h1>{t("app.loadFailed")}</h1>
+          <p style={{ color: "var(--muted)" }}>{t("app.loadErrorDetail", { status: error })}</p>
         </div>
       </div>
     );
@@ -68,38 +146,35 @@ export default function App() {
       <div className="loading-screen">
         <div>
           <div className="loading-mark" />
-          <h1>MHN 配裝模擬器</h1>
-          <p style={{ color: "var(--muted)", letterSpacing: "0.2em", fontSize: 12 }}>正在裝填裝備資料…</p>
+          <h1>{t("app.title")}</h1>
+          <p style={{ color: "var(--muted)", letterSpacing: "0.2em", fontSize: 12 }}>{t("app.loading")}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="app-shell">
-      <Header
-        view={view}
-        onChange={setView}
-      />
+    <I18nProvider value={i18n}>
+      <div className="app-shell">
+        <Header view={view} onChange={setView} />
 
-      <main className="page">
-        {view === "builder" && (
-          <Builder data={data} build={build} onChange={setBuild} notify={notify} />
-        )}
-        {view === "monsters" && (
-          <MonsterGuide data={data} />
-        )}
-        {view === "skills" && <SkillGuide data={data} />}
-        {view === "driftstones" && <DriftGuide data={data} />}
-        {view === "about" && <AboutView data={data} counts={counts ?? {}} />}
-      </main>
+        <main className="page">
+          {view === "builder" && (
+            <Builder data={data} build={build} onChange={setBuild} notify={notify} />
+          )}
+          {view === "monsters" && <MonsterGuide data={data} />}
+          {view === "skills" && <SkillGuide data={data} />}
+          {view === "driftstones" && <DriftGuide data={data} />}
+          {view === "about" && <AboutView data={data} counts={counts ?? {}} />}
+        </main>
 
-      <footer className="footer">
-        <div>MHN 配裝模擬器・非官方工具，資料整理自 Monster Hunter Now 官方繁中網站（monsterhunternow.com/zh）。</div>
-        <div>Monster Hunter Now 為 Capcom／Niantic 商標，本站與其無隸屬關係。</div>
-      </footer>
+        <footer className="footer">
+          <div>{t("app.footer1")}</div>
+          <div>{t("app.footer2")}</div>
+        </footer>
 
-      {toast && <div className="toast">{toast}</div>}
-    </div>
+        {toast && <div className="toast">{toast}</div>}
+      </div>
+    </I18nProvider>
   );
 }

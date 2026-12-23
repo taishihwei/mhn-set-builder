@@ -3,6 +3,7 @@ import Modal from "./Modal";
 import { compareReleaseOrder, elementIcon, thumb, weaponTypeIcon } from "../lib/ui";
 import { stylesForType } from "../lib/styles";
 import type { GameData } from "../types";
+import { useI18n } from "../lib/i18n";
 
 interface Props {
   data: GameData;
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export default function WeaponPicker({ data, currentId, onSelect, onClose }: Props) {
+  const { t } = useI18n();
   const [type, setType] = useState("ALL");
   const [query, setQuery] = useState("");
   const [element, setElement] = useState("ALL");
@@ -38,6 +40,8 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
     ATTACK_ATTRIBUTE_CUT: "切斷",
     ATTACK_ATTRIBUTE_BLUNT: "打擊",
   };
+  // Official spec terms; a locale overlay (data.terms) overrides the zh names.
+  const term = (key: string, fallback: string) => data.terms?.[key] ?? fallback;
   const bonusKindNames: Record<string, string> = {
     PIERCE_TYPE_1: "追擊頻率UP",
     PIERCE_TYPE_2: "制空",
@@ -50,6 +54,10 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
     ENHANCEMENT_HARVEST_UP: "解除採集限制",
     EXTEND_ENHANCEMENT: "善於採集",
   };
+  const attackTypeName = (value: string) => term(`ATTACK_TYPE_${value}`, attackTypeNames[value] ?? value);
+  const parameterTypeName = (value: string) => term(value, parameterTypeNames[value] ?? value);
+  const attackAttributeName = (value: string) => term(value, attackAttributeNames[value] ?? value);
+  const bonusKindName = (value: string) => term(`BONUS_${value}`, bonusKindNames[value] ?? value);
 
   const selectType = (nextType: string) => {
     setType(nextType);
@@ -77,17 +85,20 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
       return (
         weapon.name.toLowerCase().includes(needle) ||
         weapon.seriesName.toLowerCase().includes(needle) ||
+        (weapon.aliases ?? "").toLowerCase().includes(needle) ||
         weapon.grades.some((grade) => grade.name.toLowerCase().includes(needle)) ||
-        stylesForType(weapon.type).some((style) => style.name.includes(needle))
+        stylesForType(weapon.type).some(
+          (style) => style.name.includes(needle) || style.nameEn.toLowerCase().includes(needle),
+        )
       );
     }).sort(compareReleaseOrder);
   }, [attackAttribute, attackType, bonusKind, data.weapons, element, parameterType, query, styleOnly, type]);
 
   return (
-    <Modal title="選擇武器" onClose={onClose}>
+    <Modal title={t("weaponPicker.title")} onClose={onClose}>
       <div className="tabs weapon-picker-tabs">
         <button className={type === "ALL" ? "active" : ""} onClick={() => selectType("ALL")}>
-          全部
+          {t("common.all")}
         </button>
         {data.weaponTypes.map((entry) => (
           <button key={entry.id} className={type === entry.id ? "active" : ""} onClick={() => selectType(entry.id)}>
@@ -103,12 +114,12 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
           type="search"
           inputMode="search"
           enterKeyHint="search"
-          placeholder="搜尋武器或系列名稱…"
+          placeholder={t("weaponPicker.placeholder")}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
         <select value={element} onChange={(event) => setElement(event.target.value)}>
-          <option value="ALL">全部屬性</option>
+          <option value="ALL">{t("weaponPicker.allElements")}</option>
           {Object.entries(data.elements).map(([code, info]) => (
             <option key={code} value={code}>
               {info.name}
@@ -117,31 +128,31 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
         </select>
         <label className="check-label">
           <input type="checkbox" checked={styleOnly} onChange={(event) => setStyleOnly(event.target.checked)} />
-          <span>可選風格</span>
+          <span>{t("weaponPicker.styleSelectable")}</span>
         </label>
         {type === "INSECT_GLAIVE" && (
           <>
-            <select aria-label="獵蟲類型" value={attackType} onChange={(event) => setAttackType(event.target.value)}>
-              <option value="ALL">全部獵蟲類型</option>
-              {insectAttackTypes.map((value) => <option key={value} value={value}>{attackTypeNames[value] ?? value}</option>)}
+            <select aria-label={t("weaponPicker.kinsectTypeAria")} value={attackType} onChange={(event) => setAttackType(event.target.value)}>
+              <option value="ALL">{t("weaponPicker.allKinsectTypes")}</option>
+              {insectAttackTypes.map((value) => <option key={value} value={value}>{attackTypeName(value)}</option>)}
             </select>
-            <select aria-label="性能類型" value={parameterType} onChange={(event) => setParameterType(event.target.value)}>
-              <option value="ALL">全部性能類型</option>
-              {insectParameterTypes.map((value) => <option key={value} value={value}>{parameterTypeNames[value] ?? value}</option>)}
+            <select aria-label={t("weaponPicker.performanceAria")} value={parameterType} onChange={(event) => setParameterType(event.target.value)}>
+              <option value="ALL">{t("weaponPicker.allPerformance")}</option>
+              {insectParameterTypes.map((value) => <option key={value} value={value}>{parameterTypeName(value)}</option>)}
             </select>
-            <select aria-label="攻擊系統" value={attackAttribute} onChange={(event) => setAttackAttribute(event.target.value)}>
-              <option value="ALL">全部攻擊系統</option>
-              {insectAttackAttributes.map((value) => <option key={value} value={value}>{attackAttributeNames[value] ?? value}</option>)}
+            <select aria-label={t("weaponPicker.attackSystemAria")} value={attackAttribute} onChange={(event) => setAttackAttribute(event.target.value)}>
+              <option value="ALL">{t("weaponPicker.allAttackSystems")}</option>
+              {insectAttackAttributes.map((value) => <option key={value} value={value}>{attackAttributeName(value)}</option>)}
             </select>
-            <select aria-label="獵蟲加成" value={bonusKind} onChange={(event) => setBonusKind(event.target.value)}>
-              <option value="ALL">全部獵蟲加成</option>
-              {Object.keys(bonusKindNames).filter((value) => insectBonusKinds.includes(value)).map((value) => <option key={value} value={value}>{bonusKindNames[value]}</option>)}
+            <select aria-label={t("weaponPicker.bonusAria")} value={bonusKind} onChange={(event) => setBonusKind(event.target.value)}>
+              <option value="ALL">{t("weaponPicker.allBonuses")}</option>
+              {Object.keys(bonusKindNames).filter((value) => insectBonusKinds.includes(value)).map((value) => <option key={value} value={value}>{bonusKindName(value)}</option>)}
             </select>
           </>
         )}
       </div>
 
-      <div className="result-count">共 {results.length} 把武器</div>
+      <div className="result-count">{t("weaponPicker.count", { count: results.length })}</div>
 
       <div className="pick-grid weapon-picker-grid">
         {results.map((weapon) => {
@@ -162,8 +173,8 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
                       <img src={elementIcon(weapon.element)} alt={elementInfo.name} />
                     </span>
                   )}
-                  {weapon.customizationSpec?.styleSelectable && <span className="chip muted">可選風格</span>}
-                  {weapon.insectGlaiveSpec && <span className="chip muted">{bonusKindNames[weapon.insectGlaiveSpec.bonusKind] ?? weapon.insectGlaiveSpec.bonusKind}</span>}
+                  {weapon.customizationSpec?.styleSelectable && <span className="chip muted">{t("weaponPicker.styleSelectable")}</span>}
+                  {weapon.insectGlaiveSpec && <span className="chip muted">{bonusKindName(weapon.insectGlaiveSpec.bonusKind)}</span>}
                   {highestGrade.skills.map(([id, level]) => (
                     <span className="chip" key={id}>
                       {skillName(id)} Lv{level}
@@ -175,7 +186,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
           );
         })}
       </div>
-      {results.length === 0 && <div className="empty-hint">沒有符合條件的武器，試著放寬篩選。</div>}
+      {results.length === 0 && <div className="empty-hint">{t("weaponPicker.empty")}</div>}
     </Modal>
   );
 }

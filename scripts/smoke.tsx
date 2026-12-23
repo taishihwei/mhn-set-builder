@@ -13,6 +13,9 @@ import AboutView from "../src/components/AboutView";
 import SavedDrawer from "../src/components/SavedDrawer";
 import StatsPanel from "../src/components/StatsPanel";
 import { computeStats } from "../src/lib/game";
+import Header from "../src/components/Header";
+import { I18nProvider, translate } from "../src/lib/i18n";
+import { applyLocale, type LocaleOverlay } from "../src/lib/localeData";
 import type { Build, GameData } from "../src/types";
 
 const data = JSON.parse(fs.readFileSync("public/data/game.json", "utf8")) as GameData;
@@ -79,6 +82,56 @@ const assert = (condition: boolean, label: string) => {
   if (!condition) failed = true;
 };
 assert(html0Includes(views.manual, "手動配裝"), "manual build rendered");
+
+// English locale: overlay data + dictionary through the provider.
+const overlay = JSON.parse(
+  fs.readFileSync("public/data/locale-en.json", "utf8"),
+) as LocaleOverlay;
+const enData = applyLocale(data, overlay);
+const enI18n = {
+  locale: "en" as const,
+  t: (key: Parameters<typeof translate>[1], vars?: Record<string, string | number>) =>
+    translate("en", key, vars),
+  setLocale: noop,
+};
+const enViews: Record<string, string> = {
+  header: renderToString(
+    <I18nProvider value={enI18n}>
+      <Header view="builder" onChange={noop} />
+    </I18nProvider>,
+  ),
+  builder: renderToString(
+    <I18nProvider value={enI18n}>
+      <Builder data={enData} build={build} onChange={noop} notify={noop} />
+    </I18nProvider>,
+  ),
+  monsters: renderToString(
+    <I18nProvider value={enI18n}>
+      <MonsterGuide data={enData} />
+    </I18nProvider>,
+  ),
+  driftstones: renderToString(
+    <I18nProvider value={enI18n}>
+      <DriftGuide data={enData} />
+    </I18nProvider>,
+  ),
+  about: renderToString(
+    <I18nProvider value={enI18n}>
+      <AboutView data={enData} counts={enData.meta.counts} />
+    </I18nProvider>,
+  ),
+};
+for (const [name, html] of Object.entries(enViews)) {
+  const ok = html.length > 200;
+  if (!ok) failed = true;
+  console.log(`${ok ? "ok" : "FAIL"} en-${name}: ${html.length} chars`);
+}
+assert(html0Includes(enViews.header, "Driftstones"), "en nav rendered");
+assert(html0Includes(enViews.header, "English"), "en language switcher rendered");
+assert(html0Includes(enViews.builder, "Skill Search"), "en builder rendered");
+assert(html0Includes(enViews.monsters, "Great Jagras"), "en monster names rendered");
+assert(html0Includes(enViews.driftstones, "Expected-value calculator"), "en drift guide rendered");
+assert(html0Includes(enViews.driftstones, "Fighting Spirit Driftgem"), "en pure stone rendered");
 assert(html0Includes(views.driftstones, "期望值計算"), "drift guide rendered");
 assert(html0Includes(views.driftstones, "漂流純石【鬥氣活性】"), "drift guide shows pure stone");
 assert(stats.skills.some((skill) => skill.skill.id === "CRITICAL_EYE"), "drift skill counted");
