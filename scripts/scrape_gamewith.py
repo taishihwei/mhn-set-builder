@@ -10,6 +10,11 @@ build_data.py merges the cache with the official data. Entries marked
 
 Run this after scrape.py/scrape_sp.py whenever official data is updated,
 so event gear stays in sync (see docs/data-update.md).
+
+Each cache file also records "nameJa", the item's Japanese name from the
+page title, for the Japanese name overlay (scripts/build_locale.py).
+`--names-only` prints id -> nameJa for every manifest entry with a
+GameWith URL (including manual entries, whose stats are not fetched).
 """
 import html
 import json
@@ -30,6 +35,19 @@ def fetch(url):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.read().decode("utf-8", "ignore")
+
+
+def parse_name(page):
+    """Japanese item name from the page title.
+
+    Titles look like 【モンハンナウ】福運の竜槌のスキルと入手方法・強化素材【モンハンNow】.
+    """
+    m = re.search(r"<title>(.*?)</title>", page, re.S)
+    if not m:
+        return ""
+    title = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+    m = re.search(r"】(.+?)のスキルと入手方法", title)
+    return m.group(1).strip() if m else ""
 
 
 def page_text(page):
@@ -155,6 +173,23 @@ def main():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     CACHE.mkdir(parents=True, exist_ok=True)
     entries = manifest.get("weapons", []) + manifest.get("armor", [])
+    if "--names-only" in sys.argv:
+        todo = [e for e in entries if e.get("gamewith") and not e.get("pending")]
+        names = {}
+        for i, entry in enumerate(todo):
+            if i:
+                time.sleep(DELAY)
+            try:
+                try:
+                    page = fetch(entry["gamewith"])
+                except Exception:
+                    time.sleep(10)
+                    page = fetch(entry["gamewith"])
+                names[entry["id"]] = parse_name(page)
+            except Exception as exc:
+                print(f"  ! {entry['id']}: {exc}", file=sys.stderr)
+        print(json.dumps(names, ensure_ascii=False, indent=1))
+        return 0
     todo = [e for e in entries if e.get("gamewith") and not e.get("pending") and not e.get("manual")]
     if "--only-missing" in sys.argv:
         todo = [e for e in todo if not (CACHE / f"{e['id']}.json").exists()]
@@ -172,6 +207,7 @@ def main():
             if "一時的にご利用いただけません" in page:
                 raise ValueError("GameWith temporarily unavailable")
             data = parse_weapon(page) if "type" in entry else parse_armor(page)
+            data["nameJa"] = parse_name(page)
             data["id"] = entry["id"]
             data["source"] = entry["gamewith"]
             (CACHE / f"{entry['id']}.json").write_text(

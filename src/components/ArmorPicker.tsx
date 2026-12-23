@@ -33,7 +33,7 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
         }),
       ),
     );
-    return [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1], locale === "en" ? "en" : "zh-Hant"));
+    return [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1], locale === "en" ? "en" : locale === "ja" ? "ja" : "zh-Hant"));
   }, [data.skills, locale, pool]);
 
   const topGrade = (piece: ArmorPiece) => piece.grades[piece.grades.length - 1];

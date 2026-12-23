@@ -12,8 +12,18 @@ export default function AboutView({ data, counts }: Props) {
   const updated = data.meta.generatedAt
     ? t("about.date", { year, month: Number(month), day: Number(day) })
     : "—";
-  const sourceUrl = locale === "en" ? "https://monsterhunternow.com" : "https://monsterhunternow.com/zh";
-  const sourceLabel = locale === "en" ? "monsterhunternow.com" : "monsterhunternow.com/zh";
+  const sourceUrl =
+    locale === "en"
+      ? "https://monsterhunternow.com"
+      : locale === "ja"
+        ? "https://monsterhunternow.com/ja"
+        : "https://monsterhunternow.com/zh";
+  const sourceLabel =
+    locale === "en"
+      ? "monsterhunternow.com"
+      : locale === "ja"
+        ? "monsterhunternow.com/ja"
+        : "monsterhunternow.com/zh";
   return (
     <div>
       <div className="page-intro">

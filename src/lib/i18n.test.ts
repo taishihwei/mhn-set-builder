@@ -9,10 +9,14 @@ const gameData = JSON.parse(fs.readFileSync("public/data/game.json", "utf8")) as
 const overlay = JSON.parse(
   fs.readFileSync("public/data/locale-en.json", "utf8"),
 ) as LocaleOverlay;
+const overlayJa = JSON.parse(
+  fs.readFileSync("public/data/locale-ja.json", "utf8"),
+) as LocaleOverlay;
 
 describe("i18n dictionary", () => {
-  it("en dictionary has exactly the zh keys", () => {
+  it("en and ja dictionaries have exactly the zh keys", () => {
     expect(Object.keys(DICTIONARIES.en).sort()).toEqual(Object.keys(DICTIONARIES.zh).sort());
+    expect(Object.keys(DICTIONARIES.ja).sort()).toEqual(Object.keys(DICTIONARIES.zh).sort());
   });
 
   it("no dictionary value is empty", () => {
@@ -21,16 +25,18 @@ describe("i18n dictionary", () => {
     }
   });
 
-  it("placeholders match between zh and en", () => {
+  it("placeholders match between zh, en and ja", () => {
     const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
     for (const key of Object.keys(DICTIONARIES.zh) as (keyof typeof DICTIONARIES.zh)[]) {
       expect(placeholders(DICTIONARIES.en[key]), key).toEqual(placeholders(DICTIONARIES.zh[key]));
+      expect(placeholders(DICTIONARIES.ja[key]), key).toEqual(placeholders(DICTIONARIES.zh[key]));
     }
   });
 
   it("translate interpolates variables", () => {
     expect(translate("zh", "weaponPicker.count", { count: 826 })).toBe("共 826 把武器");
     expect(translate("en", "weaponPicker.count", { count: 826 })).toBe("826 weapons");
+    expect(translate("ja", "weaponPicker.count", { count: 826 })).toBe("武器 826 本");
   });
 });
 
@@ -38,18 +44,20 @@ describe("detectLocale", () => {
   it("?lang= wins over storage and browser language", () => {
     expect(detectLocale("?lang=en", "zh", "zh-TW")).toBe("en");
     expect(detectLocale("?lang=zh", "en", "en-US")).toBe("zh");
+    expect(detectLocale("?lang=ja", "en", "en-US")).toBe("ja");
   });
 
   it("stored choice wins over browser language", () => {
     expect(detectLocale("", "en", "zh-TW")).toBe("en");
     expect(detectLocale("", "zh", "en-US")).toBe("zh");
+    expect(detectLocale("", "ja", "en-US")).toBe("ja");
   });
 
   it("falls back to browser language, defaulting to zh", () => {
     expect(detectLocale("", null, "en-GB")).toBe("en");
     expect(detectLocale("", null, "zh-TW")).toBe("zh");
-    expect(detectLocale("", null, "ja-JP")).toBe("zh");
-    expect(detectLocale("?lang=ja", null, undefined)).toBe("zh");
+    expect(detectLocale("", null, "ja-JP")).toBe("ja");
+    expect(detectLocale("?lang=ko", null, undefined)).toBe("zh");
   });
 });
 
@@ -134,5 +142,68 @@ describe("applyLocale", () => {
     expect(jagras?.species).toBe("Fanged Wyvern");
     expect(jagras?.items[0].name).toBe("Great Jagras Scale");
     expect(jagras?.description).not.toMatch(/[一-鿿]/);
+  });
+});
+
+describe("Japanese name overlay coverage", () => {
+  const coverage = (items: { id: string }[], table: Record<string, unknown>) =>
+    items.filter((item) => item.id in table).length;
+
+  it("covers every weapon, armor piece, skill, monster and driftstone", () => {
+    // Event gear Japanese names are all verified (GameWith / official
+    // Japanese news / wiki-db), so unlike English nothing falls back.
+    expect(coverage(gameData.weapons, overlayJa.weapons)).toBe(gameData.weapons.length);
+    expect(coverage(gameData.armor, overlayJa.armor)).toBe(gameData.armor.length);
+    expect(coverage(gameData.skills, overlayJa.skills)).toBe(gameData.skills.length);
+    expect(coverage(gameData.monsters, overlayJa.monsters)).toBe(gameData.monsters.length);
+    expect(coverage(gameData.driftstones, overlayJa.driftstones)).toBe(gameData.driftstones.length);
+  });
+
+  it("contains Japanese text and no Traditional-Chinese-only characters", () => {
+    // Kanji overlap makes a blanket CJK check meaningless for ja, so
+    // assert kana is present and characters that only occur in the zh
+    // text （鬥/會/屬/裝/獵/擊） never appear.
+    const text = JSON.stringify(overlayJa);
+    expect(text).toMatch(/[぀-ヿ]/);
+    expect(text).not.toMatch(/[鬥會屬裝獵擊]/);
+  });
+
+  it("every weapon style has an official Japanese name", () => {
+    for (const styles of Object.values(WEAPON_STYLES)) {
+      for (const style of styles) {
+        expect(style.nameJa.length).toBeGreaterThan(0);
+        expect(overlayJa.styles?.[style.id]).toBe(style.nameJa);
+      }
+    }
+    expect(styleName("LONG_SWORD", "spirit-reckoning", "ja")).toBe("気刃無双斬り");
+    expect(styleName("INSECT_GLAIVE", "kinsect-slash", "ja")).toBe("操虫斬り");
+  });
+
+  it("applyLocale translates names, keeps stats and zh aliases", () => {
+    const ja = applyLocale(gameData, overlayJa);
+    ja.weapons.forEach((weapon, index) => {
+      expect(weapon.grades.map((g) => g.levels)).toEqual(
+        gameData.weapons[index].grades.map((g) => g.levels),
+      );
+      expect(weapon.seriesOrder).toBe(gameData.weapons[index].seriesOrder);
+    });
+    const skill = ja.skills.find((entry) => entry.id === "FIGHTING_SPIRIT");
+    expect(skill?.name).toBe("闘気活性");
+    expect(skill?.aliases).toBe("鬥氣活性");
+    const carnival = ja.weapons.find((entry) => entry.id === "EVENT_CARNIVAL2026_GREAT_SWORD");
+    expect(carnival?.name).toBe("カーニバル2026ブレイド");
+    expect(carnival?.seriesName).toBe("イベント：カーニバル2026");
+    const guardian = ja.armor.find((entry) => entry.id === "EVENT_GUARDIAN_HEAD");
+    expect(guardian?.name).toBe("ガーディアンヘルム");
+    const jagras = ja.monsters.find((monster) => monster.id === "greatjagras");
+    expect(jagras?.name).toBe("ドスジャグラス");
+    expect(jagras?.species).toBe("牙竜種");
+    expect(jagras?.items[0].name).toBe("賊竜の鱗");
+    expect(ja.weaponTypes.find((t) => t.id === "GREAT_SWORD")).toMatchObject({
+      name: "大剣",
+      sp: "真・溜め斬り",
+    });
+    expect(ja.armorParts.map((part) => part.name)).toEqual(["頭", "胴", "腕", "腰", "脚"]);
+    expect(ja.terms?.["BONUS_PIERCE_TYPE_1"]).toBe("追撃頻度UP");
   });
 });

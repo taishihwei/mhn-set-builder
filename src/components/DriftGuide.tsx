@@ -75,7 +75,7 @@ export default function DriftGuide({ data }: Props) {
       data.driftstones
         .map((stone) => ({ stone, probability: targetProbability(stone, targetIds) }))
         .filter((row) => row.probability > 0)
-        .sort((a, b) => b.probability - a.probability || a.stone.name.localeCompare(b.stone.name, locale === "en" ? "en" : "zh-Hant")),
+        .sort((a, b) => b.probability - a.probability || a.stone.name.localeCompare(b.stone.name, locale === "en" ? "en" : locale === "ja" ? "ja" : "zh-Hant")),
     [data.driftstones, locale, targetIds],
   );
 

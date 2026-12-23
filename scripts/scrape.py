@@ -15,8 +15,9 @@ Usage:
 
 Locales: zh is the default and keeps the historical scripts/raw/ layout;
 other locales are isolated under scripts/raw/<locale>/ so caches never mix.
-The English guide lives at the site root (no path prefix); zh/ja/ko use a
-/<locale> prefix (ja/ko prefixes are assumed, not yet verified).
+The English guide lives at the site root (no path prefix); zh/ja use a
+/<locale> prefix (ja verified 2026-12-23: same structure and ids as zh;
+ko prefix is assumed, not yet verified).
 """
 import html
 import json
@@ -32,6 +33,7 @@ LOCALE_PREFIX = {"zh": "/zh", "en": "", "ja": "/ja", "ko": "/ko"}
 DETAIL_LABELS = {
     "zh": {"species": "種族", "size": "魔物尺寸", "parts": "可破壞部位", "tips": "有用的資訊"},
     "en": {"species": "Species", "size": "Monster Size", "parts": "Breakable Parts", "tips": "Useful Information"},
+    "ja": {"species": "種族", "size": "モンスターサイズ", "parts": "破壊可能な部位", "tips": "役に立つ情報"},
 }
 
 BASE = "https://monsterhunternow.com/zh"

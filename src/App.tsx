@@ -74,7 +74,7 @@ export default function App() {
         if (cancelled) return;
         setOverlay(null);
         setLocaleState("zh");
-        notify(translate("zh", "app.localeLoadFailed"));
+        notify(translate("zh", locale === "ja" ? "app.localeLoadFailedJa" : "app.localeLoadFailed"));
       });
     return () => {
       cancelled = true;
@@ -96,11 +96,14 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = locale === "en" ? "en" : "zh-Hant";
+    document.documentElement.lang =
+      locale === "en" ? "en" : locale === "ja" ? "ja" : "zh-Hant";
     document.title =
       locale === "en"
         ? "MHN Set Builder | Monster Hunter Now Equipment Calculator"
-        : "MHN 配裝模擬器｜Monster Hunter Now 裝備組合計算";
+        : locale === "ja"
+          ? "MHN 装備シミュレーター｜Monster Hunter Now 装備構成計算"
+          : "MHN 配裝模擬器｜Monster Hunter Now 裝備組合計算";
   }, [locale]);
 
   // Keep the URL in sync so a build can be shared simply by copying the link.
@@ -123,7 +126,10 @@ export default function App() {
   }, [locale, notify]);
 
   const data = useMemo(
-    () => (baseData && overlay && locale !== "zh" ? applyLocale(baseData, overlay) : baseData),
+    () =>
+      baseData && overlay && overlay.locale === locale
+        ? applyLocale(baseData, overlay)
+        : baseData,
     [baseData, overlay, locale],
   );
   const counts = useMemo(() => data?.meta.counts, [data]);

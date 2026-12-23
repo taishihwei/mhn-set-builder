@@ -15,9 +15,12 @@ reusing build_data.py's builders so name logic (grade names, renumbering)
 is identical to the zh build. Event gear is not on the official guide
 site; for English its names below were verified against official
 monsterhunternow.com news posts / official social posts (checked
-2026-12-23). Items without a verified official English name are left out
-on purpose so the UI falls back to the zh name instead of showing an
-invented translation. See docs/data-update.md.
+2026-12-23), and for Japanese against GameWith per-item pages
+(scripts/scrape_gamewith.py --names-only), official Japanese news/social
+posts, and the wiki-db armor list (checked 2026-12-23). Items without a
+verified name in that locale are left out on purpose so the UI falls
+back to the zh name instead of showing an invented translation.
+See docs/data-update.md.
 """
 
 import argparse
@@ -177,6 +180,186 @@ STYLE_NAMES_EN = {
     "sliding-reload": "Sliding Reload",
 }
 
+# Event/Hope gear Japanese names verified 2026-12-23:
+# - Items with a GameWith per-item page: page title via
+#   `python3 scripts/scrape_gamewith.py --names-only` (48 items, incl.
+#   Hope weapons). Two GameWith title typos corrected against wiki-db /
+#   altema: 福祥の竜篭手 (not 福拝）, スイミング浮き輪 (not スイミング浮き）.
+# - ツインリース / ラッピングアロー / スノウツール: official Japanese
+#   winter-festival news (monsterhunternow.com/ja/news/holidays2026-2027).
+# - トロピカルキャノン: official summer-festival 2026 announcement.
+# - Carnival 2026 weapons x14: official Carnival Osaka 2026 poster labels
+#   (カーニバル2026 + ソード/ダガー/ブレイド/ショテル/ハンマー/ホルン/ランス/
+#   ガンランス/アックス/アームズ/ロッド/アロー/キャノン/ライフル).
+# - Carnival 2026 armor x5, Guardian armor x5, スケアクロウレッグ:
+#   wiki-db armor list (mhnow.wiki-db.com/armors/).
+EVENT_NAMES_JA = {
+    "EVENT_LUCKY_DRAGON_HAMMER": "福運の竜槌",
+    "EVENT_LUCKY_DRAGON_FAN": "招福の竜扇",
+    "EVENT_CARNIVAL2024_SWORD": "カーニバル2024ソード",
+    "EVENT_CARNIVAL2024_DAGGER": "カーニバル2024ダガー",
+    "EVENT_CARNIVAL2024_BLADE": "カーニバル2024ブレイド",
+    "EVENT_CARNIVAL2024_SHOTEL": "カーニバル2024ショテル",
+    "EVENT_CARNIVAL2024_HAMMER": "カーニバル2024ハンマー",
+    "EVENT_CARNIVAL2024_LANCE": "カーニバル2024ランス",
+    "EVENT_CARNIVAL2024_GUNLANCE": "カーニバル2024ガンランス",
+    "EVENT_CARNIVAL2024_CHARGE_BLADE": "カーニバル2024アームズ",
+    "EVENT_CARNIVAL2024_ARROW": "カーニバル2024アロー",
+    "EVENT_CARNIVAL2024_RIFLE": "カーニバル2024ライフル",
+    "EVENT_CARNIVAL2024_CANNON": "カーニバル2024キャノン",
+    "EVENT_DESPAIR_VALNAROS": "禍鎌ヴァルナロス",
+    "EVENT_LUCKY_LIGHT_BOWGUN": "福来の軽弩",
+    "EVENT_BALLOON_BLADE": "バルーントイブレイド",
+    "EVENT_EGG_ARMS": "エッグトイアームズ",
+    "EVENT_SUMMER_CANNON": "夏宴の大砲",
+    "EVENT_SKULL_WHISTLE": "スカルホイッスル",
+    "EVENT_TWIN_WREATHES": "ツインリース",
+    "EVENT_WRAPPING_BOW": "ラッピングアロー",
+    "EVENT_ROSE_ASSAULT": "ローズアサルト",
+    "EVENT_TROPICAL_CANNON": "トロピカルキャノン",
+    "HOPE_SWORD_SHIELD": "エスペラソード",
+    "HOPE_DUAL_BLADES": "エスペラダガー",
+    "HOPE_GREAT_SWORD": "エスペラブレイド",
+    "HOPE_LONG_SWORD": "エスペラエッジ",
+    "HOPE_HAMMER": "エスペラハンマー",
+    "HOPE_HUNTING_HORN": "ホープホルン",
+    "HOPE_LANCE": "エスペラランス",
+    "HOPE_GUNLANCE": "エスペラガンランス",
+    "HOPE_SWITCH_AXE": "エスペラアックス",
+    "HOPE_CHARGE_BLADE": "ホープアームズ",
+    "HOPE_INSECT_GLAIVE": "ホープロッド",
+    "HOPE_LIGHT_BOWGUN": "エスペラバレット",
+    "HOPE_HEAVY_BOWGUN": "エスペラキャノン",
+    "HOPE_BOW": "エスペラボウ",
+    "EVENT_SNOW_SHOVEL": "スノウツール",
+    "EVENT_CARNIVAL2026_SWORD_SHIELD": "カーニバル2026ソード",
+    "EVENT_CARNIVAL2026_DUAL_BLADES": "カーニバル2026ダガー",
+    "EVENT_CARNIVAL2026_GREAT_SWORD": "カーニバル2026ブレイド",
+    "EVENT_CARNIVAL2026_LONG_SWORD": "カーニバル2026ショテル",
+    "EVENT_CARNIVAL2026_HAMMER": "カーニバル2026ハンマー",
+    "EVENT_CARNIVAL2026_HUNTING_HORN": "カーニバル2026ホルン",
+    "EVENT_CARNIVAL2026_LANCE": "カーニバル2026ランス",
+    "EVENT_CARNIVAL2026_GUNLANCE": "カーニバル2026ガンランス",
+    "EVENT_CARNIVAL2026_SWITCH_AXE": "カーニバル2026アックス",
+    "EVENT_CARNIVAL2026_CHARGE_BLADE": "カーニバル2026アームズ",
+    "EVENT_CARNIVAL2026_INSECT_GLAIVE": "カーニバル2026ロッド",
+    "EVENT_CARNIVAL2026_BOW": "カーニバル2026アロー",
+    "EVENT_CARNIVAL2026_HEAVY_BOWGUN": "カーニバル2026キャノン",
+    "EVENT_CARNIVAL2026_LIGHT_BOWGUN": "カーニバル2026ライフル",
+    "EVENT_JACK_O_HEAD": "ジャックオーヘッド",
+    "EVENT_HAPPY_NEW_YEAR_GLASSES_2024": "あけおめがね2024",
+    "EVENT_DRAGON_DANCE_MASK": "竜舞の面",
+    "EVENT_CARNIVAL2024_HEAD": "カーニバル2024ヘルム",
+    "EVENT_CARNIVAL2024_CHEST": "カーニバル2024メイル",
+    "EVENT_CARNIVAL2024_ARMS": "カーニバル2024アーム",
+    "EVENT_CARNIVAL2024_TORSO": "カーニバル2024コイル",
+    "EVENT_CARNIVAL2024_LEGS": "カーニバル2024グリーヴ",
+    "EVENT_GHOST_BALLOON": "ゴーストバルーン",
+    "EVENT_TOY_RABBIT_HEAD": "トイラビットヘッド",
+    "EVENT_SWIMMING_HEAD": "スイミングゴーグル",
+    "EVENT_SWIMMING_TORSO": "スイミング浮き輪",
+    "EVENT_SWIMMING_LEGS": "スイミングフィン",
+    "EVENT_FUXIANG_DRAGON_ARMS": "福祥の竜篭手",
+    "EVENT_SCARECROW_LEGS": "スケアクロウレッグ",
+    "EVENT_GUARDIAN_HEAD": "ガーディアンヘルム",
+    "EVENT_GUARDIAN_CHEST": "ガーディアンメイル",
+    "EVENT_GUARDIAN_ARMS": "ガーディアンアーム",
+    "EVENT_GUARDIAN_TORSO": "ガーディアンコイル",
+    "EVENT_GUARDIAN_LEGS": "ガーディアングリーヴ",
+    "EVENT_CARNIVAL2026_HEAD": "カーニバル2026ヘルム",
+    "EVENT_CARNIVAL2026_CHEST": "カーニバル2026メイル",
+    "EVENT_CARNIVAL2026_ARMS": "カーニバル2026アーム",
+    "EVENT_CARNIVAL2026_TORSO": "カーニバル2026コイル",
+    "EVENT_CARNIVAL2026_LEGS": "カーニバル2026グリーヴ",
+}
+
+# Event-exclusive skill Japanese names, from the JP skill names in
+# scripts/event_gear.json skillMap (all 9). Descriptions fall back to zh.
+EVENT_SKILL_NAMES_JA = {
+    "EVENT_HAPPY_NEW_YEAR_2024": "ハッピーニューイヤー【2024】",
+    "EVENT_HOT_SUMMER_2025": "ホットサマー【2025】",
+    "PARTBREAKER_HALLOWEEN": "破壊王【ハロウィン】",
+    "PARTBREAKER_KYOCHI": "破壊王・境地",
+    "SOLIDARITY_WINTER": "団結力【ゆく年狩る年冬祭り】",
+    "BALLOON_CHARGE": "バルーンチャージ",
+    "EGG_BOOST": "エッグブースト",
+    "ACCEL_SWIMMING": "アクセルスイミング【2025】",
+    "AWAKENING_STRIKE": "目覚めの一撃",
+}
+
+# Descriptive Japanese series labels for event series (not official
+# names, except ガーディアンシリーズ which is the official set name).
+EVENT_SERIES_NAMES_JA = {
+    "EVENT_HALLOWEEN_2023": "イベント：ハロウィン2023",
+    "EVENT_WINTER_2023": "イベント：冬祭り2023〜2024",
+    "EVENT_LUNAR_NEW_YEAR_2024": "イベント：旧正月2024",
+    "EVENT_CARNIVAL_2024": "イベント：カーニバル2024",
+    "EVENT_HALLOWEEN_2024": "イベント：ハロウィン2024",
+    "EVENT_LUNAR_NEW_YEAR_2025": "イベント：旧正月2025",
+    "EVENT_EASTER_2025": "イベント：スプリングフェスティバル2025",
+    "EVENT_SUMMER_2025": "イベント：サマーハント2025",
+    "EVENT_HALLOWEEN_2025": "イベント：ハロウィン2025",
+    "EVENT_WINTER_2025": "イベント：ゆく年狩る年冬祭り2025〜2026",
+    "EVENT_LUNAR_NEW_YEAR_2026": "イベント：旧正月2026",
+    "EVENT_SPRING_2026": "イベント：スプリングフェスティバル2026",
+    "EVENT_SUMMER_2026": "イベント：狩人たちの夏祭り2026",
+    "EVENT_HALLOWEEN_2026": "イベント：ハロウィン2026",
+    "EVENT_WINTER_2026": "イベント：ゆく年狩る年冬祭り2026〜2027",
+    "EVENT_3RD_ANNIVERSARY": "ガーディアンシリーズ",
+    "EVENT_CARNIVAL_2026": "イベント：カーニバル2026",
+    "HOPE": "ホープシリーズ",
+    # Official bone series has no SERIES_NAME translation; descriptive.
+    "SERIES_BONEWEAPON": "骨武器シリーズ",
+    "SERIES_BONEWEAPONHUNTINGHORN": "骨武器シリーズ",
+    "SERIES_BONEWEAPONGUNLANCE": "骨武器シリーズ",
+    "SERIES_BONEWEAPONSWITCHAXE": "骨武器シリーズ",
+    "SERIES_BONEWEAPONBONEINSECTGLAIVE": "骨武器シリーズ",
+    "SERIES_BONEWEAPONHEAVYBOWGUN": "骨武器シリーズ",
+}
+
+# Weapon style names from the official help center Japanese weapon
+# section (niantic.helpshift.com/hc/ja/.../section/503-weapon style
+# pages, style 1 names) cross-checked with etims.info style list for
+# style 2 names (checked 2026-12-23). Keyed by src/lib/styles.ts ids.
+STYLE_NAMES_JA = {
+    "surge-slash": "流斬り",
+    "rage-slash": "激昂斬",
+    "drill-slash": "穿ち斬り",
+    "perfect-rush": "ジャストラッシュ",
+    "feral-demon-mode": "鬼人化【獣】",
+    "spiral-slash": "螺旋斬",
+    "sacred-sheathe": "威合",
+    "spirit-reckoning": "気刃無双斬り",
+    "water-strike": "水面打ち",
+    "meteor-crater": "インパクトクレーター",
+    "agile-melody": "敏捷の旋律",
+    "echo-attack": "響打",
+    "shield-tackle": "シールドタックル",
+    "precise-guard": "ジャストガード",
+    "blast-dash": "ブラストダッシュ",
+    "guard-reload": "ガードリロード",
+    "soaring-wyvern-blade": "飛翔竜剣",
+    "elemental-counter": "属性充填カウンター",
+    "sword-boost": "剣強化",
+    "axe-boost": "斧強化",
+    "kinsect-slash": "操虫斬り",
+    "kinsect-awakening": "覚蟲撃",
+    "dodgebolt": "身躱し矢斬り",
+    "power-volley": "剛連射",
+    "crouching-shot": "しゃがみ撃ち",
+    "stepping-shot": "ステップショット",
+    "sliding-reload": "スライディングリロード",
+}
+
+# Per-locale event/style name tables: (event names, event skill names,
+# series labels, style names, bone-series descriptive label).
+LOCALE_TABLES = {
+    "en": (EVENT_NAMES_EN, EVENT_SKILL_NAMES_EN, EVENT_SERIES_NAMES_EN,
+           STYLE_NAMES_EN, "Bone Series"),
+    "ja": (EVENT_NAMES_JA, EVENT_SKILL_NAMES_JA, EVENT_SERIES_NAMES_JA,
+           STYLE_NAMES_JA, "骨武器シリーズ"),
+}
+
 # Extra official guideTranslations keys the UI shows (kinsect spec terms).
 TERM_PREFIXES = ("ATTACK_TYPE_", "BONUS_", "PARAMETER_TYPE_", "ATTACK_ATTRIBUTE_")
 
@@ -299,19 +482,22 @@ def main():
         if key.startswith(TERM_PREFIXES):
             overlay["terms"][key] = value
 
-    if locale == "en":
-        overlay["styles"] = dict(STYLE_NAMES_EN)
-        for item_id, name in EVENT_NAMES_EN.items():
+    if locale in LOCALE_TABLES:
+        event_names, event_skills, series_names, style_names, bone_label = (
+            LOCALE_TABLES[locale]
+        )
+        overlay["styles"] = dict(style_names)
+        for item_id, name in event_names.items():
             target = overlay["weapons"] if item_id.startswith(("EVENT_", "HOPE_")) and item_id in _event_weapon_ids() else overlay["armor"]
             target[item_id] = {"name": name}
-        for skill_id, name in EVENT_SKILL_NAMES_EN.items():
+        for skill_id, name in event_skills.items():
             overlay["skills"][skill_id] = {"name": name, "levels": {}}
         # Series names for event gear + bone series descriptive labels.
-        overlay["seriesNames"] = dict(EVENT_SERIES_NAMES_EN)
+        overlay["seriesNames"] = dict(series_names)
         # build_weapons falls back to the zh bone-series label; replace it.
         for entry in overlay["weapons"].values():
             if entry.get("seriesName") in build_data.BONE_SERIES.values():
-                entry["seriesName"] = "Bone Series"
+                entry["seriesName"] = bone_label
 
     out_path = os.path.join(ROOT, "public", "data", f"locale-{locale}.json")
     with open(out_path, "w", encoding="utf-8") as f:

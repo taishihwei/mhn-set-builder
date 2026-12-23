@@ -88,7 +88,10 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
         (weapon.aliases ?? "").toLowerCase().includes(needle) ||
         weapon.grades.some((grade) => grade.name.toLowerCase().includes(needle)) ||
         stylesForType(weapon.type).some(
-          (style) => style.name.includes(needle) || style.nameEn.toLowerCase().includes(needle),
+          (style) =>
+            style.name.includes(needle) ||
+            style.nameEn.toLowerCase().includes(needle) ||
+            style.nameJa.includes(needle),
         )
       );
     }).sort(compareReleaseOrder);

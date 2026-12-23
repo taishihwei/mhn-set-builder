@@ -28,7 +28,7 @@ export default function SavedDrawer({ data, builds, onClose, onLoad, onDelete }:
                   {entry.target ? `・${t("saved.target", { name: data.monsters.find((m) => m.id === entry.target)?.name ?? "" })}` : ""}
                 </span>
                 <span style={{ display: "block" }}>
-                  {t("saved.updatedAt", { date: new Date(entry.updatedAt).toLocaleString(locale === "en" ? "en-US" : "zh-TW", { hour12: false }) })}
+                  {t("saved.updatedAt", { date: new Date(entry.updatedAt).toLocaleString(locale === "en" ? "en-US" : locale === "ja" ? "ja-JP" : "zh-TW", { hour12: false }) })}
                 </span>
               </div>
               <div className="saved-actions">
