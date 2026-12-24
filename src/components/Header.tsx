@@ -3,10 +3,10 @@ import { LOCALES, useI18n, type Locale, type MessageKey } from "../lib/i18n";
 
 const NAV: { id: View; labelKey: MessageKey }[] = [
   { id: "builder", labelKey: "nav.builder" },
+  { id: "community", labelKey: "nav.community" },
   { id: "monsters", labelKey: "nav.monsters" },
   { id: "skills", labelKey: "nav.skills" },
   { id: "driftstones", labelKey: "nav.driftstones" },
-  { id: "community", labelKey: "nav.community" },
   { id: "about", labelKey: "nav.about" },
 ];
 
