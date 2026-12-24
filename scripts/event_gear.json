@@ -175,6 +175,7 @@
   "鎖定": "LOCK_ON",
   "SP技能威力提升": "SPECIAL_BOOST",
   "絕對迴避【SP】": "AUTO_JUST_DODGE",
+  "絶対回避【SP】": "AUTO_JUST_DODGE",
   "SP計量表加速【完美迴避】": "PERFECT_EVADE_SP_CHARGE",
   "防禦強化": "GUARD_UP",
   "反彈": "GUARD_REFLECT",
@@ -3268,8 +3269,169 @@
    "series": "EVENT_WINTER_2026",
    "seriesName": "活動：冬日祭2026～2027",
    "event": "歲末狩獵年冬日祭2026～2027",
-   "pending": true,
-   "note": "第二期維持pending：官方/mhnowcalc/GameWith/ludens/巴哈均無數值；僅解包截圖G10-5攻1649/冰1231/會心0%/SP Lv3未官方確認，起始階與10-5正式名未知，2026-12-23上線後補"
+   "manual": true,
+   "styleSelectable": true,
+   "estimatedLevels": true,
+   "nameUnverified": true,
+   "note": "GameWith無逐件頁；G10-5 1649/冰1231/會心0%依mhnowcalc 2026-12-23冬日祭指南（遊戲內畫面確認），起始階G3與逐階依冷月之手斧曲線推估，技能解鎖階級未確認，10-5中文正式名未核實",
+   "manualData": {
+    "kind": "weapon",
+    "grades": [
+     {
+      "g": 3,
+      "attack": 214,
+      "critical": 0,
+      "elementAttack": 86,
+      "spLevel": 1,
+      "skills": [
+       [
+        "絶対回避【SP】",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 4,
+      "attack": 304,
+      "critical": 0,
+      "elementAttack": 138,
+      "spLevel": 1,
+      "skills": [
+       [
+        "絶対回避【SP】",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 5,
+      "attack": 426,
+      "critical": 0,
+      "elementAttack": 212,
+      "spLevel": 1,
+      "skills": [
+       [
+        "絶対回避【SP】",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 6,
+      "attack": 540,
+      "critical": 0,
+      "elementAttack": 290,
+      "spLevel": 2,
+      "skills": [
+       [
+        "絶対回避【SP】",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 7,
+      "attack": 683,
+      "critical": 0,
+      "elementAttack": 397,
+      "spLevel": 2,
+      "skills": [
+       [
+        "絶対回避【SP】",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 8,
+      "attack": 864,
+      "critical": 0,
+      "elementAttack": 539,
+      "spLevel": 3,
+      "skills": [
+       [
+        "絶対回避【SP】",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 9,
+      "attack": 1090,
+      "critical": 0,
+      "elementAttack": 732,
+      "spLevel": 3,
+      "skills": [
+       [
+        "絶対回避【SP】",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     },
+     {
+      "g": 10,
+      "attack": 1376,
+      "critical": 0,
+      "elementAttack": 990,
+      "spLevel": 3,
+      "skills": [
+       [
+        "絶対回避【SP】",
+        3
+       ],
+       [
+        "団結力【ゆく年狩る年冬祭り】",
+        1
+       ]
+      ]
+     }
+    ],
+    "top": {
+     "g": 10,
+     "attack": 1649,
+     "critical": 0,
+     "elementAttack": 1231,
+     "spLevel": 3,
+     "skills": [
+      [
+       "絶対回避【SP】",
+       3
+      ],
+      [
+       "団結力【ゆく年狩る年冬祭り】",
+       1
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "EVENT_CARNIVAL2026_SWORD_SHIELD",

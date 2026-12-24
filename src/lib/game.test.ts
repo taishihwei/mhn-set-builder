@@ -355,7 +355,7 @@ describe("bundled game data integrity", () => {
       (entry) => entry.id.startsWith("EVENT_") || entry.id.startsWith("HOPE_"),
     );
     const eventArmor = data.armor.filter((entry) => entry.id.startsWith("EVENT_"));
-    expect(eventWeapons).toHaveLength(51);
+    expect(eventWeapons).toHaveLength(52);
     expect(eventArmor).toHaveLength(25);
     // Every event weapon reaches G10 except none; armor may cap lower
     // (e.g. 新年快樂眼鏡2024 caps at G4).
