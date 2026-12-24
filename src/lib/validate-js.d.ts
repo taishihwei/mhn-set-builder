@@ -1,0 +1,30 @@
+/** The Pages Functions validation module is plain JS shared with the Worker. */
+declare module "*functions/_lib/validate.js" {
+  export const WEAPON_TYPES: string[];
+  export const LIMITS: Record<string, number>;
+  export function parseBuildCode(code: unknown): { weaponId: string; style: string | null } | null;
+  export function validatePublish(body: unknown): {
+    value: {
+      title: string;
+      author: string;
+      code: string;
+      weaponId: string;
+      weaponType: string;
+      style: string | null;
+      skills: { id: string; level: number }[];
+      searchText: string;
+    };
+    error?: string;
+  };
+  export function parseListQuery(searchParams: URLSearchParams): {
+    weaponType: string;
+    weaponId: string;
+    keyword: string;
+    sort: string;
+    limit: number;
+    offset: number;
+  };
+  export function likePattern(keyword: string): string;
+  export function shouldHide(reportCount: number): boolean;
+  export function isRateLimited(recentCount: number): boolean;
+}

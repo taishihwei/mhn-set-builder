@@ -9,9 +9,10 @@ interface Props {
   onClose: () => void;
   onLoad: (build: SavedBuild) => void;
   onDelete: (savedId: string) => void;
+  onPublish?: (build: SavedBuild) => void;
 }
 
-export default function SavedDrawer({ data, builds, onClose, onLoad, onDelete }: Props) {
+export default function SavedDrawer({ data, builds, onClose, onLoad, onDelete, onPublish }: Props) {
   const { locale, t } = useI18n();
   return (
     <Modal title={t("saved.title")} onClose={onClose}>
@@ -35,6 +36,11 @@ export default function SavedDrawer({ data, builds, onClose, onLoad, onDelete }:
                 <button className="btn btn-sm" onClick={() => onLoad(entry)}>
                   {t("saved.load")}
                 </button>
+                {onPublish && (
+                  <button className="btn btn-ghost btn-sm" onClick={() => onPublish(entry)}>
+                    {t("community.publish")}
+                  </button>
+                )}
                 <button className="btn btn-danger btn-sm" onClick={() => onDelete(entry.savedId)}>
                   {t("saved.delete")}
                 </button>

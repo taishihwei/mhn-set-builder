@@ -1,0 +1,12 @@
+# Cloudflare Pages configuration for mhnice.
+# Build settings (command/output/branch) stay in the Pages dashboard
+# (git integration); this file declares the runtime bindings used by
+# the community builds API in functions/. See docs/community-builds.md.
+name = "mhnice"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-22"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mhnice-community"
+database_id = "33e5be71-9df2-4062-80ac-e090532aac99"

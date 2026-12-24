@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ManualBuild from "./ManualBuild";
 import SkillSearch from "./SkillSearch";
 import type { Build, GameData } from "../types";
@@ -9,11 +9,18 @@ interface Props {
   build: Build;
   onChange: (build: Build) => void;
   notify: (message: string) => void;
+  /** Increment to force manual mode (e.g. applying a community build). */
+  focusManualKey?: number;
+  onPublished?: (id: string) => void;
 }
 
-export default function Builder({ data, build, onChange, notify }: Props) {
+export default function Builder({ data, build, onChange, notify, focusManualKey = 0, onPublished }: Props) {
   const { t } = useI18n();
   const [mode, setMode] = useState<"search" | "manual">("search");
+
+  useEffect(() => {
+    if (focusManualKey > 0) setMode("manual");
+  }, [focusManualKey]);
 
   const applyResult = (applied: Build) => {
     onChange(applied);
@@ -53,7 +60,9 @@ export default function Builder({ data, build, onChange, notify }: Props) {
       <div hidden={mode !== "search"}>
         <SkillSearch data={data} build={build} onApply={applyResult} onChange={onChange} />
       </div>
-      {mode === "manual" && <ManualBuild data={data} build={build} onChange={onChange} notify={notify} />}
+      {mode === "manual" && (
+        <ManualBuild data={data} build={build} onChange={onChange} notify={notify} onPublished={onPublished} />
+      )}
     </div>
   );
 }

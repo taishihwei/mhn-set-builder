@@ -3304,3 +3304,41 @@ select {
   min-width: 0;
   min-height: 44px;
 }
+
+/* Community builds (社群配裝) */
+.community-filters { display: grid; gap: 8px; margin-bottom: 14px; }
+.community-filter-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.community-filter-row select { min-height: 44px; flex: 1 1 160px; min-width: 0; }
+.community-count { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+.community-list { display: grid; gap: 14px; }
+.community-card { padding: 14px; }
+.community-card.highlight { outline: 2px solid var(--gold); }
+.community-card-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.community-card-head strong { font-size: 17px; overflow-wrap: anywhere; }
+.community-meta { color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
+.community-weapon { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.community-weapon img { width: 48px; height: 48px; object-fit: contain; }
+.community-weapon div { display: grid; min-width: 0; }
+.community-weapon span { color: var(--muted); font-size: 13px; }
+.community-armor { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.community-armor-item { display: grid; justify-items: center; gap: 2px; text-align: center; font-size: 11px; min-width: 0; }
+.community-armor-item img { width: 36px; height: 36px; object-fit: contain; }
+.community-armor-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.community-skills { margin-bottom: 12px; }
+.community-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.community-actions .btn { min-height: 44px; }
+.community-action-label { margin-left: 6px; }
+.community-load-more { display: block; margin: 16px auto 0; min-height: 44px; }
+.community-publish-form { display: grid; gap: 14px; }
+.community-publish-form label { display: grid; gap: 6px; font-size: 14px; }
+.community-publish-form .search-input { min-height: 44px; }
+.community-publish-form .btn { min-height: 44px; }
+.manual-head-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.muted-text { color: var(--muted); }
+
+@media (max-width: 720px) {
+  /* Six nav tabs: shrink so they fit one row on phones, scroll as fallback. */
+  .nav button { padding: 9px 5px; font-size: 11.5px; letter-spacing: 0; }
+  .community-armor-item { font-size: 10px; }
+  .community-action-label { display: none; }
+}

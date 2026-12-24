@@ -4,6 +4,7 @@ import Builder from "./components/Builder";
 import MonsterGuide from "./components/MonsterGuide";
 import SkillGuide from "./components/SkillGuide";
 import DriftGuide from "./components/DriftGuide";
+import CommunityBuilds from "./components/CommunityBuilds";
 import AboutView from "./components/AboutView";
 import { buildFromLocation, emptyBuild, encodeBuild, loadGameData } from "./lib/game";
 import {
@@ -16,7 +17,7 @@ import {
 import { applyLocale, loadLocaleOverlay, type LocaleOverlay } from "./lib/localeData";
 import type { Build, GameData } from "./types";
 
-export type View = "builder" | "monsters" | "skills" | "driftstones" | "about";
+export type View = "builder" | "monsters" | "skills" | "driftstones" | "community" | "about";
 
 function initialLocale(): Locale {
   try {
@@ -38,6 +39,8 @@ export default function App() {
   const [view, setView] = useState<View>("builder");
   const [build, setBuild] = useState<Build>(() => buildFromLocation() ?? emptyBuild());
   const [toast, setToast] = useState("");
+  const [communityHighlight, setCommunityHighlight] = useState<string | null>(null);
+  const [focusManualKey, setFocusManualKey] = useState(0);
   const toastTimer = useRef<number>();
 
   const notify = useCallback((message: string) => {
@@ -166,11 +169,35 @@ export default function App() {
 
         <main className="page">
           {view === "builder" && (
-            <Builder data={data} build={build} onChange={setBuild} notify={notify} />
+            <Builder
+              data={data}
+              build={build}
+              onChange={setBuild}
+              notify={notify}
+              focusManualKey={focusManualKey}
+              onPublished={(id) => {
+                setCommunityHighlight(id);
+                setView("community");
+              }}
+            />
           )}
           {view === "monsters" && <MonsterGuide data={data} />}
           {view === "skills" && <SkillGuide data={data} />}
           {view === "driftstones" && <DriftGuide data={data} />}
+          {view === "community" && (
+            <CommunityBuilds
+              data={data}
+              highlightId={communityHighlight}
+              notify={notify}
+              onApply={(applied) => {
+                setBuild(applied);
+                setFocusManualKey((key) => key + 1);
+                setView("builder");
+                notify(t("builder.applied"));
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            />
+          )}
           {view === "about" && <AboutView data={data} counts={counts ?? {}} />}
         </main>
 

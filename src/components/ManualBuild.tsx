@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import ArmorPicker from "./ArmorPicker";
 import DriftPicker from "./DriftPicker";
 import SavedDrawer from "./SavedDrawer";
+import { PublishBuildModal } from "./CommunityBuilds";
 import StatsPanel from "./StatsPanel";
 import WeaponPicker from "./WeaponPicker";
 import {
@@ -24,14 +25,16 @@ interface Props {
   build: Build;
   onChange: (build: Build) => void;
   notify: (message: string) => void;
+  onPublished?: (id: string) => void;
 }
 
-export default function ManualBuild({ data, build, onChange, notify }: Props) {
+export default function ManualBuild({ data, build, onChange, notify, onPublished }: Props) {
   const { locale, t } = useI18n();
   const [weaponOpen, setWeaponOpen] = useState(false);
   const [armorPart, setArmorPart] = useState<string | null>(null);
   const [driftTarget, setDriftTarget] = useState<{ part: string; slot: number } | null>(null);
   const [savedOpen, setSavedOpen] = useState(false);
+  const [publishBuild, setPublishBuild] = useState<Build | null>(null);
   const [savedBuilds, setSavedBuilds] = useState<SavedBuild[]>(() => loadSavedBuilds());
 
   const indexes = useMemo(() => indexData(data), [data]);
@@ -141,9 +144,18 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
       <section className="panel">
         <div className="panel-head">
           <h3>{t("manual.title")}</h3>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSavedOpen(true)}>
-            {savedBuilds.length ? t("manual.myBuildsCount", { count: savedBuilds.length }) : t("manual.myBuilds")}
-          </button>
+          <span className="manual-head-actions">
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => (build.weapon ? setPublishBuild(build) : notify(t("community.needWeapon")))}
+            >
+              {t("community.publish")}
+            </button>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSavedOpen(true)}>
+              {savedBuilds.length ? t("manual.myBuildsCount", { count: savedBuilds.length }) : t("manual.myBuilds")}
+            </button>
+          </span>
         </div>
 
         <div className="manual-row">
@@ -385,6 +397,24 @@ export default function ManualBuild({ data, build, onChange, notify }: Props) {
           onClose={() => setSavedOpen(false)}
           onLoad={loadBuild}
           onDelete={deleteBuild}
+          onPublish={(entry) => {
+            const { savedId: _savedId, updatedAt: _updatedAt, ...rest } = entry;
+            setSavedOpen(false);
+            if (rest.weapon) setPublishBuild(rest);
+            else notify(t("community.needWeapon"));
+          }}
+        />
+      )}
+      {publishBuild && (
+        <PublishBuildModal
+          data={data}
+          build={publishBuild}
+          notify={notify}
+          onClose={() => setPublishBuild(null)}
+          onPublished={(id) => {
+            setPublishBuild(null);
+            onPublished?.(id);
+          }}
         />
       )}
     </div>

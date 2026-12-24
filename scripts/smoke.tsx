@@ -9,6 +9,7 @@ import ManualBuild from "../src/components/ManualBuild";
 import MonsterGuide from "../src/components/MonsterGuide";
 import SkillGuide from "../src/components/SkillGuide";
 import DriftGuide from "../src/components/DriftGuide";
+import CommunityBuilds from "../src/components/CommunityBuilds";
 import AboutView from "../src/components/AboutView";
 import SavedDrawer from "../src/components/SavedDrawer";
 import StatsPanel from "../src/components/StatsPanel";
@@ -47,6 +48,11 @@ const views: Record<string, string> = {
   monsters: renderToString(<MonsterGuide data={data} />),
   skills: renderToString(<SkillGuide data={data} />),
   driftstones: renderToString(<DriftGuide data={data} />),
+  // Community tab renders its loading state server-side; the API fetch
+  // only runs in the browser effect, so no network is needed here.
+  community: renderToString(
+    <CommunityBuilds data={data} highlightId={null} onApply={noop} notify={noop} />,
+  ),
   about: renderToString(<AboutView data={data} counts={data.meta.counts} />),
   saved: renderToString(
     <SavedDrawer
@@ -183,6 +189,7 @@ assert(html0Includes(jaViews.monsters, "ドスジャグラス"), "ja monster nam
 assert(html0Includes(jaViews.driftstones, "期待値計算"), "ja drift guide rendered");
 assert(html0Includes(jaViews.driftstones, "漂流純石【闘気活性】"), "ja pure stone rendered");
 
+assert(html0Includes(views.community, "社群配裝"), "community builds rendered");
 assert(html0Includes(views.driftstones, "期望值計算"), "drift guide rendered");
 assert(html0Includes(views.driftstones, "漂流純石【鬥氣活性】"), "drift guide shows pure stone");
 assert(stats.skills.some((skill) => skill.skill.id === "CRITICAL_EYE"), "drift skill counted");
