@@ -3334,6 +3334,9 @@ select {
 .community-publish-form label { display: grid; gap: 6px; font-size: 14px; }
 .community-publish-form .search-input { min-height: 44px; }
 .community-publish-form .btn { min-height: 44px; }
+.community-admin-toggle { min-height: 44px; margin-left: auto; }
+.community-admin-hint { color: var(--muted); font-size: 13px; margin: 0; }
+.community-actions .community-admin-delete { border-style: dashed; font-weight: 700; }
 .manual-head-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .muted-text { color: var(--muted); }
 

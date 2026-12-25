@@ -1,6 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { encodeBuild } from "./game";
-import { apiBase } from "./community";
+import {
+  adminDeleteCommunityBuild,
+  apiBase,
+  clearAdminToken,
+  CommunityApiError,
+  loadAdminToken,
+  saveAdminToken,
+} from "./community";
 import type { Build } from "../types";
 import {
   isRateLimited,
@@ -136,6 +143,57 @@ describe("apiBase", () => {
     expect(apiBase("mhnice.pages.dev")).toBe("");
     expect(apiBase("taishihwei.github.io")).toBe("https://mhnice.pages.dev");
     expect(apiBase("localhost")).toBe("https://mhnice.pages.dev");
+  });
+});
+
+describe("admin token", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  function stubStorage() {
+    const store = new Map<string, string>();
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => void store.set(key, value),
+      removeItem: (key: string) => void store.delete(key),
+    });
+    return store;
+  }
+
+  it("saves, loads and clears the token in localStorage", () => {
+    const store = stubStorage();
+    expect(loadAdminToken()).toBe("");
+    saveAdminToken("secret-token");
+    expect(store.get("mhn-admin-token")).toBe("secret-token");
+    expect(loadAdminToken()).toBe("secret-token");
+    clearAdminToken();
+    expect(loadAdminToken()).toBe("");
+  });
+
+  it("admin delete sends DELETE with the X-Admin-Token header", async () => {
+    const calls: { url: string; init?: RequestInit }[] = [];
+    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+      calls.push({ url, init });
+      return { ok: true, status: 200, json: async () => ({ ok: true }) };
+    });
+    await expect(adminDeleteCommunityBuild("abc123", "secret-token")).resolves.toEqual({ ok: true });
+    expect(calls).toHaveLength(1);
+    expect(calls[0].url).toBe("https://mhnice.pages.dev/api/builds/abc123");
+    expect(calls[0].init?.method).toBe("DELETE");
+    expect(calls[0].init?.headers).toMatchObject({ "X-Admin-Token": "secret-token" });
+  });
+
+  it("surfaces a wrong token as a 403 CommunityApiError", async () => {
+    vi.stubGlobal("fetch", async () => ({
+      ok: false,
+      status: 403,
+      json: async () => ({ error: "forbidden" }),
+    }));
+    const error = await adminDeleteCommunityBuild("abc123", "wrong").catch((caught) => caught);
+    expect(error).toBeInstanceOf(CommunityApiError);
+    expect(error.status).toBe(403);
+    expect(error.code).toBe("forbidden");
   });
 });
 

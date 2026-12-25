@@ -5,10 +5,13 @@ import { styleName } from "../lib/styles";
 import { useI18n } from "../lib/i18n";
 import { seriesIcon, thumb } from "../lib/ui";
 import {
+  adminDeleteCommunityBuild,
+  clearAdminToken,
   CommunityApiError,
   deleteCommunityBuild,
   likeCommunityBuild,
   listCommunityBuilds,
+  loadAdminToken,
   loadAuthorName,
   loadDeleteTokens,
   loadLikedIds,
@@ -16,6 +19,7 @@ import {
   publishCommunityBuild,
   removeDeleteToken,
   reportCommunityBuild,
+  saveAdminToken,
   saveAuthorName,
   saveDeleteToken,
   saveLikedId,
@@ -119,7 +123,11 @@ export default function CommunityBuilds({ data, highlightId, onApply, notify }: 
   const [liked, setLiked] = useState<string[]>(() => loadLikedIds());
   const [reported, setReported] = useState<string[]>(() => loadReportedIds());
   const [tokens, setTokens] = useState<Record<string, string>>(() => loadDeleteTokens());
+  const [adminToken, setAdminToken] = useState<string>(() => loadAdminToken());
+  const [adminModal, setAdminModal] = useState(false);
+  const [tokenInput, setTokenInput] = useState("");
   const requestSeq = useRef(0);
+  const adminMode = adminToken.length > 0;
 
   const indexes = useMemo(() => indexData(data), [data]);
 
@@ -202,6 +210,43 @@ export default function CommunityBuilds({ data, highlightId, onApply, notify }: 
     }
   };
 
+  const enterAdminMode = () => {
+    const token = tokenInput.trim();
+    if (!token) return;
+    saveAdminToken(token);
+    setAdminToken(token);
+    setTokenInput("");
+    setAdminModal(false);
+    notify(t("community.adminModeOn"));
+  };
+
+  const exitAdminMode = () => {
+    clearAdminToken();
+    setAdminToken("");
+    notify(t("community.adminExit"));
+  };
+
+  const adminRemove = async (entry: CommunityBuild) => {
+    if (!adminMode) return;
+    if (!window.confirm(t("community.adminDeleteConfirm", { title: entry.title }))) return;
+    try {
+      await adminDeleteCommunityBuild(entry.id, adminToken);
+      removeDeleteToken(entry.id);
+      setTokens(loadDeleteTokens());
+      setBuilds((previous) => previous.filter((item) => item.id !== entry.id));
+      setTotal((previous) => Math.max(0, previous - 1));
+      notify(t("community.deleted"));
+    } catch (error) {
+      if (error instanceof CommunityApiError && error.status === 403) {
+        clearAdminToken();
+        setAdminToken("");
+        notify(t("community.adminTokenWrong"));
+      } else {
+        notify(t("community.actionFailed"));
+      }
+    }
+  };
+
   const apply = (entry: CommunityBuild) => {
     const decoded = decodeBuild(entry.code);
     if (!decoded) {
@@ -262,8 +307,49 @@ export default function CommunityBuilds({ data, highlightId, onApply, notify }: 
               {t("community.sortLikes")}
             </button>
           </span>
+          {adminMode ? (
+            <button type="button" className="btn btn-ghost btn-sm community-admin-toggle" onClick={exitAdminMode}>
+              {t("community.adminExit")}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm community-admin-toggle"
+              onClick={() => setAdminModal(true)}
+            >
+              {t("community.admin")}
+            </button>
+          )}
         </div>
       </div>
+
+      {adminModal && (
+        <Modal title={t("community.adminTitle")} onClose={() => setAdminModal(false)}>
+          <form
+            className="community-publish-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              enterAdminMode();
+            }}
+          >
+            <label>
+              {t("community.adminTokenLabel")}
+              <input
+                className="search-input"
+                type="password"
+                autoComplete="current-password"
+                value={tokenInput}
+                placeholder={t("community.adminTokenPlaceholder")}
+                onChange={(event) => setTokenInput(event.target.value)}
+              />
+            </label>
+            <p className="community-admin-hint">{t("community.adminTokenHint")}</p>
+            <button type="submit" className="btn btn-primary" disabled={!tokenInput.trim()}>
+              {t("community.adminEnter")}
+            </button>
+          </form>
+        </Modal>
+      )}
 
       {state === "loading" && <div className="empty-hint">{t("community.loading")}</div>}
       {state === "error" && (
@@ -406,6 +492,15 @@ export default function CommunityBuilds({ data, highlightId, onApply, notify }: 
                         onClick={() => void report(entry)}
                       >
                         {reported.includes(entry.id) ? t("community.reported") : t("community.report")}
+                      </button>
+                    )}
+                    {adminMode && (
+                      <button
+                        type="button"
+                        className="btn btn-danger btn-sm community-admin-delete"
+                        onClick={() => void adminRemove(entry)}
+                      >
+                        {t("community.adminDelete")}
                       </button>
                     )}
                   </div>

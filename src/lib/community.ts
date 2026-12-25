@@ -141,12 +141,25 @@ export function deleteCommunityBuild(id: string, deleteToken: string): Promise<{
   });
 }
 
+/**
+ * Admin delete: the token is only ever sent to this site's own API
+ * (same-origin on mhnice, the mhnice origin from the mirror).
+ * A wrong token comes back as CommunityApiError with status 403.
+ */
+export function adminDeleteCommunityBuild(id: string, adminToken: string): Promise<{ ok: boolean }> {
+  return request(`/api/builds/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    headers: { "X-Admin-Token": adminToken },
+  });
+}
+
 /* ------------------------------------------------------- local records */
 
 const AUTHOR_KEY = "mhn-community/author";
 const TOKENS_KEY = "mhn-community/delete-tokens";
 const LIKED_KEY = "mhn-community/liked";
 const REPORTED_KEY = "mhn-community/reported";
+const ADMIN_TOKEN_KEY = "mhn-admin-token";
 
 function readJson<T>(key: string, fallback: T): T {
   try {
@@ -209,4 +222,31 @@ export function loadReportedIds(): string[] {
 
 export function saveReportedId(id: string) {
   writeJson(REPORTED_KEY, [...new Set([...loadReportedIds(), id])]);
+}
+
+/* Admin token: kept only in this browser's localStorage so the site
+ * owner stays in admin mode across visits; cleared on exit or when
+ * the API rejects it (403). Never logged. */
+export function loadAdminToken(): string {
+  try {
+    return localStorage.getItem(ADMIN_TOKEN_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function saveAdminToken(token: string) {
+  try {
+    localStorage.setItem(ADMIN_TOKEN_KEY, token);
+  } catch {
+    /* ignore */
+  }
+}
+
+export function clearAdminToken() {
+  try {
+    localStorage.removeItem(ADMIN_TOKEN_KEY);
+  } catch {
+    /* ignore */
+  }
 }

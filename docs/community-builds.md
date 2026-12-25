@@ -56,7 +56,16 @@ SHA-256 hash，不存原始位址。
 ## 管理員刪除（ADMIN_TOKEN）
 
 管理員密鑰存在 Pages 專案的環境變數 `ADMIN_TOKEN`（secret_text，
-production 與 preview 皆已設定），**不在 repo 裡**。刪除任一配裝：
+production 與 preview 皆已設定），**不在 repo 裡**。
+
+網站介面：社群配裝分頁篩選列右側有「管理員」按鈕，輸入密鑰後
+進入管理員模式，每張配裝卡會多一個「管理員刪除」按鈕（跳確認
+對話顯示標題）。密鑰只存在該瀏覽器的 localStorage
+（key `mhn-admin-token`），只送往本站 API；按「退出管理員模式」
+即清除，密鑰錯誤（API 回 403）時也會自動清除並退出。密鑰在
+輸入當下不驗證，第一次刪除時才由 API 判定。
+
+也可以直接打 API 刪除任一配裝：
 
 ```bash
 curl -X DELETE https://mhnice.pages.dev/api/builds/<id> \
