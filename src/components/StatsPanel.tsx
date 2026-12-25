@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { sortSkillTotals, type BuildStats } from "../lib/game";
 import { useI18n } from "../lib/i18n";
 import type { Build } from "../types";
+import SkillDetailSheet from "./SkillDetailSheet";
 
 interface Props {
   stats: BuildStats;
@@ -14,6 +15,8 @@ interface Props {
 export default function StatsPanel({ stats, build, onName, onSave, onClear }: Props) {
   const { t } = useI18n();
   const [name, setName] = useState(build.name);
+  const [detailSkillId, setDetailSkillId] = useState<string | null>(null);
+  const detailTotal = stats.skills.find((total) => total.skill.id === detailSkillId) ?? null;
 
   // Loading a saved or shared build replaces the whole build object.
   useEffect(() => setName(build.name), [build.name]);
@@ -38,7 +41,13 @@ export default function StatsPanel({ stats, build, onName, onSave, onClear }: Pr
               const equipment = Math.min(total.level - total.driftLevel, max);
               const drift = Math.min(total.driftLevel, max - equipment);
               return (
-                <div className="result-skill-row" key={total.skill.id}>
+                <button
+                  type="button"
+                  className="result-skill-row manual-skill-button"
+                  key={total.skill.id}
+                  onClick={() => setDetailSkillId(total.skill.id)}
+                  aria-label={t("stats.skillDetailAria", { name: total.skill.name })}
+                >
                   <span className="result-skill-name">{total.skill.name}</span>
                   <span className="skill-segments" aria-hidden="true">
                     {Array.from({ length: max }, (_, index) => (
@@ -52,7 +61,10 @@ export default function StatsPanel({ stats, build, onName, onSave, onClear }: Pr
                     {Math.min(total.level, max)}/{max}
                     {total.level > max ? ` (+${total.level - max})` : ""}
                   </span>
-                </div>
+                  <span className="manual-skill-chevron" aria-hidden="true">
+                    ›
+                  </span>
+                </button>
               );
             })}
           </div>
@@ -85,6 +97,8 @@ export default function StatsPanel({ stats, build, onName, onSave, onClear }: Pr
           </button>
         </div>
       </section>
+
+      {detailTotal && <SkillDetailSheet total={detailTotal} onClose={() => setDetailSkillId(null)} />}
     </>
   );
 }

@@ -13,6 +13,7 @@ import CommunityBuilds from "../src/components/CommunityBuilds";
 import AboutView from "../src/components/AboutView";
 import SavedDrawer from "../src/components/SavedDrawer";
 import StatsPanel from "../src/components/StatsPanel";
+import SkillDetailSheet from "../src/components/SkillDetailSheet";
 import { computeStats } from "../src/lib/game";
 import Header from "../src/components/Header";
 import { I18nProvider, translate } from "../src/lib/i18n";
@@ -53,6 +54,17 @@ const views: Record<string, string> = {
   community: renderToString(
     <CommunityBuilds data={data} highlightId={null} onApply={noop} notify={noop} />,
   ),
+  skillSheet: renderToString(
+    <SkillDetailSheet
+      total={{
+        skill: data.skills.find((skill) => skill.id === "SPECIAL_BOOST")!,
+        level: 3,
+        driftLevel: 1,
+        sources: [],
+      }}
+      onClose={noop}
+    />,
+  ),
   about: renderToString(<AboutView data={data} counts={data.meta.counts} />),
   saved: renderToString(
     <SavedDrawer
@@ -88,6 +100,10 @@ const assert = (condition: boolean, label: string) => {
   if (!condition) failed = true;
 };
 assert(html0Includes(views.manual, "手動配裝"), "manual build rendered");
+assert(html0Includes(views.skillSheet, "SP技能威力提升"), "skill sheet title rendered");
+assert(html0Includes(views.skillSheet, "目前 3/5"), "skill sheet current level rendered");
+assert(html0Includes(views.skillSheet, "裝備 Lv2 ＋ 漂流石 Lv1"), "skill sheet source split rendered");
+assert(html0Includes(views.skillSheet, "傷害增加60%"), "skill sheet Lv5 description rendered");
 
 // English locale: overlay data + dictionary through the provider.
 const overlay = JSON.parse(

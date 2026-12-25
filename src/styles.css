@@ -2857,13 +2857,188 @@ select {
 }
 
 .manual-skills .skill-segments i {
-  width: 9px;
+  width: 8px;
   height: 7px;
 }
 
 .manual-skills .result-skill-level {
   width: auto;
   min-width: 28px;
+}
+
+
+.manual-skill-button {
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(214, 178, 98, 0.08);
+  padding: 7px 2px;
+  text-align: left;
+  color: inherit;
+}
+
+.manual-skill-button:last-child {
+  border-bottom: none;
+}
+
+.manual-skill-button:active {
+  background: rgba(214, 178, 98, 0.1);
+}
+
+.manual-skill-chevron {
+  flex: none;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* ------------------------------------------------------- skill detail sheet */
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(4, 6, 7, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fade-in 0.18s ease;
+}
+
+.sheet-panel {
+  width: min(640px, 100%);
+  max-height: min(85dvh, calc(var(--visual-viewport-height, 100dvh) - 24px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-2);
+  border: 1px solid var(--line-strong);
+  border-bottom: none;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -18px 60px rgba(0, 0, 0, 0.65);
+  padding: 0 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  animation: sheet-up 0.24s ease;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(48px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.sheet-handle-zone {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 6px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.sheet-handle {
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(214, 178, 98, 0.45);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0 2px;
+}
+
+.sheet-head h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.sheet-current-chip {
+  flex: none;
+  font-size: 12px;
+  color: var(--gold-bright);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sheet-source {
+  font-size: 12px;
+  color: #93c5fd;
+  padding: 2px 0 8px;
+}
+
+.sheet-level-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 8px;
+  border-bottom: 1px dashed rgba(214, 178, 98, 0.22);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.sheet-level-row:last-child {
+  border-bottom: none;
+}
+
+.sheet-level-row.reached {
+  color: var(--muted);
+}
+
+.sheet-level-row.current {
+  background: rgba(214, 178, 98, 0.14);
+  box-shadow: inset 3px 0 0 var(--gold);
+  color: #fff;
+}
+
+.sheet-level-lv {
+  flex: none;
+  width: 40px;
+  color: var(--gold);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-level-row.reached .sheet-level-lv {
+  color: rgba(214, 178, 98, 0.55);
+}
+
+.sheet-level-desc {
+  flex: 1;
+  min-width: 0;
+}
+
+.sheet-current-tag {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: #14100a;
+  background: var(--gold);
+  border-radius: 999px;
+  padding: 2px 8px;
 }
 
 /* ---------------------------------------------------------------- drift guide */
