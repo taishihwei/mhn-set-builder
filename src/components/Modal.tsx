@@ -37,8 +37,14 @@ export default function Modal({ title, onClose, children, actions }: Props) {
           <h2>{title}</h2>
           <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
             {actions}
-            <button className="btn btn-ghost btn-sm" onClick={onClose}>
-              {t("common.close")}
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm modal-close"
+              onClick={onClose}
+              aria-label={t("common.close")}
+              title={t("common.close")}
+            >
+              ✕
             </button>
           </div>
         </div>
