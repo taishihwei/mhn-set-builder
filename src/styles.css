@@ -2741,10 +2741,10 @@ select {
 
 .manual-part-label {
   flex: none;
-  padding: 2px 7px;
+  padding: 2px 5px;
   border: 1px solid var(--line-strong);
   color: var(--gold-bright);
-  font-size: 11px;
+  font-size: 10.5px;
   letter-spacing: 0.08em;
 }
 
@@ -2761,8 +2761,8 @@ select {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px 8px;
-  padding: 7px 16px;
+  gap: 6px;
+  padding: 7px 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -2773,7 +2773,7 @@ select {
 .manual-compact-main {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex: 1;
   min-width: 0;
   padding: 0;
@@ -2790,7 +2790,7 @@ select {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .manual-compact-main small {
@@ -2802,8 +2802,8 @@ select {
 
 .manual-compact-image {
   flex: none;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   object-fit: contain;
   border: 1px solid var(--line);
   background: rgba(0, 0, 0, 0.25);
@@ -2812,9 +2812,12 @@ select {
 .manual-style-chip,
 .manual-drift-chip {
   flex: none;
-  padding: 3px 9px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px 8px;
   border-radius: 99px;
-  font-size: 12px;
+  font-size: 11px;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -2847,34 +2850,50 @@ select {
 .manual-skills {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 16px;
-  padding: 6px 16px 12px;
-}
-
-.manual-skills .result-skill-row {
-  font-size: 12.5px;
-  gap: 6px;
+  gap: 0 14px;
+  padding: 4px 12px 10px;
 }
 
 .manual-skills .skill-segments i {
-  width: 8px;
-  height: 7px;
+  width: 13px;
+  height: 8px;
 }
 
 .manual-skills .result-skill-level {
   width: auto;
-  min-width: 28px;
+  min-width: 0;
+  font-size: 12.5px;
+  text-align: left;
 }
 
 
 .manual-skill-button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
   width: 100%;
   background: none;
   border: none;
   border-bottom: 1px solid rgba(214, 178, 98, 0.08);
-  padding: 7px 2px;
+  padding: 6px 2px;
   text-align: left;
   color: inherit;
+  cursor: pointer;
+}
+
+.manual-skill-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.manual-skill-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .manual-skill-button:last-child {
@@ -2887,6 +2906,7 @@ select {
 
 .manual-skill-chevron {
   flex: none;
+  margin-left: auto;
   color: var(--muted);
   font-size: 14px;
   line-height: 1;

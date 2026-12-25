@@ -153,8 +153,7 @@ export default function ManualBuild({ data, build, onChange, notify, onPublished
               <button type="button" className="manual-compact-main" onClick={() => setWeaponOpen(true)}>
                 <img className="manual-compact-image" src={thumb(weapon.image, 120)} alt={weapon.name} />
                 <span className="manual-part-label">{t("common.weapon")}</span>
-                <strong>{weaponGrade.name}</strong>
-                <small>G{build.weapon.grade}-{build.weapon.level}</small>
+                <strong title={weaponGrade.name}>{weaponGrade.name}</strong>
               </button>
               {canSelectStyle(weapon, build.weapon.grade) && (
                 <button
@@ -193,8 +192,7 @@ export default function ManualBuild({ data, build, onChange, notify, onPublished
                   <button type="button" className="manual-compact-main" onClick={() => setArmorPart(part)}>
                     <img className="manual-compact-image" src={thumb(seriesIcon(indexes.monsters, piece.series, piece.image), 120)} alt={piece.name} />
                     <span className="manual-part-label">{partName(part)}</span>
-                    <strong>{piece.name}</strong>
-                    <small>G{selection.grade}-{selection.level}</small>
+                    <strong title={piece.name}>{piece.name}</strong>
                   </button>
                   {Array.from({ length: grade.slots }, (_, slot) => {
                     const drift = selection.drifts[slot];

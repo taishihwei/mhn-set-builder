@@ -43,26 +43,29 @@ export default function StatsPanel({ stats, build, onName, onSave, onClear }: Pr
               return (
                 <button
                   type="button"
-                  className="result-skill-row manual-skill-button"
+                  className="manual-skill-button"
                   key={total.skill.id}
                   onClick={() => setDetailSkillId(total.skill.id)}
                   aria-label={t("stats.skillDetailAria", { name: total.skill.name })}
+                  title={total.skill.name}
                 >
-                  <span className="result-skill-name">{total.skill.name}</span>
-                  <span className="skill-segments" aria-hidden="true">
-                    {Array.from({ length: max }, (_, index) => (
-                      <i
-                        key={index}
-                        className={index < equipment ? "eq" : index < equipment + drift ? "dr" : ""}
-                      />
-                    ))}
-                  </span>
-                  <span className="result-skill-level">
-                    {Math.min(total.level, max)}/{max}
-                    {total.level > max ? ` (+${total.level - max})` : ""}
-                  </span>
-                  <span className="manual-skill-chevron" aria-hidden="true">
-                    ›
+                  <span className="manual-skill-name">{total.skill.name}</span>
+                  <span className="manual-skill-meta">
+                    <span className="skill-segments" aria-hidden="true">
+                      {Array.from({ length: max }, (_, index) => (
+                        <i
+                          key={index}
+                          className={index < equipment ? "eq" : index < equipment + drift ? "dr" : ""}
+                        />
+                      ))}
+                    </span>
+                    <span className="result-skill-level">
+                      {Math.min(total.level, max)}/{max}
+                      {total.level > max ? ` (+${total.level - max})` : ""}
+                    </span>
+                    <span className="manual-skill-chevron" aria-hidden="true">
+                      ›
+                    </span>
                   </span>
                 </button>
               );
