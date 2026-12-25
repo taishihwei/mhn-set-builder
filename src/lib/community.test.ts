@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { encodeBuild } from "./game";
+import { encodeBuild, sortSkillTotals } from "./game";
 import {
   adminDeleteCommunityBuild,
   apiBase,
@@ -7,7 +7,6 @@ import {
   CommunityApiError,
   loadAdminToken,
   saveAdminToken,
-  sortCommunitySkills,
 } from "./community";
 import type { Build } from "../types";
 import {
@@ -220,7 +219,7 @@ describe("sourceUrl", () => {
   });
 });
 
-describe("sortCommunitySkills", () => {
+describe("sortSkillTotals", () => {
   const mk = (name: string, level: number, max: number) => ({
     skill: { id: name, name, max },
     level,
@@ -228,7 +227,7 @@ describe("sortCommunitySkills", () => {
   }) as never;
 
   it("orders by actual level desc, maxed first on ties, then name", () => {
-    const sorted = sortCommunitySkills([
+    const sorted = sortSkillTotals([
       mk("反彈", 1, 5),
       mk("SP技能威力提升", 4, 5),
       mk("鎖定", 1, 1),

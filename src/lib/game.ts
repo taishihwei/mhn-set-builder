@@ -148,6 +148,22 @@ export function computeStats(data: GameData, build: Build): BuildStats {
   };
 }
 
+/**
+ * Skill total order: actual level (capped at max) descending, then
+ * maxed-out skills first, then skill name.
+ */
+export function sortSkillTotals(skills: SkillTotal[]): SkillTotal[] {
+  return [...skills].sort((a, b) => {
+    const actualA = Math.min(a.level, a.skill.max);
+    const actualB = Math.min(b.level, b.skill.max);
+    if (actualA !== actualB) return actualB - actualA;
+    const maxedA = a.level >= a.skill.max ? 0 : 1;
+    const maxedB = b.level >= b.skill.max ? 0 : 1;
+    if (maxedA !== maxedB) return maxedA - maxedB;
+    return a.skill.name.localeCompare(b.skill.name);
+  });
+}
+
 export function skillLevelText(total: SkillTotal) {
   return `${Math.min(total.level, total.skill.max)}/${total.skill.max}`;
 }

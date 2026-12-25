@@ -1,20 +1,4 @@
-import { computeStats, encodeBuild, type SkillTotal } from "./game";
-
-/**
- * Community card skill order: actual level (capped at max) descending,
- * then maxed-out skills first, then skill name.
- */
-export function sortCommunitySkills(skills: SkillTotal[]): SkillTotal[] {
-  return [...skills].sort((a, b) => {
-    const actualA = Math.min(a.level, a.skill.max);
-    const actualB = Math.min(b.level, b.skill.max);
-    if (actualA !== actualB) return actualB - actualA;
-    const maxedA = a.level >= a.skill.max ? 0 : 1;
-    const maxedB = b.level >= b.skill.max ? 0 : 1;
-    if (maxedA !== maxedB) return maxedA - maxedB;
-    return a.skill.name.localeCompare(b.skill.name);
-  });
-}
+import { computeStats, encodeBuild } from "./game";
 import type { Build, GameData } from "../types";
 
 /**

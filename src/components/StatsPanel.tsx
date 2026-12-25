@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { currentSkillLevel, skillLevelText, type BuildStats } from "../lib/game";
+import { currentSkillLevel, skillLevelText, sortSkillTotals, type BuildStats } from "../lib/game";
 import { elementStyle } from "../lib/ui";
 import { styleName } from "../lib/styles";
 import { useI18n } from "../lib/i18n";
@@ -90,7 +90,7 @@ export default function StatsPanel({ data, stats, build, onName, onSave, onClear
         </div>
         <div style={{ maxHeight: "46vh", overflow: "auto" }}>
           {stats.skills.length === 0 && <div className="empty-hint">{t("stats.noSkills")}<br />{t("stats.noSkillsHint")}</div>}
-          {stats.skills.map((total) => {
+          {sortSkillTotals(stats.skills).map((total) => {
             const level = currentSkillLevel(total);
             const shown = Math.min(total.level, total.skill.max);
             return (

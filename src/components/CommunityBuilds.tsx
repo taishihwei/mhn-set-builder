@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Modal from "./Modal";
-import { computeStats, decodeBuild, indexData, PARTS } from "../lib/game";
+import { computeStats, decodeBuild, indexData, PARTS, sortSkillTotals } from "../lib/game";
 import { styleName } from "../lib/styles";
 import { useI18n } from "../lib/i18n";
 import { seriesIcon, thumb } from "../lib/ui";
@@ -24,7 +24,6 @@ import {
   saveDeleteToken,
   saveLikedId,
   saveReportedId,
-  sortCommunitySkills,
   type CommunityBuild,
 } from "../lib/community";
 import type { Build, GameData } from "../types";
@@ -442,7 +441,7 @@ export default function CommunityBuilds({ data, highlightId, onApply, notify }: 
                   )}
                   {stats && stats.skills.length > 0 && (
                     <div className="community-skills">
-                      {sortCommunitySkills(stats.skills).map((totalSkill) => {
+                      {sortSkillTotals(stats.skills).map((totalSkill) => {
                         const max = totalSkill.skill.max;
                         const equipment = Math.min(totalSkill.level - totalSkill.driftLevel, max);
                         const drift = Math.min(totalSkill.driftLevel, max - equipment);
