@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import ArmorPicker from "./ArmorPicker";
 import DriftPicker from "./DriftPicker";
+import ImageImportModal from "./ImageImportModal";
 import SavedDrawer from "./SavedDrawer";
 import { PublishBuildModal } from "./CommunityBuilds";
 import StatsPanel from "./StatsPanel";
@@ -35,6 +36,7 @@ export default function ManualBuild({ data, build, onChange, notify, onPublished
   const [driftTarget, setDriftTarget] = useState<{ part: string; slot: number } | null>(null);
   const [savedOpen, setSavedOpen] = useState(false);
   const [publishBuild, setPublishBuild] = useState<Build | null>(null);
+  const [importOpen, setImportOpen] = useState(false);
   const [savedBuilds, setSavedBuilds] = useState<SavedBuild[]>(() => loadSavedBuilds());
 
   const indexes = useMemo(() => indexData(data), [data]);
@@ -145,6 +147,9 @@ export default function ManualBuild({ data, build, onChange, notify, onPublished
         <div className="panel-head">
           <h3>{t("manual.title")}</h3>
           <span className="manual-head-actions">
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setImportOpen(true)}>
+              {t("import.button")}
+            </button>
             <button
               type="button"
               className="btn btn-ghost btn-sm"
@@ -403,6 +408,15 @@ export default function ManualBuild({ data, build, onChange, notify, onPublished
             if (rest.weapon) setPublishBuild(rest);
             else notify(t("community.needWeapon"));
           }}
+        />
+      )}
+      {importOpen && (
+        <ImageImportModal
+          data={data}
+          build={build}
+          notify={notify}
+          onClose={() => setImportOpen(false)}
+          onApply={onChange}
         />
       )}
       {publishBuild && (
