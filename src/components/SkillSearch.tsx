@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { armorGradeOf, computeStats, indexData, optimizeSkillBuilds, PARTS, weaponGradeOf } from "../lib/game";
+import { armorGradeOf, computeStats, indexData, optimizeSkillBuilds, PARTS, sortSkillTotals, weaponGradeOf } from "../lib/game";
 import type { SkillTotal } from "../lib/game";
 import WeaponPicker from "./WeaponPicker";
 import { canSelectStyle, styleDisplayName, styleName, stylesForType } from "../lib/styles";
@@ -526,7 +526,7 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
                     </span>
                   </div>
                   <div className="result-skill-list">
-                    {[...stats.skills]
+                    {sortSkillTotals(stats.skills)
                       .sort((a, b) => Number(targets.some((t) => t.id === b.skill.id)) - Number(targets.some((t) => t.id === a.skill.id)))
                       .map((total) => {
                         const isTarget = targets.some((t) => t.id === total.skill.id);
