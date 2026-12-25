@@ -116,6 +116,7 @@ EVENT_SKILL_NAMES_EN = {
     "BALLOON_CHARGE": "Balloon Charge",
     "ACCEL_SWIMMING": "Super Swimmer 2025",
     "AWAKENING_STRIKE": "Rude Awakener",
+    "RONDO_OF_STRIKE": "Heavy Shield",
 }
 
 # Descriptive English series labels for event series (not official names).
@@ -285,6 +286,7 @@ EVENT_SKILL_NAMES_JA = {
     "EGG_BOOST": "エッグブースト",
     "ACCEL_SWIMMING": "アクセルスイミング【2025】",
     "AWAKENING_STRIKE": "目覚めの一撃",
+    "RONDO_OF_STRIKE": "重盾撃",
 }
 
 # Descriptive Japanese series labels for event series (not official
