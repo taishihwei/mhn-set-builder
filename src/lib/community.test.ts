@@ -7,6 +7,7 @@ import {
   CommunityApiError,
   loadAdminToken,
   saveAdminToken,
+  sortCommunitySkills,
 } from "./community";
 import type { Build } from "../types";
 import {
@@ -216,5 +217,34 @@ describe("sourceUrl", () => {
     expect(error).toBeUndefined();
     expect(value).not.toHaveProperty("sourceUrl");
     expect(value).not.toHaveProperty("source_url");
+  });
+});
+
+describe("sortCommunitySkills", () => {
+  const mk = (name: string, level: number, max: number) => ({
+    skill: { id: name, name, max },
+    level,
+    driftLevel: 0,
+  }) as never;
+
+  it("orders by actual level desc, maxed first on ties, then name", () => {
+    const sorted = sortCommunitySkills([
+      mk("反彈", 1, 5),
+      mk("SP技能威力提升", 4, 5),
+      mk("鎖定", 1, 1),
+      mk("蓄力【麻痺】", 3, 3),
+      mk("破壞王【SP技能】", 2, 5),
+      mk("果敢", 1, 3),
+      mk("防禦", 2, 5),
+    ]);
+    expect(sorted.map((s) => s.skill.name)).toEqual([
+      "SP技能威力提升",
+      "蓄力【麻痺】",
+      "破壞王【SP技能】",
+      "防禦",
+      "鎖定",
+      "反彈",
+      "果敢",
+    ]);
   });
 });

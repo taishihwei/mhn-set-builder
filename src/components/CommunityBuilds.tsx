@@ -24,6 +24,7 @@ import {
   saveDeleteToken,
   saveLikedId,
   saveReportedId,
+  sortCommunitySkills,
   type CommunityBuild,
 } from "../lib/community";
 import type { Build, GameData } from "../types";
@@ -441,7 +442,7 @@ export default function CommunityBuilds({ data, highlightId, onApply, notify }: 
                   )}
                   {stats && stats.skills.length > 0 && (
                     <div className="community-skills">
-                      {stats.skills.map((totalSkill) => {
+                      {sortCommunitySkills(stats.skills).map((totalSkill) => {
                         const max = totalSkill.skill.max;
                         const equipment = Math.min(totalSkill.level - totalSkill.driftLevel, max);
                         const drift = Math.min(totalSkill.driftLevel, max - equipment);
