@@ -3342,22 +3342,3 @@ select {
   .community-armor-item { font-size: 10px; }
   .community-action-label { display: none; }
 }
-
-/* ------------------------------------------------------- image import */
-.import-pick { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
-.import-hint { margin: 0; font-size: 0.85rem; opacity: 0.8; line-height: 1.5; }
-.import-progress { height: 6px; border-radius: 3px; background: rgba(127, 127, 127, 0.25); overflow: hidden; }
-.import-progress > div { height: 100%; background: var(--accent, #c9a227); transition: width 0.2s; }
-.import-confirm { display: flex; flex-direction: column; gap: 10px; }
-.import-row { border: 1px solid rgba(127, 127, 127, 0.3); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
-.import-row.unrecognized { border-color: #c0392b; }
-.import-row-head { display: flex; gap: 8px; align-items: baseline; }
-.import-matched { font-size: 0.8rem; opacity: 0.65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.import-row-controls { display: flex; gap: 8px; }
-.import-row-controls select:first-child { flex: 1; min-width: 0; }
-.import-row select { min-height: 40px; max-width: 100%; }
-.import-drift { width: 100%; }
-.import-style { display: flex; gap: 8px; align-items: center; font-size: 0.85rem; }
-.import-style select { flex: 1; }
-.import-warning { margin: 0; font-size: 0.8rem; color: #c0392b; }
-.import-apply { align-self: stretch; min-height: 44px; }
