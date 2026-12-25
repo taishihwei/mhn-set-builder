@@ -10,6 +10,7 @@ import {
   shouldHide,
   validatePublish,
 } from "../../functions/_lib/validate.js";
+import { publicBuild } from "../../functions/_lib/http.js";
 
 const build: Build = {
   name: "測試",
@@ -135,5 +136,27 @@ describe("apiBase", () => {
     expect(apiBase("mhnice.pages.dev")).toBe("");
     expect(apiBase("taishihwei.github.io")).toBe("https://mhnice.pages.dev");
     expect(apiBase("localhost")).toBe("https://mhnice.pages.dev");
+  });
+});
+
+describe("sourceUrl", () => {
+  it("publicBuild exposes source_url and defaults to null", () => {
+    const row = {
+      id: "abc", title: "t", author: "a", code, weapon_id: "W",
+      weapon_type: "BOW", style: null, skills: "[]", likes: 0, created_at: 1,
+      source_url: "https://facebook.com/groups/mhnowtw/permalink/1/",
+    };
+    expect(publicBuild(row).sourceUrl).toBe(row.source_url);
+    expect(publicBuild({ ...row, source_url: undefined }).sourceUrl).toBeNull();
+  });
+
+  it("public publish payload cannot set a source url", () => {
+    const { value, error } = validatePublish({
+      title: "t", author: "", code, weaponType: "SWORD_SHIELD",
+      sourceUrl: "https://example.com", source_url: "https://example.com",
+    });
+    expect(error).toBeUndefined();
+    expect(value).not.toHaveProperty("sourceUrl");
+    expect(value).not.toHaveProperty("source_url");
   });
 });

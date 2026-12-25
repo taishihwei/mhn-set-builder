@@ -17,6 +17,7 @@ export interface CommunityBuild {
   skills: { id: string; level: number }[];
   likes: number;
   createdAt: number;
+  sourceUrl: string | null;
 }
 
 export interface CommunityList {

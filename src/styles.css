@@ -3316,6 +3316,7 @@ select {
 .community-card-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .community-card-head strong { font-size: 17px; overflow-wrap: anywhere; }
 .community-meta { color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
+.community-source-link { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
 .community-weapon { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
 .community-weapon img { width: 48px; height: 48px; object-fit: contain; }
 .community-weapon div { display: grid; min-width: 0; }

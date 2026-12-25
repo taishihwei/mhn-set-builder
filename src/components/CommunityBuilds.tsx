@@ -303,7 +303,19 @@ export default function CommunityBuilds({ data, highlightId, onApply, notify }: 
                     {mine && <span className="chip muted">{t("community.mine")}</span>}
                   </div>
                   <div className="community-meta">
-                    {entry.author || t("community.anonymous")}・{dateText(entry.createdAt)}
+                    {entry.sourceUrl ? (
+                      <a
+                        className="community-source-link"
+                        href={entry.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("community.sourceFb")}
+                      </a>
+                    ) : (
+                      entry.author || t("community.anonymous")
+                    )}
+                    ・{dateText(entry.createdAt)}
                   </div>
                   {weapon && (
                     <div className="community-weapon">

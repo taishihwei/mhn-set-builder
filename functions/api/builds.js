@@ -103,6 +103,7 @@ export async function onRequestPost(context) {
         skills: value.skills,
         likes: 0,
         createdAt: now,
+        sourceUrl: null,
       },
       deleteToken,
     },

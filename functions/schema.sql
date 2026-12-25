@@ -18,7 +18,8 @@ CREATE TABLE IF NOT EXISTS builds (
   status TEXT NOT NULL DEFAULT 'visible',
   delete_token_hash TEXT NOT NULL,
   ip_hash TEXT NOT NULL,
-  created_at INTEGER NOT NULL
+  created_at INTEGER NOT NULL,
+  source_url TEXT
 );
 
 CREATE INDEX IF NOT EXISTS idx_builds_status_created ON builds (status, created_at DESC);

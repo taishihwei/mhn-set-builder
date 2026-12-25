@@ -35,6 +35,9 @@ D1 資料庫 mhnice-community（builds / build_likes / build_reports）
 | POST | `/api/builds/:id/report` | 檢舉（同 IP hash 只算一次，達 3 次自動隱藏） |
 | DELETE | `/api/builds/:id` | 刪除：`X-Delete-Token`（發布者）或 `X-Admin-Token`（管理員） |
 
+`source_url`（API 回傳 `sourceUrl`）是站長種子配裝的原帖連結，
+公開 POST 不接受此欄位；前端有值時作者位置顯示來源超連結。
+
 防灌水：同 IP hash 10 分鐘內最多發布 3 篇（429）、標題 ≤60 字、
 暱稱 ≤24 字、編碼格式與武器類型驗證、內容長度上限。IP 只存
 SHA-256 hash，不存原始位址。

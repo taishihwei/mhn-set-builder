@@ -20,7 +20,8 @@ const DDL = [
     status TEXT NOT NULL DEFAULT 'visible',
     delete_token_hash TEXT NOT NULL,
     ip_hash TEXT NOT NULL,
-    created_at INTEGER NOT NULL
+    created_at INTEGER NOT NULL,
+    source_url TEXT
   )`,
   "CREATE INDEX IF NOT EXISTS idx_builds_status_created ON builds (status, created_at DESC)",
   "CREATE INDEX IF NOT EXISTS idx_builds_status_likes ON builds (status, likes DESC)",
@@ -44,7 +45,15 @@ let schemaReady = null;
 
 export function ensureSchema(db) {
   if (!schemaReady) {
-    schemaReady = db.batch(DDL.map((sql) => db.prepare(sql))).catch((error) => {
+    schemaReady = (async () => {
+      await db.batch(DDL.map((sql) => db.prepare(sql)));
+      // Migration for databases created before source_url existed.
+      try {
+        await db.prepare("ALTER TABLE builds ADD COLUMN source_url TEXT").run();
+      } catch {
+        /* column already exists */
+      }
+    })().catch((error) => {
       schemaReady = null;
       throw error;
     });

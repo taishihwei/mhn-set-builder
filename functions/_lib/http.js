@@ -70,5 +70,6 @@ export function publicBuild(row) {
     skills: JSON.parse(row.skills || "[]"),
     likes: row.likes,
     createdAt: row.created_at,
+    sourceUrl: row.source_url ?? null,
   };
 }

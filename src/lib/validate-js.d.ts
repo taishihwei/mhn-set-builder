@@ -28,3 +28,19 @@ declare module "*functions/_lib/validate.js" {
   export function shouldHide(reportCount: number): boolean;
   export function isRateLimited(recentCount: number): boolean;
 }
+
+declare module "*functions/_lib/http.js" {
+  export function publicBuild(row: Record<string, unknown>): {
+    id: string;
+    title: string;
+    author: string;
+    code: string;
+    weaponId: string;
+    weaponType: string;
+    style: string | null;
+    skills: { id: string; level: number }[];
+    likes: number;
+    createdAt: number;
+    sourceUrl: string | null;
+  };
+}
