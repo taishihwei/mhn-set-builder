@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Modal from "./Modal";
-import { computeStats, decodeBuild, indexData, PARTS, sortSkillTotals } from "../lib/game";
+import SkillDetailSheet from "./SkillDetailSheet";
+import { computeStats, decodeBuild, indexData, PARTS, sortSkillTotals, type SkillTotal } from "../lib/game";
 import { styleName } from "../lib/styles";
 import { useI18n } from "../lib/i18n";
 import { seriesIcon, thumb } from "../lib/ui";
@@ -126,6 +127,7 @@ export default function CommunityBuilds({ data, highlightId, onApply, notify }: 
   const [adminToken, setAdminToken] = useState<string>(() => loadAdminToken());
   const [adminModal, setAdminModal] = useState(false);
   const [tokenInput, setTokenInput] = useState("");
+  const [detailTotal, setDetailTotal] = useState<SkillTotal | null>(null);
   const requestSeq = useRef(0);
   const adminMode = adminToken.length > 0;
 
@@ -446,7 +448,14 @@ export default function CommunityBuilds({ data, highlightId, onApply, notify }: 
                         const equipment = Math.min(totalSkill.level - totalSkill.driftLevel, max);
                         const drift = Math.min(totalSkill.driftLevel, max - equipment);
                         return (
-                          <div className="result-skill-row" key={totalSkill.skill.id}>
+                          <button
+                            type="button"
+                            className="result-skill-row result-skill-button"
+                            key={totalSkill.skill.id}
+                            onClick={() => setDetailTotal(totalSkill)}
+                            aria-label={t("stats.skillDetailAria", { name: totalSkill.skill.name })}
+                            title={totalSkill.skill.name}
+                          >
                             <span className="result-skill-name">{totalSkill.skill.name}</span>
                             <span className="skill-segments" aria-hidden="true">
                               {Array.from({ length: max }, (_, index) => (
@@ -459,7 +468,8 @@ export default function CommunityBuilds({ data, highlightId, onApply, notify }: 
                             <span className="result-skill-level">
                               {Math.min(totalSkill.level, max)}/{max}
                             </span>
-                          </div>
+                            <span className="result-skill-chevron" aria-hidden="true">›</span>
+                          </button>
                         );
                       })}
                     </div>
@@ -519,6 +529,8 @@ export default function CommunityBuilds({ data, highlightId, onApply, notify }: 
           )}
         </>
       )}
+
+      {detailTotal && <SkillDetailSheet total={detailTotal} onClose={() => setDetailTotal(null)} />}
     </div>
   );
 }

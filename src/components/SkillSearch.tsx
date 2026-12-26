@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { armorGradeOf, computeStats, indexData, optimizeSkillBuilds, PARTS, sortSkillTotals, weaponGradeOf } from "../lib/game";
 import type { SkillTotal } from "../lib/game";
 import WeaponPicker from "./WeaponPicker";
+import SkillDetailSheet from "./SkillDetailSheet";
 import { canSelectStyle, styleDisplayName, styleName, stylesForType } from "../lib/styles";
 import { useI18n } from "../lib/i18n";
 import { elementIcon, monsterForSeries, thumb, weaponTypeIcon } from "../lib/ui";
@@ -67,6 +68,7 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
   const [hasSearched, setHasSearched] = useState(false);
   const [weaponPickerOpen, setWeaponPickerOpen] = useState(false);
   const [validation, setValidation] = useState("");
+  const [detailTotal, setDetailTotal] = useState<SkillTotal | null>(null);
   const searchTimerRef = useRef<number | null>(null);
 
   const indexes = useMemo(() => ({
@@ -531,11 +533,19 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
                       .map((total) => {
                         const isTarget = targets.some((t) => t.id === total.skill.id);
                         return (
-                          <div className={`result-skill-row${isTarget ? "" : " other"}`} key={total.skill.id}>
+                          <button
+                            type="button"
+                            className={`result-skill-row result-skill-button${isTarget ? "" : " other"}`}
+                            key={total.skill.id}
+                            onClick={() => setDetailTotal(total)}
+                            aria-label={t("stats.skillDetailAria", { name: total.skill.name })}
+                            title={total.skill.name}
+                          >
                             <span className="result-skill-name">{total.skill.name}</span>
                             <SkillLevelSegments total={total} isTarget={isTarget} />
                             <span className="result-skill-level">{Math.min(total.level, total.skill.max)}/{total.skill.max}</span>
-                          </div>
+                            <span className="result-skill-chevron" aria-hidden="true">›</span>
+                          </button>
                         );
                       })}
                   </div>
@@ -571,6 +581,8 @@ export default function SkillSearch({ data, build, onApply, onChange }: Props) {
           <span>{t("search.emptyHint")}</span>
         </div>
       )}
+
+      {detailTotal && <SkillDetailSheet total={detailTotal} onClose={() => setDetailTotal(null)} />}
 
       {weaponPickerOpen && (
         <WeaponPicker

@@ -2297,6 +2297,29 @@ html[lang="en"] .nav button {
   color: var(--muted);
 }
 
+.result-skill-button {
+  width: 100%;
+  background: none;
+  border-top: none;
+  border-right: none;
+  border-left: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.result-skill-button:active {
+  background: rgba(214, 178, 98, 0.1);
+}
+
+.result-skill-chevron {
+  flex: none;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+}
+
 .result-target > div:first-child {
   display: flex;
   justify-content: space-between;
