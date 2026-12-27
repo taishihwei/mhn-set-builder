@@ -328,6 +328,17 @@ describe("bundled game data integrity", () => {
     });
   });
 
+  it("mysterious driftstone X lists featured skills with unpublished weights", () => {
+    const stone = data.driftstones.find((entry) => entry.id === "MYSTERIOUS_X");
+    expect(stone?.weightUnknown).toBe(true);
+    expect(stone?.skills.map(([id]) => id)).toEqual([
+      "RONDO_OF_STRIKE",
+      "GUARD_REFLECT",
+      "FIGHTING_SPIRIT",
+    ]);
+    expect(stone?.skills.every(([, , weight]) => weight === 0)).toBe(true);
+  });
+
   it("every weapon and armor piece carries a chronological series order", () => {
     expect(data.weapons.every((entry) => typeof entry.seriesOrder === "number" && entry.seriesOrder > 0)).toBe(true);
     expect(data.armor.every((entry) => typeof entry.seriesOrder === "number" && entry.seriesOrder > 0)).toBe(true);

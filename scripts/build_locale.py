@@ -353,6 +353,12 @@ STYLE_NAMES_JA = {
     "sliding-reload": "スライディングリロード",
 }
 
+# Event driftstones absent from the official guide site (see event_gear.json).
+EVENT_DRIFTSTONE_NAMES = {
+    "en": {"MYSTERIOUS_X": "Mysterious Driftstone X"},
+    "ja": {"MYSTERIOUS_X": "なぞの漂流石【X】"},
+}
+
 # Per-locale event/style name tables: (event names, event skill names,
 # series labels, style names, bone-series descriptive label).
 LOCALE_TABLES = {
@@ -494,6 +500,7 @@ def main():
             target[item_id] = {"name": name}
         for skill_id, name in event_skills.items():
             overlay["skills"][skill_id] = {"name": name, "levels": {}}
+        overlay["driftstones"].update(EVENT_DRIFTSTONE_NAMES.get(locale, {}))
         # Series names for event gear + bone series descriptive labels.
         overlay["seriesNames"] = dict(series_names)
         # build_weapons falls back to the zh bone-series label; replace it.

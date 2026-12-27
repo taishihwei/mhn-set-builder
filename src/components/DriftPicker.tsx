@@ -49,13 +49,15 @@ export default function DriftPicker({ data, piece, slotIndex, currentSkill, onSe
             className={`stone-chip ${entry.id === stoneId ? "active" : ""}`}
             onClick={() => setStoneId(entry.id)}
           >
-            <img src={thumb(entry.image, 60)} alt="" loading="lazy" />
+            {entry.image && <img src={thumb(entry.image, 60)} alt="" loading="lazy" />}
             <span>{entry.name}</span>
           </button>
         ))}
       </div>
 
-      <div className="result-count">{t("driftPicker.meldableCount", { count: stone?.skills.length ?? 0 })}</div>
+      <div className="result-count">
+        {stone?.weightUnknown ? t("drift.weightUnknownNote") : t("driftPicker.meldableCount", { count: stone?.skills.length ?? 0 })}
+      </div>
 
       <div className="pick-grid">
         {stone?.skills.map(([id, level, weight]) => {
@@ -70,7 +72,7 @@ export default function DriftPicker({ data, piece, slotIndex, currentSkill, onSe
                 <span className="pick-name">{info?.name ?? id}</span>
                 <span className="pick-meta">
                   <span className="chip skill">Lv{level}</span>
-                  <span className="chip muted">{t("driftPicker.chance", { percent: weightPercent(weight, totalWeight) })}</span>
+                  <span className="chip muted">{stone?.weightUnknown ? t("drift.weightUnknown") : t("driftPicker.chance", { percent: weightPercent(weight, totalWeight) })}</span>
                 </span>
                 <span className="pick-meta" style={{ color: "var(--muted)", lineHeight: 1.5 }}>
                   {info?.levels.find((entry) => entry.lv === level)?.desc}

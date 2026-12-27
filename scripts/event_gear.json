@@ -5773,5 +5773,32 @@
     ]
    }
   }
+ ],
+ "driftstones": [
+  {
+   "id": "MYSTERIOUS_X",
+   "name": "神秘漂流石【X】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "RONDO_OF_STRIKE",
+     1,
+     0
+    ],
+    [
+     "GUARD_REFLECT",
+     1,
+     0
+    ],
+    [
+     "FIGHTING_SPIRIT",
+     1,
+     0
+    ]
+   ],
+   "_comment": "Official featured skills only (2026-12-23 winter festival announcement); full pool and weights unpublished, weight 0 = unknown, never shown as a probability."
+  }
  ]
 }

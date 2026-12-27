@@ -363,6 +363,21 @@ def merge_event_gear(data):
     )
     if missing:
         raise SystemExit(f"event gear references missing skills: {missing}")
+
+    # Event driftstones (e.g. mysterious stones) absent from the official
+    # guide site. Featured skills only; weightUnknown stones carry weight 0
+    # and must never be rendered as a probability.
+    stone_ids = {s["id"] for s in data["driftstones"]}
+    for stone in manifest.get("driftstones", []):
+        if stone["id"] in stone_ids:
+            raise SystemExit(f"event driftstone id collision: {stone['id']}")
+        unknown = sorted({s[0] for s in stone["skills"]} - skill_ids)
+        if unknown:
+            raise SystemExit(f"event driftstone {stone['id']} references missing skills: {unknown}")
+        data["driftstones"].append(
+            {k: v for k, v in stone.items() if not k.startswith("_")}
+        )
+        stone_ids.add(stone["id"])
     data["meta"]["source"] = "https://monsterhunternow.com/zh + GameWith event gear (scripts/event_gear.json)"
     print(f"event gear merged: {len(weapons)} weapons, {len(armor)} armor")
     return data

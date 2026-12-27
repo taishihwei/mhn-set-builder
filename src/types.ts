@@ -167,6 +167,8 @@ export interface Driftstone {
   points: number;
   image: string;
   skills: [string, number, number][];
+  /** Featured skills only; full pool/weights unpublished (weights are 0). */
+  weightUnknown?: boolean;
 }
 
 export interface NamedOption {

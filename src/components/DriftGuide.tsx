@@ -16,11 +16,11 @@ interface Props {
   data: GameData;
 }
 
-type StoneCategory = "ALL" | "COLORED" | "PURE";
+type StoneCategory = "ALL" | "COLORED" | "PURE" | "MYSTERIOUS";
 
 // Pure driftstones yield exactly one skill; do not key off the zh name,
 // which changes under a locale overlay.
-const isPure = (stone: Driftstone) => stone.skills.length === 1;
+const isPure = (stone: Driftstone) => !stone.weightUnknown && stone.skills.length === 1;
 
 export default function DriftGuide({ data }: Props) {
   const { locale, t } = useI18n();
@@ -79,14 +79,16 @@ export default function DriftGuide({ data }: Props) {
     [data.driftstones, locale, targetIds],
   );
 
-  const coloredCount = data.driftstones.filter((stone) => !isPure(stone)).length;
-  const pureCount = data.driftstones.length - coloredCount;
+  const mysteriousCount = data.driftstones.filter((stone) => stone.weightUnknown).length;
+  const pureCount = data.driftstones.filter(isPure).length;
+  const coloredCount = data.driftstones.length - pureCount - mysteriousCount;
 
   const visibleStones = useMemo(() => {
     const needle = stoneQuery.trim().toLowerCase();
     return data.driftstones.filter((stone) => {
-      if (category === "COLORED" && isPure(stone)) return false;
+      if (category === "COLORED" && (isPure(stone) || stone.weightUnknown)) return false;
       if (category === "PURE" && !isPure(stone)) return false;
+      if (category === "MYSTERIOUS" && !stone.weightUnknown) return false;
       if (!needle) return true;
       if (stone.name.toLowerCase().includes(needle)) return true;
       if ((stone.aliases ?? "").toLowerCase().includes(needle)) return true;
@@ -108,7 +110,7 @@ export default function DriftGuide({ data }: Props) {
       <div className="page-intro">
         <h1>{t("drift.title")}</h1>
         <p>
-          {t("drift.intro", { total: data.driftstones.length, colored: coloredCount, pure: pureCount, skills: driftSkillIds.size })}
+          {t("drift.intro", { total: data.driftstones.length, colored: coloredCount, pure: pureCount, mysterious: mysteriousCount, skills: driftSkillIds.size })}
         </p>
       </div>
 
@@ -135,7 +137,7 @@ export default function DriftGuide({ data }: Props) {
             {matchingSkills.map((skill) => (
               <button key={skill.id} className="drift-match-item" onClick={() => addTarget(skill.id)}>
                 <span className="drift-match-name">{skill.name}</span>
-                <span className="chip skill">{t("drift.bestChance", { percent: formatPercent(bestProbability(skill.id)) })}</span>
+                <span className="chip skill">{bestProbability(skill.id) > 0 ? t("drift.bestChance", { percent: formatPercent(bestProbability(skill.id)) }) : t("drift.weightUnknown")}</span>
                 <span className="drift-match-add">{t("drift.addTarget")}</span>
               </button>
             ))}
@@ -190,7 +192,11 @@ export default function DriftGuide({ data }: Props) {
         </div>
 
         {targetIds.length > 0 && rows.length === 0 && (
-          <div className="empty-hint">{t("drift.noStoneForTargets")}</div>
+          <div className="empty-hint">
+            {targetIds.some((id) => data.driftstones.some((stone) => stone.weightUnknown && stone.skills.some(([skillId]) => skillId === id)))
+              ? t("drift.weightUnknownNote")
+              : t("drift.noStoneForTargets")}
+          </div>
         )}
 
         <div className="drift-rows">
@@ -265,6 +271,9 @@ export default function DriftGuide({ data }: Props) {
         <button className={category === "PURE" ? "active" : ""} onClick={() => setCategory("PURE")}>
           {t("drift.pureCount", { count: pureCount })}
         </button>
+        <button className={category === "MYSTERIOUS" ? "active" : ""} onClick={() => setCategory("MYSTERIOUS")}>
+          {t("drift.mysteriousCount", { count: mysteriousCount })}
+        </button>
       </div>
 
       <div className="result-count">{t("drift.count", { count: visibleStones.length })}</div>
@@ -288,9 +297,9 @@ export default function DriftGuide({ data }: Props) {
           return (
             <article key={stone.id} className="card drift-card">
               <div className="drift-card-head">
-                <img src={thumb(stone.image, 80)} alt="" loading="lazy" />
+                {stone.image && <img src={thumb(stone.image, 80)} alt="" loading="lazy" />}
                 <h3>{stone.name}</h3>
-                <span className="chip muted">{pure ? t("drift.pureChip") : t("drift.skillCountChip", { count: stone.skills.length })}</span>
+                <span className="chip muted">{stone.weightUnknown ? t("drift.featuredChip") : pure ? t("drift.pureChip") : t("drift.skillCountChip", { count: stone.skills.length })}</span>
               </div>
 
               {pure ? (
@@ -305,10 +314,10 @@ export default function DriftGuide({ data }: Props) {
                   <div className="drift-top-skills">
                     {pool.slice(0, 3).map(([id, , weight]) => (
                       <span key={id} className="chip skill">
-                        {skillById.get(id)?.name ?? id} {formatPercent(weight / totalWeight)}
+                        {skillById.get(id)?.name ?? id}{stone.weightUnknown ? "" : ` ${formatPercent(weight / totalWeight)}`}
                       </span>
                     ))}
-                    <span className="drift-top-note">{t("drift.top3Note")}</span>
+                    <span className="drift-top-note">{stone.weightUnknown ? t("drift.weightUnknownNote") : t("drift.top3Note")}</span>
                   </div>
                   {matchedSkills.length > 0 && (
                     <div className="source-line">
@@ -339,9 +348,9 @@ export default function DriftGuide({ data }: Props) {
                               {isTarget && <span className="chip drift-badge-best">{t("drift.targetBadge")}</span>}
                             </span>
                             <span className="drift-pool-bar">
-                              <span style={{ width: `${Math.max(4, (weight / pool[0][2]) * 100)}%` }} />
+                              <span style={{ width: `${stone.weightUnknown ? 0 : Math.max(4, (weight / pool[0][2]) * 100)}%` }} />
                             </span>
-                            <b>{formatPercent(probability)}</b>
+                            <b>{stone.weightUnknown ? "—" : formatPercent(probability)}</b>
                           </button>
                         );
                       })}
