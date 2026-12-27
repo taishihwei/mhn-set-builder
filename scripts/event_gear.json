@@ -5776,6 +5776,513 @@
  ],
  "driftstones": [
   {
+   "id": "MYSTERIOUS_A",
+   "name": "神秘漂流石【A】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "DRAGON_ATTACK",
+     1,
+     0
+    ],
+    [
+     "CRITICAL_BOOST",
+     1,
+     0
+    ],
+    [
+     "PERFECT_EVADE_ATTACK_BOOST",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_B",
+   "name": "神秘漂流石【B】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "BLAST_ATTACK",
+     1,
+     0
+    ],
+    [
+     "PARTBREAKER",
+     1,
+     0
+    ],
+    [
+     "PERFECT_EVADE_ATTACK_BOOST",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_C",
+   "name": "神秘漂流石【C】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "FIRE_ATTACK",
+     1,
+     0
+    ],
+    [
+     "WATER_ATTACK",
+     1,
+     0
+    ],
+    [
+     "THUNDER_ATTACK",
+     1,
+     0
+    ],
+    [
+     "ICE_ATTACK",
+     1,
+     0
+    ],
+    [
+     "DRAGON_ATTACK",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_D",
+   "name": "神秘漂流石【D】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "HEAD_ON_FIGHT",
+     1,
+     0
+    ],
+    [
+     "MOVE_FORWARD_STRENGTHEN",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_E",
+   "name": "神秘漂流石【E】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "PART_BREAK_SPECIAL_BOOST",
+     1,
+     0
+    ],
+    [
+     "FIGHTING_SPIRIT",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_F",
+   "name": "神秘漂流石【F】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "COALESCENCE",
+     1,
+     0
+    ],
+    [
+     "LATENT_POWER",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_G",
+   "name": "神秘漂流石【G】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "CRITICAL_BOOST",
+     1,
+     0
+    ],
+    [
+     "CRITICAL_EYE",
+     1,
+     0
+    ],
+    [
+     "WEAKNESS_EXPLOIT",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_H",
+   "name": "神秘漂流石【H】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "PERFECT_EVADE_AILMENTS_ATTACK_BOOST",
+     1,
+     0
+    ],
+    [
+     "ABNORMAL_STATUS_ENHANCEMENT",
+     1,
+     0
+    ],
+    [
+     "BLAST_ATTACK",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_I",
+   "name": "神秘漂流石【I】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "JUST_CHARGE",
+     1,
+     0
+    ],
+    [
+     "HEAD_ON_FIGHT",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_J",
+   "name": "神秘漂流石【J】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "BURST_DODGER",
+     1,
+     0
+    ],
+    [
+     "FIGHTING_SPIRIT",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_K",
+   "name": "神秘漂流石【K】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "CHARGE_MASTER",
+     1,
+     0
+    ],
+    [
+     "FOCUS",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_L",
+   "name": "神秘漂流石【L】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "RESUSCITATE",
+     1,
+     0
+    ],
+    [
+     "COALESCENCE",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_M",
+   "name": "神秘漂流石【M】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "CRITICAL_RANGE_BOOST",
+     1,
+     0
+    ],
+    [
+     "BURST",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_N",
+   "name": "神秘漂流石【N】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "GUARD_REFLECT",
+     1,
+     0
+    ],
+    [
+     "HEAD_ON_FIGHT",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_O",
+   "name": "神秘漂流石【O】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "MORPH_BOOST",
+     1,
+     0
+    ],
+    [
+     "BURST",
+     1,
+     0
+    ],
+    [
+     "CRITICAL_BOOST",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_P",
+   "name": "神秘漂流石【P】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "PARTBREAKER",
+     1,
+     0
+    ],
+    [
+     "PART_BREAK_SPECIAL_BOOST",
+     1,
+     0
+    ],
+    [
+     "SPECIAL_BOOST",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_Q",
+   "name": "神秘漂流石【Q】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "COUNTER_ATTACK_STRENGTH",
+     1,
+     0
+    ],
+    [
+     "HEAD_ON_FIGHT",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_R",
+   "name": "神秘漂流石【R】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "MOVE_FORWARD_STRENGTHEN",
+     1,
+     0
+    ],
+    [
+     "BURST",
+     1,
+     0
+    ],
+    [
+     "GUARD_REFLECT",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_S",
+   "name": "神秘漂流石【S】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "HEAVY_BLOW",
+     1,
+     0
+    ],
+    [
+     "FIGHTING_SPIRIT",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_T",
+   "name": "神秘漂流石【T】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "BREAK_ATTACK_BOOST",
+     1,
+     0
+    ],
+    [
+     "COUNTER_ATTACK_STRENGTH",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_U",
+   "name": "神秘漂流石【U】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "BUILDUP_BOOST",
+     1,
+     0
+    ],
+    [
+     "ARTILLERY",
+     1,
+     0
+    ],
+    [
+     "SPECIAL_BOOST",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_V",
+   "name": "神秘漂流石【V】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "ICE_ATTACK",
+     1,
+     0
+    ],
+    [
+     "CRITICAL_RANGE_BOOST",
+     1,
+     0
+    ],
+    [
+     "CHARGE_MASTER",
+     1,
+     0
+    ],
+    [
+     "PARTBREAKER",
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "MYSTERIOUS_W",
+   "name": "神秘漂流石【W】",
+   "points": 1,
+   "image": "",
+   "weightUnknown": true,
+   "skills": [
+    [
+     "WATER_ATTACK",
+     1,
+     0
+    ],
+    [
+     "BURST",
+     1,
+     0
+    ],
+    [
+     "RESUSCITATE",
+     1,
+     0
+    ]
+   ]
+  },
+  {
    "id": "MYSTERIOUS_X",
    "name": "神秘漂流石【X】",
    "points": 1,

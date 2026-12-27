@@ -339,6 +339,18 @@ describe("bundled game data integrity", () => {
     expect(stone?.skills.every(([, , weight]) => weight === 0)).toBe(true);
   });
 
+  it("mysterious driftstones A-W list official featured skills with unpublished weights", () => {
+    const mysterious = data.driftstones.filter((entry) => entry.weightUnknown);
+    expect(mysterious.map((entry) => entry.id)).toEqual(
+      Array.from({ length: 24 }, (_, index) => `MYSTERIOUS_${String.fromCharCode(65 + index)}`),
+    );
+    expect(
+      mysterious.every((entry) => entry.skills.length >= 2 && entry.skills.every(([, , weight]) => weight === 0)),
+    ).toBe(true);
+    const stoneO = data.driftstones.find((entry) => entry.id === "MYSTERIOUS_O");
+    expect(stoneO?.skills.map(([id]) => id)).toEqual(["MORPH_BOOST", "BURST", "CRITICAL_BOOST"]);
+  });
+
   it("every weapon and armor piece carries a chronological series order", () => {
     expect(data.weapons.every((entry) => typeof entry.seriesOrder === "number" && entry.seriesOrder > 0)).toBe(true);
     expect(data.armor.every((entry) => typeof entry.seriesOrder === "number" && entry.seriesOrder > 0)).toBe(true);

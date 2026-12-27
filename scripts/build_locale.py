@@ -354,9 +354,11 @@ STYLE_NAMES_JA = {
 }
 
 # Event driftstones absent from the official guide site (see event_gear.json).
+# Featured skills per the official help page "Skills Obtainable from
+# Mysterious Driftstones"; full pools/probabilities are unpublished.
 EVENT_DRIFTSTONE_NAMES = {
-    "en": {"MYSTERIOUS_X": "Mysterious Driftstone X"},
-    "ja": {"MYSTERIOUS_X": "なぞの漂流石【X】"},
+    "en": {"MYSTERIOUS_A": "Mysterious Driftstone A", "MYSTERIOUS_B": "Mysterious Driftstone B", "MYSTERIOUS_C": "Mysterious Driftstone C", "MYSTERIOUS_D": "Mysterious Driftstone D", "MYSTERIOUS_E": "Mysterious Driftstone E", "MYSTERIOUS_F": "Mysterious Driftstone F", "MYSTERIOUS_G": "Mysterious Driftstone G", "MYSTERIOUS_H": "Mysterious Driftstone H", "MYSTERIOUS_I": "Mysterious Driftstone I", "MYSTERIOUS_J": "Mysterious Driftstone J", "MYSTERIOUS_K": "Mysterious Driftstone K", "MYSTERIOUS_L": "Mysterious Driftstone L", "MYSTERIOUS_M": "Mysterious Driftstone M", "MYSTERIOUS_N": "Mysterious Driftstone N", "MYSTERIOUS_O": "Mysterious Driftstone O", "MYSTERIOUS_P": "Mysterious Driftstone P", "MYSTERIOUS_Q": "Mysterious Driftstone Q", "MYSTERIOUS_R": "Mysterious Driftstone R", "MYSTERIOUS_S": "Mysterious Driftstone S", "MYSTERIOUS_T": "Mysterious Driftstone T", "MYSTERIOUS_U": "Mysterious Driftstone U", "MYSTERIOUS_V": "Mysterious Driftstone V", "MYSTERIOUS_W": "Mysterious Driftstone W", "MYSTERIOUS_X": "Mysterious Driftstone X"},
+    "ja": {"MYSTERIOUS_A": "なぞの漂流石【A】", "MYSTERIOUS_B": "なぞの漂流石【B】", "MYSTERIOUS_C": "なぞの漂流石【C】", "MYSTERIOUS_D": "なぞの漂流石【D】", "MYSTERIOUS_E": "なぞの漂流石【E】", "MYSTERIOUS_F": "なぞの漂流石【F】", "MYSTERIOUS_G": "なぞの漂流石【G】", "MYSTERIOUS_H": "なぞの漂流石【H】", "MYSTERIOUS_I": "なぞの漂流石【I】", "MYSTERIOUS_J": "なぞの漂流石【J】", "MYSTERIOUS_K": "なぞの漂流石【K】", "MYSTERIOUS_L": "なぞの漂流石【L】", "MYSTERIOUS_M": "なぞの漂流石【M】", "MYSTERIOUS_N": "なぞの漂流石【N】", "MYSTERIOUS_O": "なぞの漂流石【O】", "MYSTERIOUS_P": "なぞの漂流石【P】", "MYSTERIOUS_Q": "なぞの漂流石【Q】", "MYSTERIOUS_R": "なぞの漂流石【R】", "MYSTERIOUS_S": "なぞの漂流石【S】", "MYSTERIOUS_T": "なぞの漂流石【T】", "MYSTERIOUS_U": "なぞの漂流石【U】", "MYSTERIOUS_V": "なぞの漂流石【V】", "MYSTERIOUS_W": "なぞの漂流石【W】", "MYSTERIOUS_X": "なぞの漂流石【X】"},
 }
 
 # Per-locale event/style name tables: (event names, event skill names,
