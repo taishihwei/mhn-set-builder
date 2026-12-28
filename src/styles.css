@@ -1087,6 +1087,63 @@ html[lang="en"] .nav button {
   letter-spacing: 0.08em;
 }
 
+.chip.key-part {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.drop-focus {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.drop-focus-title {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.drop-focus-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 4px 0;
+  font-size: 12.5px;
+}
+
+.drop-rare {
+  min-width: 52px;
+  color: #9aa3a1;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+}
+
+.drop-rare.key {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.drop-parts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.drop-items {
+  color: #cfd3d2;
+}
+
+.drop-note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #9aa3a1;
+}
+
 /* ---------------------------------------------------------------- skills view */
 
 .skill-grid {

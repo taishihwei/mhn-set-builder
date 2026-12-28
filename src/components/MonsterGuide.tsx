@@ -3,6 +3,7 @@ import Modal from "./Modal";
 import { elementIcon, elementStyle, thumb } from "../lib/ui";
 import type { ElementCode, GameData, Monster } from "../types";
 import { useI18n } from "../lib/i18n";
+import { DROP_PARTS } from "../lib/dropParts";
 
 interface Props {
   data: GameData;
@@ -154,17 +155,50 @@ export default function MonsterGuide({ data }: Props) {
               <dl className="info-row" style={{ margin: 0 }}>
                 <dt>{t("monsters.breakableParts")}</dt>
                 <dd>
-                  {selected.parts.map((part) => (
-                    <span key={part.name} className="chip">
-                      {part.name}
-                      {part.break === "SEVER_ONLY" ? t("monsters.severOnly") : part.break === "BLUNT_ONLY" ? t("monsters.bluntOnly") : ""}
-                    </span>
-                  ))}
+                  {selected.parts.map((part, index) => {
+                    const focus = DROP_PARTS[selected.id];
+                    const isKey =
+                      (focus?.[6]?.includes(index) ?? false) || (focus?.[5]?.includes(index) ?? false);
+                    return (
+                      <span key={part.name} className={isKey ? "chip key-part" : "chip"}>
+                        {part.name}
+                        {part.break === "SEVER_ONLY" ? t("monsters.severOnly") : part.break === "BLUNT_ONLY" ? t("monsters.bluntOnly") : ""}
+                      </span>
+                    );
+                  })}
                   {selected.parts.length === 0 && <span className="chip muted">{t("common.none")}</span>}
                 </dd>
               </dl>
               <div>
                 <h3 style={{ fontSize: 14, marginBottom: 8, color: "var(--gold)" }}>{t("monsters.materials")}</h3>
+                {DROP_PARTS[selected.id] && (
+                  <div className="drop-focus">
+                    <div className="drop-focus-title">{t("monsters.dropFocus")}</div>
+                    {([6, 5, 4, 3, 2] as const)
+                      .filter((rarity) => DROP_PARTS[selected.id]?.[rarity]?.length)
+                      .map((rarity) => (
+                        <div key={rarity} className="drop-focus-row">
+                          <span className={rarity >= 5 ? "drop-rare key" : "drop-rare"}>RARE{rarity}</span>
+                          <span className="drop-parts">
+                            {DROP_PARTS[selected.id]![rarity]!.map((index) => (
+                              <span key={index} className={rarity >= 5 ? "chip key-part" : "chip"}>
+                                {selected.parts[index]?.name}
+                              </span>
+                            ))}
+                          </span>
+                          {rarity < 6 && (
+                            <span className="drop-items">
+                              {selected.items
+                                .filter((item) => item.rarity === rarity)
+                                .map((item) => item.name)
+                                .join("、")}
+                            </span>
+                          )}
+                        </div>
+                      ))}
+                    <p className="drop-note">{t("monsters.dropNote")}</p>
+                  </div>
+                )}
                 <div className="item-grid">
                   {selected.items.map((item) => (
                     <div key={item.name} className="item-chip">
