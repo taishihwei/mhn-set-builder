@@ -2,8 +2,8 @@ import type { View } from "../App";
 import { LOCALES, useI18n, type Locale, type MessageKey } from "../lib/i18n";
 
 const NAV: { id: View; labelKey: MessageKey }[] = [
-  { id: "builder", labelKey: "nav.builder" },
   { id: "community", labelKey: "nav.community" },
+  { id: "builder", labelKey: "nav.builder" },
   { id: "monsters", labelKey: "nav.monsters" },
   { id: "skills", labelKey: "nav.skills" },
   { id: "driftstones", labelKey: "nav.driftstones" },
@@ -19,7 +19,7 @@ export default function Header({ view, onChange }: Props) {
   const { locale, t, setLocale } = useI18n();
   return (
     <header className="site-header">
-      <button className="brand" onClick={() => onChange("builder")} aria-label={t("nav.brandAria")}>
+      <button className="brand" onClick={() => onChange("community")} aria-label={t("nav.brandAria")}>
         <span className="brand-mark">
           <span>MHN</span>
         </span>

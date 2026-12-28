@@ -36,7 +36,8 @@ export default function App() {
   const [overlay, setOverlay] = useState<LocaleOverlay | null>(null);
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
   const [error, setError] = useState("");
-  const [view, setView] = useState<View>("builder");
+  // Landing page is the community builds; a shared #b= link still opens the builder.
+  const [view, setView] = useState<View>(() => (buildFromLocation() ? "builder" : "community"));
   const [build, setBuild] = useState<Build>(() => buildFromLocation() ?? emptyBuild());
   const [toast, setToast] = useState("");
   const [communityHighlight, setCommunityHighlight] = useState<string | null>(null);
