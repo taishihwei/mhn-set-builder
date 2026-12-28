@@ -1310,6 +1310,7 @@ html[lang="en"] .nav button {
     order: 3;
     width: 100%;
     margin-left: 0;
+    flex-wrap: nowrap;
     overflow-x: auto;
     padding: 2px 0;
     scrollbar-width: none;
@@ -3108,6 +3109,12 @@ select {
   gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 14px;
+}
+
+.drift-calc-head .chip {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.5;
 }
 
 .drift-calc-head h2,
