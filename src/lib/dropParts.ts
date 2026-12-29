@@ -1,12 +1,17 @@
 /**
  * Breakable-part -> material rarity mapping (which part to break for which rarity).
  * R6 parts: GameWith monster pages ("レア6素材を入手できる部位破壊場所"), fetched 2026-12-29.
+ * Season 12 monsters GameWith does not cover yet: e-TIM's monster pages
+ * (acidicglavenus tail, daimyohermitaur shell) and the official community
+ * topic / official X break-recommendation table (violetmizutsune tail),
+ * checked 2026-12-29.
  * R2-R5 parts: Gamerch MHNow wiki drop-rate table (gamerch.com/mh-now/802058), 24 monsters.
  * Values are indexes into monster.parts (same order in every locale overlay).
  * Monsters/rarities without a verified source are absent rather than guessed;
  * official drop probabilities are undisclosed.
  */
 export const DROP_PARTS: Record<string, Partial<Record<2 | 3 | 4 | 5 | 6, number[]>>> = {
+  acidicglavenus: { 6: [3] },
   aknosom: { 6: [3] },
   almudron: { 6: [0] },
   anjanath: { 6: [3], 5: [3], 4: [1, 2], 3: [0], 2: [3] },
@@ -27,6 +32,7 @@ export const DROP_PARTS: Record<string, Partial<Record<2 | 3 | 4 | 5 | 6, number
   chameleos: { 6: [0] },
   chatacabra: { 6: [0, 1] },
   coralpukeipukei: { 6: [4], 5: [0], 4: [2, 3], 3: [0], 2: [4] },
+  daimyohermitaur: { 6: [2, 3] },
   deviljho: { 6: [0], 5: [0], 4: [1], 3: [1], 2: [2] },
   diablos: { 6: [0, 1], 5: [3], 4: [2], 3: [2], 2: [3] },
   ebonyodogaron: { 6: [1] },
@@ -73,6 +79,7 @@ export const DROP_PARTS: Record<string, Partial<Record<2 | 3 | 4 | 5 | 6, number
   tobikadachi: { 6: [3], 5: [3], 4: [2], 3: [2], 2: [0] },
   tzitziyaku: { 6: [0], 5: [0], 4: [0], 3: [0] },
   velkhana: { 6: [0] },
+  violetmizutsune: { 6: [4] },
   vipertobikadachi: { 6: [3] },
   volvidon: { 6: [0] },
   zinogre: { 5: [0, 1], 4: [3], 3: [2], 2: [4] },
