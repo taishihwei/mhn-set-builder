@@ -1258,6 +1258,42 @@ html[lang="en"] .nav button {
   font-weight: 500;
 }
 
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.about-stat {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 12px 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  text-align: center;
+}
+
+.about-stat b {
+  color: var(--gold-bright);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.about-stat b small {
+  margin-left: 2px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.about-stat span {
+  color: var(--muted, #9aa3a1);
+  font-size: 12px;
+}
+
 /* ---------------------------------------------------------------- toast / misc */
 
 .toast {

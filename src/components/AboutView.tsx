@@ -24,6 +24,13 @@ export default function AboutView({ data, counts }: Props) {
       : locale === "ja"
         ? "monsterhunternow.com/ja"
         : "monsterhunternow.com/zh";
+  const stats = [
+    { labelKey: "about.weaponLabel", countKey: "about.weaponCount", count: counts.weapons ?? 0 },
+    { labelKey: "about.armorLabel", countKey: "about.armorCount", count: counts.armor ?? 0 },
+    { labelKey: "about.skillLabel", countKey: "about.skillCount", count: counts.skills ?? 0 },
+    { labelKey: "about.monsterLabel", countKey: "about.monsterCount", count: counts.monsters ?? 0 },
+    { labelKey: "about.driftstoneLabel", countKey: "about.driftstoneCount", count: counts.driftstones ?? 0 },
+  ] as const;
   return (
     <div>
       <div className="page-intro">
@@ -50,35 +57,22 @@ export default function AboutView({ data, counts }: Props) {
                 <span>{t("about.updated")}</span>
                 <b>{updated}</b>
               </li>
-              <li>
-                <span>{t("about.repo")}</span>
-                <b>
-                  <a href="https://github.com/taishihwei/mhn-set-builder" target="_blank" rel="noreferrer">
-                    GitHub・mhn-set-builder
-                  </a>
-                </b>
-              </li>
-              <li>
-                <span>{t("about.armorLabel")}</span>
-                <b>{t("about.armorCount", { count: counts.armor ?? 0 })}</b>
-              </li>
-              <li>
-                <span>{t("about.weaponLabel")}</span>
-                <b>{t("about.weaponCount", { count: counts.weapons ?? 0 })}</b>
-              </li>
-              <li>
-                <span>{t("about.skillLabel")}</span>
-                <b>{t("about.skillCount", { count: counts.skills ?? 0 })}</b>
-              </li>
-              <li>
-                <span>{t("about.monsterLabel")}</span>
-                <b>{t("about.monsterCount", { count: counts.monsters ?? 0 })}</b>
-              </li>
-              <li>
-                <span>{t("about.driftstoneLabel")}</span>
-                <b>{t("about.driftstoneCount", { count: counts.driftstones ?? 0 })}</b>
-              </li>
             </ul>
+            <div className="about-stats">
+              {stats.map((stat) => {
+                const countText = t(stat.countKey, { count: stat.count });
+                const unit = countText.replace(String(stat.count), "").trim();
+                return (
+                  <div className="about-stat" key={stat.labelKey}>
+                    <b>
+                      {stat.count}
+                      {unit ? <small>{unit}</small> : null}
+                    </b>
+                    <span>{t(stat.labelKey)}</span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 
