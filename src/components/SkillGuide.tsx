@@ -108,7 +108,6 @@ export default function SkillGuide({ data }: Props) {
                   ? `${t("skills.armorSource", { names: armor.slice(0, 6).join("、") })}${armor.length > 6 ? t("skills.armorSourceMore", { count: armor.length }) : ""}`
                   : t("skills.armorSourceNone")}
                 {source && source.weapons > 0 ? t("skills.weaponSource", { count: source.weapons }) : ""}
-                {source && source.weapons > 0 ? t("skills.weaponSource", { count: source.weapons }) : ""}
               </div>
             </article>
           );
