@@ -5,6 +5,7 @@ import {
   apiBase,
   clearAdminToken,
   CommunityApiError,
+  listCommunityBuilds,
   loadAdminToken,
   saveAdminToken,
 } from "./community";
@@ -245,5 +246,30 @@ describe("sortSkillTotals", () => {
       "反彈",
       "果敢",
     ]);
+  });
+});
+
+describe("listCommunityBuilds retry", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("retries once after a 5xx response", async () => {
+    let calls = 0;
+    vi.stubGlobal("fetch", async () => {
+      calls++;
+      if (calls === 1) return { ok: false, status: 500, json: async () => ({}) };
+      return { ok: true, status: 200, json: async () => ({ builds: [], total: 0, limit: 20, offset: 0 }) };
+    });
+    await expect(listCommunityBuilds({})).resolves.toMatchObject({ total: 0 });
+    expect(calls).toBe(2);
+  });
+
+  it("retries once after a network error, then surfaces failure", async () => {
+    let calls = 0;
+    vi.stubGlobal("fetch", async () => {
+      calls++;
+      throw new Error("offline");
+    });
+    await expect(listCommunityBuilds({})).rejects.toMatchObject({ code: "network" });
+    expect(calls).toBe(2);
   });
 });

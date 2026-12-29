@@ -46,17 +46,28 @@ let schemaReady = null;
 export function ensureSchema(db) {
   if (!schemaReady) {
     schemaReady = (async () => {
-      await db.batch(DDL.map((sql) => db.prepare(sql)));
+      try {
+        await db.batch(DDL.map((sql) => db.prepare(sql)));
+      } catch (error) {
+        // The DDL batch is a write and can fail transiently (observed as
+        // Worker exception 1101 from some colos) even though the tables
+        // already exist in production. Only fail when the schema is
+        // actually missing.
+        try {
+          await db.prepare("SELECT 1 FROM builds LIMIT 1").first();
+          return;
+        } catch {
+          schemaReady = null;
+          throw error;
+        }
+      }
       // Migration for databases created before source_url existed.
       try {
         await db.prepare("ALTER TABLE builds ADD COLUMN source_url TEXT").run();
       } catch {
         /* column already exists */
       }
-    })().catch((error) => {
-      schemaReady = null;
-      throw error;
-    });
+    })();
   }
   return schemaReady;
 }

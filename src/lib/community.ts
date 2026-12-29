@@ -50,18 +50,33 @@ export class CommunityApiError extends Error {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  let response: Response;
-  try {
-    response = await fetch(`${base()}${path}`, {
-      ...init,
-      headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
-    });
-  } catch {
-    throw new CommunityApiError("network", 0);
+  const isGet = !init?.method || init.method === "GET";
+  // GETs retry once: a transient Worker/colo failure (e.g. during a
+  // deployment switch) should not surface as a load error.
+  for (let attempt = 0; ; attempt++) {
+    let response: Response;
+    try {
+      response = await fetch(`${base()}${path}`, {
+        ...init,
+        headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
+      });
+    } catch {
+      if (isGet && attempt === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        continue;
+      }
+      throw new CommunityApiError("network", 0);
+    }
+    const body = (await response.json().catch(() => ({}))) as { error?: string } & T;
+    if (!response.ok) {
+      if (isGet && attempt === 0 && response.status >= 500) {
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        continue;
+      }
+      throw new CommunityApiError(body.error ?? "unknown", response.status);
+    }
+    return body;
   }
-  const body = (await response.json().catch(() => ({}))) as { error?: string } & T;
-  if (!response.ok) throw new CommunityApiError(body.error ?? "unknown", response.status);
-  return body;
 }
 
 export interface ListParams {
