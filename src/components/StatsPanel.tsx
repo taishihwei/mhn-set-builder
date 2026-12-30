@@ -23,11 +23,7 @@ export default function StatsPanel({ stats, build, onName, onSave, onClear }: Pr
 
   return (
     <>
-      <section className="panel">
-        <div className="panel-head">
-          <h3>{t("stats.skillsTitle")}</h3>
-          <span className="chip muted">{t("stats.skillsCount", { count: stats.skills.length })}</span>
-        </div>
+      <section className="panel manual-skills-panel">
         {stats.skills.length === 0 ? (
           <div className="empty-hint">
             {t("stats.noSkills")}

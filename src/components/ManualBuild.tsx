@@ -40,6 +40,8 @@ export default function ManualBuild({ data, build, onChange, notify, onPublished
   const indexes = useMemo(() => indexData(data), [data]);
   const stats = useMemo(() => computeStats(data, build), [data, build]);
   const skillName = (id: string) => indexes.skills.get(id)?.name ?? id;
+  const skillsLine = (skills: [string, number][]) =>
+    skills.map(([id, level]) => `${skillName(id)}${level}`).join("・");
   const partName = (part: string) => data.armorParts.find((entry) => entry.id === part)?.name ?? part;
 
   const weapon = build.weapon ? indexes.weapons.get(build.weapon.id) ?? null : null;
@@ -171,6 +173,9 @@ export default function ManualBuild({ data, build, onChange, notify, onPublished
                     : t("search.noStyle")}
                 </button>
               )}
+              {weaponGrade.skills.length > 0 && (
+                <div className="manual-piece-skills">{skillsLine(weaponGrade.skills)}</div>
+              )}
             </>
           ) : (
             <button type="button" className="manual-compact-main" onClick={() => setWeaponOpen(true)}>
@@ -208,6 +213,9 @@ export default function ManualBuild({ data, build, onChange, notify, onPublished
                       </button>
                     );
                   })}
+                  {grade.skills.length > 0 && (
+                    <div className="manual-piece-skills">{skillsLine(grade.skills)}</div>
+                  )}
                 </>
               ) : (
                 <button type="button" className="manual-compact-main" onClick={() => setArmorPart(part)}>
