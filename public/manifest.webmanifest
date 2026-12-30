@@ -1,1 +1,31 @@
-{"background_color":"#0b0e0f","description":"Monster Hunter Now 配裝模擬器：組合武器與五部位防具，即時計算技能總等級，查詢魔物弱點與重點部位。","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icons/icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icons/icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icons/icon-maskable-512.png","type":"image/png"}],"lang":"zh-Hant","name":"MHN 配裝模擬器","scope":".","short_name":"MHN 配裝","start_url":".","theme_color":"#0b0e0f"}
+{
+  "background_color": "#0b0e0f",
+  "description": "Monster Hunter Now 配裝模擬器：組合武器與五部位防具，即時計算技能總等級，查詢魔物弱點與重點部位。",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "zh-Hant",
+  "name": "MHNice",
+  "scope": ".",
+  "short_name": "MHNice",
+  "start_url": ".",
+  "theme_color": "#0b0e0f"
+}
