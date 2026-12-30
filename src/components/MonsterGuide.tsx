@@ -166,7 +166,7 @@ export default function MonsterGuide({ data }: Props) {
                       </span>
                     );
                   })}
-                  {selected.parts.length === 0 && <span className="chip muted">{t("common.none")}</span>}
+                  {selected.parts.length === 0 && <span className="drop-note">{t("monsters.noBreakParts")}</span>}
                 </dd>
               </dl>
               <div>

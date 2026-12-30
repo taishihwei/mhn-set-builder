@@ -4,7 +4,10 @@
  * Season 12 monsters GameWith does not cover yet: e-TIM's monster pages
  * (acidicglavenus tail, daimyohermitaur shell) and the official community
  * topic / official X break-recommendation table (violetmizutsune tail),
- * checked 2026-12-29.
+ * checked 2026-12-29. Zinogre tail: season-9 rare-6 part table
+ * (cross-checked against the other entries, which match GameWith)
+ * and community tail-cut reports, checked 2026-12-30; GameWith's
+ * Zinogre page itself has no rare-6 section.
  * R2-R5 parts: Gamerch MHNow wiki drop-rate table (gamerch.com/mh-now/802058), 24 monsters.
  * Values are indexes into monster.parts (same order in every locale overlay).
  * Monsters/rarities without a verified source are absent rather than guessed;
@@ -82,5 +85,5 @@ export const DROP_PARTS: Record<string, Partial<Record<2 | 3 | 4 | 5 | 6, number
   violetmizutsune: { 6: [4] },
   vipertobikadachi: { 6: [3] },
   volvidon: { 6: [0] },
-  zinogre: { 5: [0, 1], 4: [3], 3: [2], 2: [4] },
+  zinogre: { 6: [4], 5: [0, 1], 4: [3], 3: [2], 2: [4] },
 };
