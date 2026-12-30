@@ -4,3 +4,4 @@ scripts/raw/
 *.tsbuildinfo
 .DS_Store
 shots/
+public/icons/
