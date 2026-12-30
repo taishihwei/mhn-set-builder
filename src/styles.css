@@ -3597,3 +3597,93 @@ select {
   .community-armor-item { font-size: 10px; }
   .community-action-label { display: none; }
 }
+
+/* monster guide: latest chips, sort toggle, two-column mobile cards */
+.monster-latest {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.monster-latest-label {
+  flex: none;
+  font-size: 12px;
+  color: var(--gold-bright);
+}
+
+.monster-latest-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+
+.monster-latest-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.monster-latest-chip {
+  flex: none;
+  cursor: pointer;
+  border: 1px solid var(--line-strong, rgba(214, 178, 98, 0.45));
+  color: var(--gold-bright);
+  background: rgba(214, 178, 98, 0.08);
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.monster-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.monster-list-head .result-count {
+  margin-bottom: 0;
+}
+
+.monster-sort {
+  display: flex;
+  flex: none;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.monster-sort button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.monster-sort button.active {
+  background: rgba(214, 178, 98, 0.16);
+  color: var(--gold-bright);
+}
+
+@media (max-width: 720px) {
+  .monster-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .monster-info {
+    padding: 8px 10px 10px;
+  }
+
+  .monster-info strong {
+    font-size: 14.5px;
+  }
+
+  .monster-weak {
+    margin-top: 6px;
+  }
+}

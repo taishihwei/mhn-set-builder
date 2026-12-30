@@ -13,11 +13,21 @@ export default function MonsterGuide({ data }: Props) {
   const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [weakness, setWeakness] = useState("ALL");
+  const [sort, setSort] = useState<"newest" | "debut">("newest");
   const [selected, setSelected] = useState<Monster | null>(null);
+
+  const byNewest = useMemo(
+    () =>
+      [...data.monsters].sort(
+        (a, b) => (b.release ?? "").localeCompare(a.release ?? "") || b.order - a.order,
+      ),
+    [data.monsters],
+  );
+  const latest = byNewest.slice(0, 8);
 
   const results = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return data.monsters.filter((monster) => {
+    const filtered = data.monsters.filter((monster) => {
       if (weakness !== "ALL" && !monster.weakness.includes(weakness as ElementCode)) return false;
       if (!needle) return true;
       return (
@@ -26,7 +36,12 @@ export default function MonsterGuide({ data }: Props) {
         (monster.aliases ?? "").toLowerCase().includes(needle)
       );
     });
-  }, [data.monsters, query, weakness]);
+    if (sort === "newest") {
+      const rank = new Map(byNewest.map((monster, index) => [monster.id, index]));
+      filtered.sort((a, b) => (rank.get(a.id) ?? 0) - (rank.get(b.id) ?? 0));
+    }
+    return filtered;
+  }, [data.monsters, query, weakness, sort, byNewest]);
 
   return (
     <div>
@@ -45,6 +60,17 @@ export default function MonsterGuide({ data }: Props) {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
+      </div>
+
+      <div className="monster-latest">
+        <span className="monster-latest-label">{t("monsters.latest")}</span>
+        <div className="monster-latest-chips">
+          {latest.map((monster) => (
+            <button key={monster.id} className="chip monster-latest-chip" onClick={() => setSelected(monster)}>
+              {monster.name}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="tabs">
@@ -67,7 +93,17 @@ export default function MonsterGuide({ data }: Props) {
         })}
       </div>
 
-      <div className="result-count">{t("monsters.count", { count: results.length })}</div>
+      <div className="monster-list-head">
+        <div className="result-count">{t("monsters.count", { count: results.length })}</div>
+        <div className="monster-sort">
+          <button className={sort === "newest" ? "active" : ""} onClick={() => setSort("newest")}>
+            {t("monsters.sortNewest")}
+          </button>
+          <button className={sort === "debut" ? "active" : ""} onClick={() => setSort("debut")}>
+            {t("monsters.sortDebut")}
+          </button>
+        </div>
+      </div>
 
       <div className="monster-grid">
         {results.map((monster) => (
