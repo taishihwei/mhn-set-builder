@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Header from "./components/Header";
 import Builder from "./components/Builder";
 import MonsterGuide from "./components/MonsterGuide";
+import WeaponGuide from "./components/WeaponGuide";
 import SkillGuide from "./components/SkillGuide";
 import DriftGuide from "./components/DriftGuide";
 import CommunityBuilds from "./components/CommunityBuilds";
@@ -17,7 +18,7 @@ import {
 import { applyLocale, loadLocaleOverlay, type LocaleOverlay } from "./lib/localeData";
 import type { Build, GameData } from "./types";
 
-export type View = "builder" | "monsters" | "skills" | "driftstones" | "community" | "about";
+export type View = "builder" | "monsters" | "weapons" | "skills" | "driftstones" | "community" | "about";
 
 function initialLocale(): Locale {
   try {
@@ -183,6 +184,7 @@ export default function App() {
             />
           )}
           {view === "monsters" && <MonsterGuide data={data} />}
+          {view === "weapons" && <WeaponGuide data={data} />}
           {view === "skills" && <SkillGuide data={data} />}
           {view === "driftstones" && <DriftGuide data={data} />}
           {view === "community" && (

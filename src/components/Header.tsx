@@ -5,6 +5,7 @@ const NAV: { id: View; labelKey: MessageKey }[] = [
   { id: "community", labelKey: "nav.community" },
   { id: "builder", labelKey: "nav.builder" },
   { id: "monsters", labelKey: "nav.monsters" },
+  { id: "weapons", labelKey: "nav.weapons" },
   { id: "skills", labelKey: "nav.skills" },
   { id: "driftstones", labelKey: "nav.driftstones" },
   { id: "about", labelKey: "nav.about" },
