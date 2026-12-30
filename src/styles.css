@@ -732,11 +732,14 @@ html[lang="en"] .nav button {
   letter-spacing: 0.1em;
 }
 
+.modal-head .btn {
+  height: 36px;
+  min-height: 36px;
+}
+
 .modal-head .modal-close {
   flex: none;
   width: 36px;
-  height: 36px;
-  min-height: 36px;
   padding: 0;
   font-size: 14px;
   letter-spacing: 0;
