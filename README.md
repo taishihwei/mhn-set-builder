@@ -41,7 +41,7 @@ python3 scripts/build_locale.py  # 產生 public/data/locale-en.json／locale-ja
 ```bash
 pnpm install
 pnpm dev        # http://localhost:3000
-pnpm test       # 核心邏輯與資料完整性測試（Vitest，116 項）
+pnpm test       # 核心邏輯與資料完整性測試（Vitest，117 項）
 pnpm build      # 產生 dist/（含主畫面圖示產生）
 pnpm preview    # 預覽正式建置
 ```

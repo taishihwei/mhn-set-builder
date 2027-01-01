@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n, type Locale, type MessageKey } from "../lib/i18n";
 import { WEAPON_STYLES, styleName } from "../lib/styles";
 import { parseActionInputs, type InputToken } from "../lib/weaponInputs";
@@ -196,10 +196,49 @@ export default function WeaponGuide({ data }: Props) {
   const { locale, t } = useI18n();
   const [guide, setGuide] = useState<WeaponGuideData | null>(cache);
   const [failed, setFailed] = useState(false);
-  const [weaponType, setWeaponType] = useState(data.weaponTypes[0]?.id ?? "");
-  const [tab, setTab] = useState<StyleTab>("base");
+  const initialParams = useMemo(() => new URLSearchParams(window.location.search), []);
+  const [weaponType, setWeaponType] = useState(() => {
+    const fromUrl = initialParams.get("weapon");
+    return data.weaponTypes.some((entry) => entry.id === fromUrl)
+      ? (fromUrl as string)
+      : (data.weaponTypes[0]?.id ?? "");
+  });
+  const [tab, setTab] = useState<StyleTab>(() => {
+    const fromUrl = initialParams.get("style");
+    return fromUrl === "style1" || fromUrl === "style2" ? fromUrl : "base";
+  });
   const [tick, setTick] = useState(0);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const [query, setQuery] = useState("");
+  const [highlight, setHighlight] = useState<string | null>(() => initialParams.get("action"));
+  const highlightRef = useRef<HTMLDivElement | null>(null);
+
+  const syncUrl = (weapon: string, style: StyleTab, action: string | null) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("weapon", weapon);
+    if (style === "base") url.searchParams.delete("style");
+    else url.searchParams.set("style", style);
+    if (action) url.searchParams.set("action", action);
+    else url.searchParams.delete("action");
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  };
+
+  const chooseWeapon = (weapon: string) => {
+    setWeaponType(weapon);
+    setHighlight(null);
+    syncUrl(weapon, tab, null);
+  };
+  const chooseTab = (style: StyleTab) => {
+    setTab(style);
+    setHighlight(null);
+    syncUrl(weaponType, style, null);
+  };
+
+  useEffect(() => {
+    if (highlight && guide) {
+      highlightRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }, [highlight, guide, weaponType, tab]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -237,11 +276,72 @@ export default function WeaponGuide({ data }: Props) {
             : ""
         }`;
 
+  const searchResults = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle || !guide) return [];
+    type Result = { weapon: string; weaponName: string; style: StyleTab; styleName: string; action: string };
+    const nameMatches: Result[] = [];
+    const sectionMatches: Result[] = [];
+    for (const entry of data.weaponTypes) {
+      const sections = guide[entry.id]?.[locale];
+      if (!sections) continue;
+      for (const style of ["base", "style1", "style2"] as StyleTab[]) {
+        const styleLabel =
+          style === "base"
+            ? t("weapons.base")
+            : `${t(style === "style1" ? "weapons.style1" : "weapons.style2")} ${
+                styleName(entry.id, WEAPON_STYLES[entry.id]?.[style === "style1" ? 0 : 1]?.id, locale) ?? ""
+              }`;
+        for (const action of sections[style].actions) {
+          if (!action.desc.trim()) continue;
+          const result = { weapon: entry.id, weaponName: entry.name, style, styleName: styleLabel, action: action.name };
+          if (action.name.toLowerCase().includes(needle)) nameMatches.push(result);
+          else if (entry.name.toLowerCase().includes(needle) || styleLabel.toLowerCase().includes(needle))
+            sectionMatches.push(result);
+        }
+      }
+    }
+    return [...nameMatches, ...sectionMatches].slice(0, 12);
+  }, [query, guide, data.weaponTypes, locale, t]);
+
   return (
     <div>
       <div className="page-intro">
         <h1>{t("weapons.title")}</h1>
         <p>{t("weapons.intro")}</p>
+      </div>
+
+      <div className="weapon-search">
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={t("weapons.searchPlaceholder")}
+          aria-label={t("weapons.searchPlaceholder")}
+        />
+        {query.trim() && (
+          <div className="weapon-search-results">
+            {searchResults.length === 0 && <p>{t("weapons.searchNoResults")}</p>}
+            {searchResults.map((result) => (
+              <button
+                key={`${result.weapon}-${result.style}-${result.action}`}
+                type="button"
+                onClick={() => {
+                  setWeaponType(result.weapon);
+                  setTab(result.style);
+                  setHighlight(result.action);
+                  setQuery("");
+                  syncUrl(result.weapon, result.style, result.action);
+                }}
+              >
+                <strong>{result.action}</strong>
+                <span>
+                  {result.weaponName}・{result.styleName}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="weapon-type-row" role="tablist" aria-label={t("weapons.title")}>
@@ -252,7 +352,7 @@ export default function WeaponGuide({ data }: Props) {
             role="tab"
             aria-selected={entry.id === weaponType}
             className={`weapon-type-chip${entry.id === weaponType ? " active" : ""}`}
-            onClick={() => setWeaponType(entry.id)}
+            onClick={() => chooseWeapon(entry.id)}
           >
             {entry.name}
           </button>
@@ -267,7 +367,7 @@ export default function WeaponGuide({ data }: Props) {
             role="tab"
             aria-selected={tab === value}
             className={`weapon-style-tab${tab === value ? " active" : ""}`}
-            onClick={() => setTab(value)}
+            onClick={() => chooseTab(value)}
           >
             {value === "base"
               ? t("weapons.base")
@@ -314,7 +414,13 @@ export default function WeaponGuide({ data }: Props) {
                   const isExpanded = expanded.has(expandKey);
                   const shownDesc = isExpanded ? action.desc : concise;
                   return (
-                    <div key={index} className={`weapon-action${tokens.length || action.clip ? " has-inputs" : ""}`}>
+                    <div
+                      key={index}
+                      ref={highlight === action.name ? highlightRef : undefined}
+                      className={`weapon-action${tokens.length || action.clip ? " has-inputs" : ""}${
+                        highlight === action.name ? " highlighted" : ""
+                      }`}
+                    >
                       {action.clip ? (
                         <video
                           className="action-clip"

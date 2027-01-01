@@ -3938,6 +3938,15 @@ select {
 @media (prefers-reduced-motion: reduce) {
   .input-symbol, .input-finger, .input-finger::after, .input-stages i, .input-evade, .input-sp { animation: none !important; }
 }
+
+.weapon-search { position: relative; margin: 12px 0 4px; }
+.weapon-search input { width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--text); font-size: 15px; }
+.weapon-search-results { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); background: var(--panel-strong, var(--panel)); border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+.weapon-search-results p { margin: 0; padding: 12px 14px; color: var(--muted); }
+.weapon-search-results button { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 14px; background: none; border: 0; border-top: 1px solid var(--line); color: var(--text); text-align: left; font-size: 15px; cursor: pointer; }
+.weapon-search-results button:first-child { border-top: 0; }
+.weapon-search-results button span { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.weapon-action.highlighted { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
 .weapon-desc-line { display: block; }
 .weapon-guide-intro { margin: 10px 0; line-height: 1.65; }
 .weapon-action-heading { color: var(--gold-bright); font-weight: 700; font-size: 15px; margin: 14px 0 2px; padding-bottom: 4px; border-bottom: 1px solid var(--line-strong); }

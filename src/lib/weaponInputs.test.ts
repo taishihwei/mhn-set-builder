@@ -48,6 +48,22 @@ describe("parseActionInputs", () => {
     expect(parseActionInputs("溜め斬り", "操作方法：長押し（3段階）")).toEqual([{ kind: "hold", stages: 3 }]);
   });
 
+  it("covers core derivation actions via curated prerequisites", () => {
+    expect(parseActionInputs("精準突擊連擊", "後墊步後會自動衍生至飛身躍入斬。").map((t) => t.kind)).toEqual([
+      "evade",
+      "context",
+    ]);
+    expect(parseActionInputs("氣刃無雙斬", "發動時，練氣計量表會減少一定量。").length).toBeGreaterThan(0);
+    expect(parseActionInputs("傾斜您的智慧型手機", "傾斜手機即可瞄準。")).toEqual([
+      { kind: "context", label: "傾斜手機" },
+    ]);
+    // Explicit operation lines still win over name-based curation.
+    expect(parseActionInputs("裝填", "操作方法：防禦(長按)▶向下滑動").map((t) => t.kind)).toEqual([
+      "guard",
+      "swipe-down",
+    ]);
+  });
+
   it("returns nothing for purely explanatory entries", () => {
     expect(parseActionInputs("練氣計量表", "攻擊命中時會積累，達到一定數量時變成紅色。")).toEqual([]);
   });
