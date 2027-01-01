@@ -14,7 +14,18 @@ export default function MonsterGuide({ data }: Props) {
   const [query, setQuery] = useState("");
   const [weakness, setWeakness] = useState("ALL");
   const [sort, setSort] = useState<"newest" | "debut">("newest");
-  const [selected, setSelected] = useState<Monster | null>(null);
+  const [selected, setSelected] = useState<Monster | null>(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("monster");
+    return data.monsters.find((monster) => monster.id === fromUrl) ?? null;
+  });
+
+  const choose = (monster: Monster | null) => {
+    setSelected(monster);
+    const url = new URL(window.location.href);
+    if (monster) url.searchParams.set("monster", monster.id);
+    else url.searchParams.delete("monster");
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  };
 
   const byNewest = useMemo(
     () =>
@@ -66,7 +77,7 @@ export default function MonsterGuide({ data }: Props) {
         <span className="monster-latest-label">{t("monsters.latest")}</span>
         <div className="monster-latest-chips">
           {latest.map((monster) => (
-            <button key={monster.id} className="chip monster-latest-chip" onClick={() => setSelected(monster)}>
+            <button key={monster.id} className="chip monster-latest-chip" onClick={() => choose(monster)}>
               {monster.name}
             </button>
           ))}
@@ -107,7 +118,7 @@ export default function MonsterGuide({ data }: Props) {
 
       <div className="monster-grid">
         {results.map((monster) => (
-          <button key={monster.id} className="monster-card" onClick={() => setSelected(monster)}>
+          <button key={monster.id} className="monster-card" onClick={() => choose(monster)}>
             <div className="monster-cover">
               <img src={thumb(monster.cover, 480)} alt={monster.name} loading="lazy" />
             </div>
@@ -134,7 +145,7 @@ export default function MonsterGuide({ data }: Props) {
       {selected && (
         <Modal
           title={selected.name}
-          onClose={() => setSelected(null)}
+          onClose={() => choose(null)}
         >
           <div className="monster-detail">
             <div>

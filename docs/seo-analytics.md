@@ -18,7 +18,22 @@ MHNice 是單頁應用（SPA）。本文件記錄搜尋引擎入口、流量來�
 
 英文版加 `lang=en`，日文版加 `lang=ja`；例如 `?view=monsters&lang=ja`。前端會同步更新 title、description、canonical、Open Graph、Twitter Card 與 hreflang。canonical 一律指向 `mhnice.pages.dev`，GitHub Pages 鏡像不會和主站競爭索引。
 
-`public/robots.txt` 允許搜尋引擎抓取公開頁面、排除 `/api/`，並宣告 `public/sitemap.xml`。sitemap 收錄 7 個頁籤 × 繁中／英文／日文共 21 個 canonical URL。新增頁籤或改網址時，必須同步更新 `src/lib/seo.ts`、sitemap 與 `src/lib/seo.test.ts`；內容有實質更新時再更新 sitemap 的 `lastmod`。
+`public/robots.txt` 允許搜尋引擎抓取公開頁面、排除 `/api/`，並宣告 sitemap。新增頁籤或改網址時，必須同步更新 `src/lib/seo.ts` 與 `src/lib/seo.test.ts`。
+
+## 實體落地頁（prerender）
+
+`pnpm build` 在 `vite build` 後執行 `scripts/prerender.mjs`，用 `public/data/` 的同一份資料在 `dist/` 產生預渲染靜態頁（繁中在根路徑、英文 `/en/`、日文 `/ja/`）：
+
+| 實體 | 網址規則 | 數量 |
+| --- | --- | --- |
+| 魔物 | `/monsters/<id>/` | 73 × 3 語 |
+| 武器操作 | `/weapons/<type-slug>/<base\|style1\|style2>/`（type 小寫、底線轉連字號） | 14 × 3 段 × 3 語 |
+| 技能 | `/skills/<id-lowercase>/` | 156 × 3 語 |
+| 漂流石 | `/driftstones/<id>/` | 63 × 3 語 |
+
+每頁有獨立 title／description／canonical／hreflang（三語＋x-default）／OG，內容含弱點・部位・素材、動作摘要、各等級效果、鑲嵌機率（未公開者明示），CTA 深連結進 SPA（魔物 `?view=monsters&monster=<id>` 會直接開詳情；武器帶 `weapon`／`style` 參數）。英文 overlay 缺的 2 個技能（彩蛋爆發、破壞王．境地）fallback 繁中，不編造翻譯。
+
+`dist/sitemap.xml` 由 prerender 同步產生：21 個頁籤 URL＋全部落地頁（共 1023 個），`lastmod` 為 build 日期；`public/sitemap.xml` 不再是正式來源（保留作參考）。新增實體只要資料進 `public/data/`，下次 build 自動產生頁面與 sitemap。
 
 ## Cloudflare Web Analytics
 
@@ -40,7 +55,7 @@ https://mhnice.pages.dev/?utm_source=threads&utm_medium=social&utm_campaign=week
 
 1. Google Search Console 新增 **URL-prefix** 資源：`https://mhnice.pages.dev/`。
 2. 選 HTML tag 驗證，把 Google 提供的 `google-site-verification` meta 加入 `index.html` 後再部署一次；不要把未驗證的假 token 先寫進 repo。
-3. 驗證後提交 sitemap：`https://mhnice.pages.dev/sitemap.xml`。
+3. 驗證後提交 sitemap：`https://mhnice.pages.dev/sitemap.xml`（含全部實體落地頁）。
 4. 用 URL Inspection 檢查首頁與 `?view=builder`，確認 canonical 指向 mhnice 主站。
 5. Bing Webmaster Tools 可匯入 Search Console 資源，或以相同 URL-prefix 與 sitemap 設定。
 

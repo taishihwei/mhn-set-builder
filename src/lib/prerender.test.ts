@@ -1,0 +1,70 @@
+import { mkdtempSync, readFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+// @ts-expect-error plain .mjs build script without types
+import { generateLandingPages, parseWeaponStyles, weaponSlug } from "../../scripts/prerender.mjs";
+
+const root = join(__dirname, "../..");
+let outDir: string;
+let result: { pages: number; urls: string[] };
+
+beforeAll(() => {
+  outDir = mkdtempSync(join(tmpdir(), "mhnice-prerender-"));
+  result = generateLandingPages({
+    dataDir: join(root, "public/data"),
+    stylesPath: join(root, "src/lib/styles.ts"),
+    outDir,
+  });
+});
+
+describe("prerender landing pages", () => {
+  it("generates monsters/weapons/skills/driftstones x3 locales", () => {
+    // 73 monsters + 14 weapons x3 segments + 156 skills + 63 driftstones, x3 locales
+    expect(result.pages).toBe((73 + 14 * 3 + 156 + 63) * 3);
+    expect(result.urls).toHaveLength(result.pages + 21);
+  });
+
+  it("writes sitemap with tab + landing URLs", () => {
+    const sitemap = readFileSync(join(outDir, "sitemap.xml"), "utf8");
+    expect(sitemap.match(/<loc>/g)).toHaveLength(result.pages + 21);
+    expect(sitemap).toContain("<loc>https://mhnice.pages.dev/monsters/violetmizutsune/</loc>");
+    expect(sitemap).toContain("<loc>https://mhnice.pages.dev/ja/weapons/insect-glaive/style2/</loc>");
+  });
+
+  it("monster page carries title/canonical/hreflang/CTA", () => {
+    const html = readFileSync(join(outDir, "monsters/violetmizutsune/index.html"), "utf8");
+    expect(html).toContain('<html lang="zh-Hant">');
+    expect(html).toContain("焰狐龍弱點・可破壞部位・素材｜MHNice 魔物圖鑑");
+    expect(html).toContain('<link rel="canonical" href="https://mhnice.pages.dev/monsters/violetmizutsune/" />');
+    expect(html).toContain('hreflang="ja" href="https://mhnice.pages.dev/ja/monsters/violetmizutsune/"');
+    expect(html).toContain('hreflang="x-default"');
+    expect(html).toContain("/?view=monsters&monster=violetmizutsune");
+    expect(html).toContain("冰屬性");
+  });
+
+  it("weapon page deep-links with weapon/style params", () => {
+    const html = readFileSync(join(outDir, "ja/weapons/insect-glaive/style2/index.html"), "utf8");
+    expect(html).toContain("覚蟲撃");
+    expect(html).toContain("/?view=weapon-guide&weapon=INSECT_GLAIVE&style=style2&lang=ja");
+  });
+
+  it("skill page falls back to zh when en overlay is missing", () => {
+    const html = readFileSync(join(outDir, "en/skills/egg_boost/index.html"), "utf8");
+    expect(html).toContain("彩蛋爆發");
+    expect(existsSync(join(outDir, "skills/attack_boost/index.html"))).toBe(true);
+  });
+
+  it("mysterious driftstone states undisclosed probability", () => {
+    const html = readFileSync(join(outDir, "driftstones/MYSTERIOUS_X/index.html"), "utf8");
+    expect(html).toContain("機率未公開");
+    expect(html).toContain("重盾擊");
+  });
+
+  it("parses all weapon styles and slugs", () => {
+    const styles = parseWeaponStyles(readFileSync(join(root, "src/lib/styles.ts"), "utf8"));
+    expect(Object.keys(styles)).toHaveLength(14);
+    expect(styles.INSECT_GLAIVE[1].ja).toBe("覚蟲撃");
+    expect(weaponSlug("INSECT_GLAIVE")).toBe("insect-glaive");
+  });
+});

@@ -20,7 +20,7 @@
 - **資料來源**：資料概況（武器／防具／技能／魔物／漂流石數量）、資料來源連結與資料更新日期。
 - **多語系**：繁體中文／English／日本語 介面切換（標題列右側下拉，支援 `?lang=en`／`?lang=ja`，選擇會記住）；英文／日文裝備／技能／魔物名稱取自官方攻略站的名稱對照表（`public/data/locale-en.json`／`locale-ja.json`，活動裝備日文名全數查證、英文少數無官方名者 fallback 繁中），搜尋可同時用該語言或繁中名稱。
 - **加入主畫面**：支援加到手機主畫面（名稱 MHNice、專屬圖示、獨立視窗開啟）。
-- **SEO 與流量量測**：三語頁籤各自有 canonical／hreflang／社群預覽 metadata、robots 與 sitemap；Cloudflare Web Analytics 量測流量，站內關鍵動作另以不含個資的每日彙總事件記錄。設定與檢視方式見 [docs/seo-analytics.md](docs/seo-analytics.md)。
+- **SEO 與流量量測**：三語頁籤各自有 canonical／hreflang／社群預覽 metadata、robots 與 sitemap；build 時另預渲染 1002 個實體落地頁（魔物／武器操作／技能／漂流石 × 三語，`scripts/prerender.mjs`）供搜尋收錄，sitemap 共 1023 個 URL；Cloudflare Web Analytics 量測流量，站內關鍵動作另以不含個資的每日彙總事件記錄。設定與檢視方式見 [docs/seo-analytics.md](docs/seo-analytics.md)。
 
 ## 資料來源與更新
 
