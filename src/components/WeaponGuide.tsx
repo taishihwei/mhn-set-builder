@@ -209,7 +209,6 @@ export default function WeaponGuide({ data }: Props) {
   });
   const [tick, setTick] = useState(0);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
-  const [query, setQuery] = useState("");
   const [highlight, setHighlight] = useState<string | null>(() => initialParams.get("action"));
   const highlightRef = useRef<HTMLDivElement | null>(null);
 
@@ -276,72 +275,11 @@ export default function WeaponGuide({ data }: Props) {
             : ""
         }`;
 
-  const searchResults = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    if (!needle || !guide) return [];
-    type Result = { weapon: string; weaponName: string; style: StyleTab; styleName: string; action: string };
-    const nameMatches: Result[] = [];
-    const sectionMatches: Result[] = [];
-    for (const entry of data.weaponTypes) {
-      const sections = guide[entry.id]?.[locale];
-      if (!sections) continue;
-      for (const style of ["base", "style1", "style2"] as StyleTab[]) {
-        const styleLabel =
-          style === "base"
-            ? t("weapons.base")
-            : `${t(style === "style1" ? "weapons.style1" : "weapons.style2")} ${
-                styleName(entry.id, WEAPON_STYLES[entry.id]?.[style === "style1" ? 0 : 1]?.id, locale) ?? ""
-              }`;
-        for (const action of sections[style].actions) {
-          if (!action.desc.trim()) continue;
-          const result = { weapon: entry.id, weaponName: entry.name, style, styleName: styleLabel, action: action.name };
-          if (action.name.toLowerCase().includes(needle)) nameMatches.push(result);
-          else if (entry.name.toLowerCase().includes(needle) || styleLabel.toLowerCase().includes(needle))
-            sectionMatches.push(result);
-        }
-      }
-    }
-    return [...nameMatches, ...sectionMatches].slice(0, 12);
-  }, [query, guide, data.weaponTypes, locale, t]);
-
   return (
     <div>
       <div className="page-intro">
         <h1>{t("weapons.title")}</h1>
         <p>{t("weapons.intro")}</p>
-      </div>
-
-      <div className="weapon-search">
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={t("weapons.searchPlaceholder")}
-          aria-label={t("weapons.searchPlaceholder")}
-        />
-        {query.trim() && (
-          <div className="weapon-search-results">
-            {searchResults.length === 0 && <p>{t("weapons.searchNoResults")}</p>}
-            {searchResults.map((result) => (
-              <button
-                key={`${result.weapon}-${result.style}-${result.action}`}
-                type="button"
-                onClick={() => {
-                  setWeaponType(result.weapon);
-                  setTab(result.style);
-                  setHighlight(result.action);
-                  setQuery("");
-                  syncUrl(result.weapon, result.style, result.action);
-                }}
-              >
-                <strong>{result.action}</strong>
-                <span>
-                  {result.weaponName}・{result.styleName}
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
       </div>
 
       <div className="weapon-type-row" role="tablist" aria-label={t("weapons.title")}>
