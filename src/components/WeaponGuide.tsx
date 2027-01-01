@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useI18n, type Locale, type MessageKey } from "../lib/i18n";
 import { WEAPON_STYLES, styleName } from "../lib/styles";
 import { parseActionInputs, type InputToken } from "../lib/weaponInputs";
+import { conciseActionDesc } from "../lib/conciseDesc";
 import type { GameData } from "../types";
 
 interface GuideAction {
@@ -155,6 +156,7 @@ export default function WeaponGuide({ data }: Props) {
   const [weaponType, setWeaponType] = useState(data.weaponTypes[0]?.id ?? "");
   const [tab, setTab] = useState<StyleTab>("base");
   const [tick, setTick] = useState(0);
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -254,6 +256,10 @@ export default function WeaponGuide({ data }: Props) {
               <dl className="weapon-actions">
                 {section.actions.map((action, index) => {
                   const tokens = action.inputs ?? parseActionInputs(action.name, action.desc);
+                  const concise = conciseActionDesc(action.desc, locale);
+                  const expandKey = `${weaponType}-${tab}-${index}`;
+                  const isExpanded = expanded.has(expandKey);
+                  const shownDesc = isExpanded ? action.desc : concise;
                   return (
                     <div key={index} className={`weapon-action${tokens.length || action.clip ? " has-inputs" : ""}`}>
                       {action.clip ? (
@@ -274,13 +280,30 @@ export default function WeaponGuide({ data }: Props) {
                       <div className="weapon-action-text">
                         <dt>{action.name}</dt>
                         <dd>
-                          {action.desc.split("\n").map((line, lineIndex) => (
+                          {shownDesc.split("\n").map((line, lineIndex) => (
                             <span key={lineIndex}>
                               {line}
-                              {lineIndex < action.desc.split("\n").length - 1 && <br />}
+                              {lineIndex < shownDesc.split("\n").length - 1 && <br />}
                             </span>
                           ))}
                         </dd>
+                        {concise !== action.desc && (
+                          <button
+                            type="button"
+                            className="weapon-action-expand"
+                            aria-expanded={isExpanded}
+                            onClick={() =>
+                              setExpanded((prev) => {
+                                const next = new Set(prev);
+                                if (next.has(expandKey)) next.delete(expandKey);
+                                else next.add(expandKey);
+                                return next;
+                              })
+                            }
+                          >
+                            {t(isExpanded ? "weapons.collapse" : "weapons.expand")}
+                          </button>
+                        )}
                       </div>
                     </div>
                   );

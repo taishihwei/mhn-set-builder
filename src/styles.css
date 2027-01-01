@@ -3938,6 +3938,7 @@ select {
 @media (prefers-reduced-motion: reduce) {
   .input-symbol, .input-finger, .input-finger::after, .input-stages i, .input-evade, .input-sp { animation: none !important; }
 }
+.weapon-action-expand { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--gold-bright); font-size: 13px; cursor: pointer; }
 .weapon-tips { margin: 0; padding-left: 20px; line-height: 1.75; display: grid; gap: 6px; }
 .weapon-guide-status { color: var(--muted); padding: 24px 0; text-align: center; }
 .weapon-guide-source { color: var(--muted); font-size: 12.5px; margin-top: 24px; }
