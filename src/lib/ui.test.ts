@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareReleaseOrder, monsterForSeries, seriesIcon } from "./ui";
+import { compareReleaseOrder, monsterForSeries, monsterSearchText, seriesIcon } from "./ui";
 import type { Monster } from "../types";
 
 describe("compareReleaseOrder", () => {
@@ -27,12 +27,18 @@ describe("compareReleaseOrder", () => {
 });
 
 describe("monsterForSeries / seriesIcon", () => {
-  const rathalos = { id: "rathalos", name: "火龍", icon: "rathalos.png" } as Monster;
+  const rathalos = { id: "rathalos", name: "火龍", aliases: "Rathalos リオレウス", icon: "rathalos.png" } as Monster;
   const monsters = new Map([[rathalos.id, rathalos]]);
 
   it("maps a series id to its monster", () => {
     expect(monsterForSeries(monsters, "SERIES_RATHALOS")).toBe(rathalos);
     expect(seriesIcon(monsters, "SERIES_RATHALOS", "armor.png")).toBe("rathalos.png");
+  });
+
+  it("exposes the monster name and aliases for equipment search", () => {
+    expect(monsterSearchText(monsters, "SERIES_RATHALOS")).toContain("火龍");
+    expect(monsterSearchText(monsters, "SERIES_RATHALOS")).toContain("rathalos");
+    expect(monsterSearchText(monsters, "EVENT_CARNIVAL_2026")).toBe("");
   });
 
   it("falls back to the equipment image for non-monster series", () => {

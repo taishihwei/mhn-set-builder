@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import Modal from "./Modal";
-import { compareReleaseOrder, elementIcon, thumb, weaponTypeIcon } from "../lib/ui";
+import { compareReleaseOrder, elementIcon, monsterSearchText, thumb, weaponTypeIcon } from "../lib/ui";
 import { stylesForType } from "../lib/styles";
 import type { GameData } from "../types";
 import { useI18n } from "../lib/i18n";
@@ -23,6 +23,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
   const [bonusKind, setBonusKind] = useState("ALL");
   const [styleOnly, setStyleOnly] = useState(false);
   const skillName = (id: string) => data.skills.find((skill) => skill.id === id)?.name ?? id;
+  const monsters = useMemo(() => new Map(data.monsters.map((monster) => [monster.id, monster])), [data.monsters]);
 
   const insectGlaives = useMemo(() => data.weapons.filter((weapon) => weapon.type === "INSECT_GLAIVE" && weapon.insectGlaiveSpec), [data.weapons]);
   const insectAttackTypes = useMemo(() => [...new Set(insectGlaives.map((weapon) => weapon.insectGlaiveSpec!.attackType))], [insectGlaives]);
@@ -85,6 +86,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
       return (
         weapon.name.toLowerCase().includes(needle) ||
         weapon.seriesName.toLowerCase().includes(needle) ||
+        monsterSearchText(monsters, weapon.series).includes(needle) ||
         (weapon.aliases ?? "").toLowerCase().includes(needle) ||
         weapon.grades.some((grade) => grade.name.toLowerCase().includes(needle)) ||
         stylesForType(weapon.type).some(
@@ -95,7 +97,7 @@ export default function WeaponPicker({ data, currentId, onSelect, onClose }: Pro
         )
       );
     }).sort(compareReleaseOrder);
-  }, [attackAttribute, attackType, bonusKind, data.weapons, element, parameterType, query, styleOnly, type]);
+  }, [attackAttribute, attackType, bonusKind, data.weapons, element, monsters, parameterType, query, styleOnly, type]);
 
   return (
     <Modal title={t("weaponPicker.title")} onClose={onClose}>

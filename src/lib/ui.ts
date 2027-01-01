@@ -45,6 +45,12 @@ export function monsterForSeries(monsters: Map<string, Monster>, series: string)
   return monsters.get(monsterId) ?? null;
 }
 
+/** Searchable monster name/aliases for an equipment series (empty for event/non-monster series). */
+export function monsterSearchText(monsters: Map<string, Monster>, series: string): string {
+  const monster = monsterForSeries(monsters, series);
+  return monster ? `${monster.name} ${monster.aliases ?? ""}`.toLowerCase() : "";
+}
+
 /** Monster icon for an equipment series, falling back to the equipment image. */
 export function seriesIcon(monsters: Map<string, Monster>, series: string, fallback: string): string {
   return monsterForSeries(monsters, series)?.icon ?? fallback;

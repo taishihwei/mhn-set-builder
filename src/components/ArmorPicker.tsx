@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import Modal from "./Modal";
-import { compareReleaseOrder, seriesIcon, thumb } from "../lib/ui";
+import { compareReleaseOrder, monsterSearchText, seriesIcon, thumb } from "../lib/ui";
 import type { ArmorPiece, GameData } from "../types";
 import { useI18n } from "../lib/i18n";
 
@@ -47,10 +47,11 @@ export default function ArmorPicker({ data, part, currentId, onSelect, onRemove,
       return (
         piece.name.toLowerCase().includes(needle) ||
         piece.seriesName.toLowerCase().includes(needle) ||
+        monsterSearchText(monsters, piece.series).includes(needle) ||
         (piece.aliases ?? "").toLowerCase().includes(needle)
       );
     }).sort(compareReleaseOrder);
-  }, [pool, query, skill, slot]);
+  }, [monsters, pool, query, skill, slot]);
 
   const skillName = (id: string) => data.skills.find((entry) => entry.id === id)?.name ?? id;
 
