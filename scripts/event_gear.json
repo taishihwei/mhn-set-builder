@@ -239,7 +239,8 @@
    "event": "龍年萬勝2024",
    "gamewith": "https://gamewith.jp/monsterhunternow/article/show/435543",
    "estimatedLevels": true,
-   "note": "GameWith表僅到G10，G10-5推估"
+   "note": "GameWith表僅到G10，G10-5推估",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_224.png"
   },
   {
    "id": "EVENT_LUCKY_DRAGON_FAN",
@@ -251,7 +252,8 @@
    "event": "龍年萬勝2024",
    "gamewith": "https://gamewith.jp/monsterhunternow/article/show/435544",
    "estimatedLevels": true,
-   "note": "GameWith表僅到G10，G10-5推估"
+   "note": "GameWith表僅到G10，G10-5推估",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_225.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_SWORD",
@@ -273,7 +275,8 @@
     "10": 313
    },
    "topElementAttack": 350,
-   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350"
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_511.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_DAGGER",
@@ -295,7 +298,8 @@
     "10": 313
    },
    "topElementAttack": 350,
-   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350"
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_512.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_BLADE",
@@ -317,7 +321,8 @@
     "10": 313
    },
    "topElementAttack": 350,
-   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350"
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_513.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_SHOTEL",
@@ -339,7 +344,8 @@
     "10": 313
    },
    "topElementAttack": 350,
-   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350"
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_514.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_HAMMER",
@@ -361,7 +367,8 @@
     "10": 313
    },
    "topElementAttack": 350,
-   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350"
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_515.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_LANCE",
@@ -383,7 +390,8 @@
     "10": 313
    },
    "topElementAttack": 350,
-   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350"
+   "note": "爆破值GameWith表未列，依Altema/Gamerch逐階值，G10-5推估350",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_516.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_GUNLANCE",
@@ -410,7 +418,8 @@
     "gunlanceSpec": {
      "shellingType": "SHELLING_NORMAL"
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_517.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_CHARGE_BLADE",
@@ -437,7 +446,8 @@
     "chargeBladeSpec": {
      "phialType": "PHIAL_IMPACT"
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_518.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_ARROW",
@@ -469,7 +479,8 @@
       "ARROW_SPREAD_04"
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_519.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_RIFLE",
@@ -519,7 +530,8 @@
       }
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_520.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_CANNON",
@@ -569,7 +581,8 @@
       }
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_521.png"
   },
   {
    "id": "EVENT_DESPAIR_VALNAROS",
@@ -704,7 +717,8 @@
       ]
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_523.png"
   },
   {
    "id": "EVENT_LUCKY_LIGHT_BOWGUN",
@@ -743,7 +757,8 @@
       }
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_631.png"
   },
   {
    "id": "EVENT_BALLOON_BLADE",
@@ -754,7 +769,8 @@
    "seriesName": "活動：復活節2025",
    "event": "復活節2025",
    "gamewith": "https://gamewith.jp/monsterhunternow/article/show/492990",
-   "estimatedLevels": true
+   "estimatedLevels": true,
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_712.png"
   },
   {
    "id": "EVENT_EGG_ARMS",
@@ -770,7 +786,8 @@
     "chargeBladeSpec": {
      "phialType": "PHIAL_IMPACT"
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_713.png"
   },
   {
    "id": "EVENT_SUMMER_CANNON",
@@ -821,7 +838,8 @@
       }
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_851.png"
   },
   {
    "id": "EVENT_SKULL_WHISTLE",
@@ -843,7 +861,8 @@
      ],
      "uniquePattern": "010"
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_963.png"
   },
   {
    "id": "EVENT_TWIN_WREATHES",
@@ -1186,7 +1205,8 @@
       }
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_1171.png"
   },
   {
    "id": "EVENT_TROPICAL_CANNON",
@@ -1418,7 +1438,8 @@
       ]
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_661.png"
   },
   {
    "id": "HOPE_DUAL_BLADES",
@@ -1554,7 +1575,8 @@
       ]
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_663.png"
   },
   {
    "id": "HOPE_GREAT_SWORD",
@@ -1690,7 +1712,8 @@
       ]
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_665.png"
   },
   {
    "id": "HOPE_LONG_SWORD",
@@ -1826,7 +1849,8 @@
       ]
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_667.png"
   },
   {
    "id": "HOPE_HAMMER",
@@ -1962,7 +1986,8 @@
       ]
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_669.png"
   },
   {
    "id": "HOPE_HUNTING_HORN",
@@ -2108,7 +2133,8 @@
      ],
      "uniquePattern": "010"
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_1039.png"
   },
   {
    "id": "HOPE_LANCE",
@@ -2244,7 +2270,8 @@
       ]
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_671.png"
   },
   {
    "id": "HOPE_GUNLANCE",
@@ -2385,7 +2412,8 @@
     "gunlanceSpec": {
      "shellingType": "SHELLING_NORMAL"
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_673.png"
   },
   {
    "id": "HOPE_SWITCH_AXE",
@@ -2527,7 +2555,8 @@
      "phialType": "PHIAL_POWER",
      "swordModeElementAttack": 0
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_675.png"
   },
   {
    "id": "HOPE_CHARGE_BLADE",
@@ -2668,7 +2697,8 @@
     "chargeBladeSpec": {
      "phialType": "PHIAL_IMPACT"
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_676.png"
   },
   {
    "id": "HOPE_INSECT_GLAIVE",
@@ -2817,7 +2847,8 @@
      "bonusKind": "ENHANCEMENT_HARVEST_UP",
      "imageUrl": ""
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_1041.png"
   },
   {
    "id": "HOPE_LIGHT_BOWGUN",
@@ -2981,7 +3012,8 @@
       }
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_679.png"
   },
   {
    "id": "HOPE_HEAVY_BOWGUN",
@@ -3156,7 +3188,8 @@
       }
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_681.png"
   },
   {
    "id": "HOPE_BOW",
@@ -3302,7 +3335,8 @@
       "ARROW_SPREAD_04"
      ]
     }
-   }
+   },
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/weapon_683.png"
   },
   {
    "id": "EVENT_SNOW_SHOVEL",
@@ -4778,7 +4812,8 @@
    "series": "EVENT_HALLOWEEN_2023",
    "seriesName": "活動：萬聖節2023",
    "event": "秋季採南瓜2023",
-   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/422518"
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/422518",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/armor_81.png"
   },
   {
    "id": "EVENT_HAPPY_NEW_YEAR_GLASSES_2024",
@@ -4787,7 +4822,8 @@
    "series": "EVENT_WINTER_2023",
    "seriesName": "活動：冬日祭2023～2024",
    "event": "歲末狩獵年冬日祭",
-   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/432016"
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/432016",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/armor_102.png"
   },
   {
    "id": "EVENT_DRAGON_DANCE_MASK",
@@ -4802,7 +4838,8 @@
     null
    ],
    "estimatedLevels": true,
-   "note": "GameWith未列漂移槽，依同起始階級活動防具推估G5解放1槽"
+   "note": "GameWith未列漂移槽，依同起始階級活動防具推估G5解放1槽",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/armor_108.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_HEAD",
@@ -4811,7 +4848,8 @@
    "series": "EVENT_CARNIVAL_2024",
    "seriesName": "活動：Carnival 2024",
    "event": "Carnival 2024",
-   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467638"
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467638",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/armor_194.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_CHEST",
@@ -4820,7 +4858,8 @@
    "series": "EVENT_CARNIVAL_2024",
    "seriesName": "活動：Carnival 2024",
    "event": "Carnival 2024",
-   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467639"
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467639",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/armor_195.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_ARMS",
@@ -4829,7 +4868,8 @@
    "series": "EVENT_CARNIVAL_2024",
    "seriesName": "活動：Carnival 2024",
    "event": "Carnival 2024",
-   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467640"
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467640",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/armor_196.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_TORSO",
@@ -4838,7 +4878,8 @@
    "series": "EVENT_CARNIVAL_2024",
    "seriesName": "活動：Carnival 2024",
    "event": "Carnival 2024",
-   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467641"
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467641",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/armor_197.png"
   },
   {
    "id": "EVENT_CARNIVAL2024_LEGS",
@@ -4847,7 +4888,8 @@
    "series": "EVENT_CARNIVAL_2024",
    "seriesName": "活動：Carnival 2024",
    "event": "Carnival 2024",
-   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467642"
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/467642",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/armor_198.png"
   },
   {
    "id": "EVENT_GHOST_BALLOON",
@@ -4856,7 +4898,8 @@
    "series": "EVENT_HALLOWEEN_2024",
    "seriesName": "活動：萬聖節2024",
    "event": "MH Now Halloween 2024",
-   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/470017"
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/470017",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/armor_199.png"
   },
   {
    "id": "EVENT_TOY_RABBIT_HEAD",
@@ -4865,7 +4908,8 @@
    "series": "EVENT_EASTER_2025",
    "seriesName": "活動：復活節2025",
    "event": "復活節2025",
-   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/492992"
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/492992",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/armor_245.png"
   },
   {
    "id": "EVENT_SWIMMING_HEAD",
@@ -4874,7 +4918,8 @@
    "series": "EVENT_SUMMER_2025",
    "seriesName": "活動：夏日狩獵2025",
    "event": "夏日狩獵2025",
-   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/506831"
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/506831",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/armor_281.png"
   },
   {
    "id": "EVENT_SWIMMING_TORSO",
@@ -4883,7 +4928,8 @@
    "series": "EVENT_SUMMER_2025",
    "seriesName": "活動：夏日狩獵2025",
    "event": "夏日狩獵2025",
-   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/506832"
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/506832",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/armor_282.png"
   },
   {
    "id": "EVENT_SWIMMING_LEGS",
@@ -4892,7 +4938,8 @@
    "series": "EVENT_SUMMER_2025",
    "seriesName": "活動：夏日狩獵2025",
    "event": "夏日狩獵2025",
-   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/506833"
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/506833",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/armor_283.png"
   },
   {
    "id": "EVENT_FUXIANG_DRAGON_ARMS",
@@ -4901,7 +4948,8 @@
    "series": "EVENT_LUNAR_NEW_YEAR_2026",
    "seriesName": "活動：2026春節",
    "event": "春節招福2026",
-   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/545968"
+   "gamewith": "https://gamewith.jp/monsterhunternow/article/show/545968",
+   "image": "https://img.gamewith.jp/article_tools/monsterhunternow/gacha/armor_329.png"
   },
   {
    "id": "EVENT_SCARECROW_LEGS",

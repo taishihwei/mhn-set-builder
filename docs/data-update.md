@@ -48,6 +48,9 @@ python3 scripts/scrape_sp.py
 python3 scripts/scrape_gamewith.py
 #    抓取失敗（GameWith 偶發 HTTP 500）時，稍等後只補缺漏：
 #    python3 scripts/scrape_gamewith.py --only-missing
+#    新增有 GameWith 逐件頁的活動裝備時，同步抓單品圖示 URL
+#    （寫回 event_gear.json 的 image，與官方裝備圖一樣外連）：
+#    python3 scripts/fetch_event_icons.py
 
 # 4. 轉換成網站資料 public/data/game.json（官方＋活動裝備合併）
 python3 scripts/build_data.py
