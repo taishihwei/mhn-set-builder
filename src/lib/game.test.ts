@@ -339,6 +339,26 @@ describe("bundled game data integrity", () => {
     expect(stone?.skills.every(([, , weight]) => weight === 0)).toBe(true);
   });
 
+  it("skill descriptions carry the effect only, no provenance notes", () => {
+    // Regression guard (2027-01-01): notes like
+    // 「（神秘漂流石【X】限定技能，官方攻略站尚未收錄，手動補入）」
+    // must not re-enter user-facing skill text via a data update.
+    const banned = ["手動補入", "尚未收錄", "官方攻略站尚未", "限定技能，官方"];
+    const fromBundled = data.skills.flatMap((entry) =>
+      entry.levels.map((level) => level.desc),
+    );
+    const eventGear = JSON.parse(
+      fs.readFileSync("scripts/event_gear.json", "utf8"),
+    ) as { skills?: { levels?: { desc?: string }[] }[] };
+    const fromSource = (eventGear.skills ?? []).flatMap((entry) =>
+      (entry.levels ?? []).map((level) => level.desc ?? ""),
+    );
+    const offenders = [...fromBundled, ...fromSource].filter((desc) =>
+      banned.some((phrase) => desc.includes(phrase)),
+    );
+    expect(offenders).toEqual([]);
+  });
+
   it("mysterious driftstones A-W list official featured skills with unpublished weights", () => {
     const mysterious = data.driftstones.filter((entry) => entry.weightUnknown);
     expect(mysterious.map((entry) => entry.id)).toEqual(

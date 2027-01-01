@@ -17,8 +17,9 @@ import {
 } from "./lib/i18n";
 import { applyLocale, loadLocaleOverlay, type LocaleOverlay } from "./lib/localeData";
 import type { Build, GameData } from "./types";
+import { resolveInitialView, type View } from "./lib/view";
 
-export type View = "builder" | "monsters" | "weapons" | "skills" | "driftstones" | "community" | "about";
+export type { View };
 
 function initialLocale(): Locale {
   try {
@@ -34,22 +35,19 @@ function initialLocale(): Locale {
 
 const VIEW_STORAGE_KEY = "mhn-view";
 const SYNCED_HASH_KEY = "mhn-synced-hash";
-const VIEWS: View[] = ["builder", "monsters", "weapons", "skills", "driftstones", "community", "about"];
 
 function initialView(): View {
   try {
-    // A #b= hash we synced ourselves (reload / home-screen shortcut captured
-    // after editing a build) is not a shared link: restore the last view.
-    // A foreign #b= link still opens the builder.
-    const shared = buildFromLocation();
-    const ownHash = window.localStorage.getItem(SYNCED_HASH_KEY);
-    if (shared && window.location.hash !== ownHash) return "builder";
-    const stored = window.localStorage.getItem(VIEW_STORAGE_KEY) as View | null;
-    if (stored && VIEWS.includes(stored)) return stored;
+    return resolveInitialView({
+      hasSharedBuild: buildFromLocation() !== null,
+      hash: window.location.hash,
+      ownHash: window.localStorage.getItem(SYNCED_HASH_KEY),
+      storedView: window.localStorage.getItem(VIEW_STORAGE_KEY),
+    });
   } catch {
     // storage unavailable; fall through to the default landing page
+    return "community";
   }
-  return "community";
 }
 
 export default function App() {
