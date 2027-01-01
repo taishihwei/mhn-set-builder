@@ -1,11 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
-import { useI18n, type Locale } from "../lib/i18n";
+import { useI18n, type Locale, type MessageKey } from "../lib/i18n";
 import { WEAPON_STYLES, styleName } from "../lib/styles";
+import { parseActionInputs, type InputToken } from "../lib/weaponInputs";
 import type { GameData } from "../types";
 
 interface GuideAction {
   name: string;
   desc: string;
+  /** Curated input sequence; overrides parsing the official text. */
+  inputs?: InputToken[];
+  /** Self-recorded looping clip (scheme C); replaces the input diagram. */
+  clip?: string;
+  poster?: string;
 }
 
 interface GuideSection {
@@ -29,6 +35,82 @@ async function loadWeaponGuide(): Promise<WeaponGuideData> {
   if (!response.ok) throw new Error(String(response.status));
   cache = (await response.json()) as WeaponGuideData;
   return cache;
+}
+
+
+const INPUT_LABEL_KEYS: Record<InputToken["kind"], MessageKey> = {
+  tap: "weapons.input.tap",
+  hold: "weapons.input.hold",
+  release: "weapons.input.release",
+  swipe: "weapons.input.swipe",
+  "swipe-up": "weapons.input.swipeUp",
+  "swipe-down": "weapons.input.swipeDown",
+  "swipe-left": "weapons.input.swipeLeft",
+  "swipe-right": "weapons.input.swipeRight",
+  evade: "weapons.input.evade",
+  guard: "weapons.input.guard",
+  sp: "weapons.input.sp",
+  context: "weapons.input.tap", // unused: context tokens carry their own label
+};
+
+function InputSymbol({ token }: { token: InputToken }) {
+  const arrow =
+    token.kind === "swipe-up" || token.kind === "release"
+      ? "↑"
+      : token.kind === "swipe-down"
+        ? "↓"
+        : token.kind === "swipe-left"
+          ? "←"
+          : token.kind === "swipe-right" || token.kind === "swipe"
+            ? "→"
+            : null;
+  return (
+    <span className={`input-symbol input-symbol-${token.kind}`} aria-hidden="true">
+      {arrow && <span className="input-arrow">{arrow}</span>}
+      {(token.kind === "tap" || token.kind === "hold" || token.kind === "release" || token.kind.startsWith("swipe")) && (
+        <span className="input-finger" />
+      )}
+      {token.kind === "hold" && token.stages && (
+        <span className="input-stages">
+          {Array.from({ length: token.stages }, (_, index) => (
+            <i key={index} style={{ animationDelay: `${index * 0.45}s` }} />
+          ))}
+        </span>
+      )}
+      {token.kind === "evade" && <span className="input-evade">⇤ ⇥</span>}
+      {token.kind === "guard" && (
+        <svg className="input-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <path d="M12 3l7 2.5V11c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V5.5L12 3z" />
+        </svg>
+      )}
+      {token.kind === "sp" && <span className="input-sp">SP</span>}
+      {token.kind === "context" && <span className="input-context-dot" />}
+    </span>
+  );
+}
+
+function ActionInputs({ tokens, tick }: { tokens: InputToken[]; tick: number }) {
+  const { t } = useI18n();
+  const active = tokens.length ? tick % tokens.length : 0;
+  const labelOf = (token: InputToken) =>
+    token.label ??
+    (token.kind === "hold" && token.stages
+      ? t("weapons.input.holdStages", { stages: token.stages })
+      : t(INPUT_LABEL_KEYS[token.kind]));
+  return (
+    <div className="action-inputs" role="img" aria-label={t("weapons.input.aria", { steps: tokens.map(labelOf).join(" → ") })}>
+      <div className="input-stage">
+        <InputSymbol key={active} token={tokens[active]} />
+      </div>
+      <ol className="input-steps">
+        {tokens.map((token, index) => (
+          <li key={index} className={index === active ? "active" : ""}>
+            {labelOf(token)}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
 }
 
 function VideoEmbed({ videoId, title }: { videoId: string; title: string }) {
@@ -72,6 +154,13 @@ export default function WeaponGuide({ data }: Props) {
   const [failed, setFailed] = useState(false);
   const [weaponType, setWeaponType] = useState(data.weaponTypes[0]?.id ?? "");
   const [tab, setTab] = useState<StyleTab>("base");
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setTick((value) => value + 1), 950);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -163,19 +252,39 @@ export default function WeaponGuide({ data }: Props) {
             <>
               <h3>{t("weapons.actions")}</h3>
               <dl className="weapon-actions">
-                {section.actions.map((action, index) => (
-                  <div key={index} className="weapon-action">
-                    <dt>{action.name}</dt>
-                    <dd>
-                      {action.desc.split("\n").map((line, lineIndex) => (
-                        <span key={lineIndex}>
-                          {line}
-                          {lineIndex < action.desc.split("\n").length - 1 && <br />}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
+                {section.actions.map((action, index) => {
+                  const tokens = action.inputs ?? parseActionInputs(action.name, action.desc);
+                  return (
+                    <div key={index} className={`weapon-action${tokens.length || action.clip ? " has-inputs" : ""}`}>
+                      {action.clip ? (
+                        <video
+                          className="action-clip"
+                          src={action.clip}
+                          poster={action.poster}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          preload="metadata"
+                          aria-label={action.name}
+                        />
+                      ) : tokens.length ? (
+                        <ActionInputs tokens={tokens} tick={tick} />
+                      ) : null}
+                      <div className="weapon-action-text">
+                        <dt>{action.name}</dt>
+                        <dd>
+                          {action.desc.split("\n").map((line, lineIndex) => (
+                            <span key={lineIndex}>
+                              {line}
+                              {lineIndex < action.desc.split("\n").length - 1 && <br />}
+                            </span>
+                          ))}
+                        </dd>
+                      </div>
+                    </div>
+                  );
+                })}
               </dl>
             </>
           )}
