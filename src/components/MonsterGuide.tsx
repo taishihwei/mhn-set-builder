@@ -243,7 +243,6 @@ export default function MonsterGuide({ data }: Props) {
                           )}
                         </div>
                       ))}
-                    <p className="drop-note">{t("monsters.dropNote")}</p>
                   </div>
                 )}
                 <div className="item-grid">
