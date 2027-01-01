@@ -39,6 +39,16 @@ const DDL = [
     created_at INTEGER NOT NULL,
     PRIMARY KEY (build_id, ip_hash)
   )`,
+  `CREATE TABLE IF NOT EXISTS analytics_daily (
+    day TEXT NOT NULL,
+    event TEXT NOT NULL,
+    view TEXT NOT NULL,
+    locale TEXT NOT NULL,
+    source TEXT NOT NULL,
+    count INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, event, view, locale, source)
+  )`,
+  "CREATE INDEX IF NOT EXISTS idx_analytics_daily_day ON analytics_daily (day DESC)",
 ];
 
 let schemaReady = null;
@@ -55,6 +65,7 @@ export function ensureSchema(db) {
         // actually missing.
         try {
           await db.prepare("SELECT 1 FROM builds LIMIT 1").first();
+          await db.prepare("SELECT 1 FROM analytics_daily LIMIT 1").first();
           return;
         } catch {
           schemaReady = null;

@@ -18,6 +18,8 @@ import {
 import { applyLocale, loadLocaleOverlay, type LocaleOverlay } from "./lib/localeData";
 import type { Build, GameData } from "./types";
 import { resolveInitialView, type View } from "./lib/view";
+import { applySeoMetadata, parseViewParam, VIEW_SLUGS } from "./lib/seo";
+import { trackEvent } from "./lib/analytics";
 
 export type { View };
 
@@ -43,6 +45,7 @@ function initialView(): View {
       hash: window.location.hash,
       ownHash: window.localStorage.getItem(SYNCED_HASH_KEY),
       storedView: window.localStorage.getItem(VIEW_STORAGE_KEY),
+      requestedView: parseViewParam(window.location.search),
     });
   } catch {
     // storage unavailable; fall through to the default landing page
@@ -62,6 +65,8 @@ export default function App() {
   const [communityHighlight, setCommunityHighlight] = useState<string | null>(null);
   const [focusManualKey, setFocusManualKey] = useState(0);
   const toastTimer = useRef<number>();
+  const localeRef = useRef(locale);
+  localeRef.current = locale;
 
   const notify = useCallback((message: string) => {
     setToast(message);
@@ -73,6 +78,29 @@ export default function App() {
     (key: Parameters<typeof translate>[1], vars?: Record<string, string | number>) =>
       translate(locale, key, vars),
     [locale],
+  );
+
+  const navigate = useCallback(
+    (next: View, mode: "push" | "replace" = "push", buildOverride?: Build) => {
+      setView(next);
+      const url = new URL(window.location.href);
+      if (next === "community") url.searchParams.delete("view");
+      else url.searchParams.set("view", VIEW_SLUGS[next]);
+      if (locale === "zh") url.searchParams.delete("lang");
+      else url.searchParams.set("lang", locale);
+      const activeBuild = buildOverride ?? build;
+      url.hash =
+        next === "builder" &&
+        (activeBuild.weapon || Object.values(activeBuild.armor).some(Boolean))
+          ? `#b=${encodeBuild(activeBuild)}`
+          : "";
+      window.history[mode === "push" ? "pushState" : "replaceState"](
+        null,
+        "",
+        `${url.pathname}${url.search}${url.hash}`,
+      );
+    },
+    [build, locale],
   );
 
   useEffect(() => {
@@ -119,15 +147,26 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang =
-      locale === "en" ? "en" : locale === "ja" ? "ja" : "zh-Hant";
-    document.title =
-      locale === "en"
-        ? "MHN Set Builder | Monster Hunter Now Equipment Calculator"
-        : locale === "ja"
-          ? "MHN 装備シミュレーター｜Monster Hunter Now 装備構成計算"
-          : "MHN 配裝模擬器｜Monster Hunter Now 裝備組合計算";
-  }, [locale]);
+    applySeoMetadata(document, view, locale);
+  }, [locale, view]);
+
+  // Normalize the address bar to the current tab/language while preserving
+  // campaign parameters (utm_*) for traffic attribution. Explicit tab
+  // clicks use navigate() above and push a history entry; this effect only
+  // replaces the current entry for initial loads and language changes.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (view === "community") url.searchParams.delete("view");
+    else url.searchParams.set("view", VIEW_SLUGS[view]);
+    if (locale === "zh") url.searchParams.delete("lang");
+    else url.searchParams.set("lang", locale);
+    if (view !== "builder") url.hash = "";
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  }, [locale, view]);
+
+  useEffect(() => {
+    trackEvent("tab_view", view, localeRef.current);
+  }, [view]);
 
   // Remember the current tab so reloads and the home-screen shortcut land
   // back on it instead of treating our own synced #b= hash as a shared link.
@@ -139,8 +178,11 @@ export default function App() {
     }
   }, [view]);
 
-  // Keep the URL in sync so a build can be shared simply by copying the link.
+  // Keep the builder URL in sync so a build can be shared simply by
+  // copying the link. Other tabs deliberately drop the build hash so a
+  // copied monster/skill URL cannot be mistaken for a shared build.
   useEffect(() => {
+    if (view !== "builder") return;
     const hash = build.weapon || Object.values(build.armor).some(Boolean) ? `#b=${encodeBuild(build)}` : "";
     window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${hash}`);
     try {
@@ -148,7 +190,7 @@ export default function App() {
     } catch {
       // storage unavailable; see initialView fallback
     }
-  }, [build]);
+  }, [build, view]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -159,8 +201,17 @@ export default function App() {
         notify(translate(locale, "app.sharedLoaded"));
       }
     };
+    const onPopState = () => {
+      const shared = buildFromLocation();
+      if (shared) setBuild(shared);
+      setView(parseViewParam(window.location.search) ?? (shared ? "builder" : "community"));
+    };
     window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener("popstate", onPopState);
+    };
   }, [locale, notify]);
 
   const data = useMemo(
@@ -200,7 +251,7 @@ export default function App() {
   return (
     <I18nProvider value={i18n}>
       <div className="app-shell">
-        <Header view={view} onChange={setView} />
+        <Header view={view} onChange={(next) => navigate(next)} />
 
         <main className="page">
           {view === "builder" && (
@@ -211,8 +262,9 @@ export default function App() {
               notify={notify}
               focusManualKey={focusManualKey}
               onPublished={(id) => {
+                trackEvent("publish_build", "builder", locale);
                 setCommunityHighlight(id);
-                setView("community");
+                navigate("community");
               }}
             />
           )}
@@ -226,9 +278,10 @@ export default function App() {
               highlightId={communityHighlight}
               notify={notify}
               onApply={(applied) => {
+                trackEvent("apply_community_build", "community", locale);
                 setBuild(applied);
                 setFocusManualKey((key) => key + 1);
-                setView("builder");
+                navigate("builder", "push", applied);
                 notify(t("builder.applied"));
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}

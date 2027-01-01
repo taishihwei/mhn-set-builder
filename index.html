@@ -3,18 +3,69 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MHN 配裝模擬器｜Monster Hunter Now 裝備組合計算</title>
+    <title>MHNice｜Monster Hunter Now 社群配裝與配裝模擬器</title>
     <meta
       name="description"
-      content="Monster Hunter Now 配裝模擬器：自由組合武器與頭、身、腕、腰、腳五部位防具，即時計算防禦力、攻擊力、屬性攻擊、會心率與技能總等級，並查詢魔物弱點。資料來源為官方繁中網站。"
+      content="MHNice 收錄台灣玩家 Monster Hunter Now 實戰配裝，每日更新並可一鍵套用；同時提供配裝模擬、魔物圖鑑、武器操作、技能一覽與漂流石期望值計算。"
     />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://mhnice.pages.dev/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/" />
+    <link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?lang=en" />
+    <link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?lang=ja" />
+    <link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="MHN 配裝模擬器" />
+    <meta property="og:site_name" content="MHNice" />
+    <meta property="og:title" content="MHNice｜Monster Hunter Now 社群配裝與配裝模擬器" />
     <meta
       property="og:description"
-      content="自由組合武器與五部位防具，即時結算防禦、攻擊、屬性與技能等級。收錄 400 件防具、827 把武器（含活動與希望武器）、156 個技能與 73 隻魔物。"
+      content="台灣玩家實戰配裝每日更新，一鍵套用；另有配裝模擬、魔物圖鑑、武器操作、技能一覽與漂流石期望值計算。"
     />
+    <meta property="og:url" content="https://mhnice.pages.dev/" />
+    <meta property="og:image" content="https://mhnice.pages.dev/icons/icon-512.png" />
+    <meta property="og:image:alt" content="MHNice Monster Hunter Now" />
     <meta property="og:locale" content="zh_TW" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MHNice｜Monster Hunter Now 社群配裝與配裝模擬器" />
+    <meta
+      name="twitter:description"
+      content="台灣玩家實戰配裝每日更新，一鍵套用；另有配裝模擬、魔物圖鑑、武器操作、技能一覽與漂流石期望值計算。"
+    />
+    <meta name="twitter:image" content="https://mhnice.pages.dev/icons/icon-512.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://mhnice.pages.dev/#website",
+            "url": "https://mhnice.pages.dev/",
+            "name": "MHNice",
+            "inLanguage": ["zh-Hant", "en", "ja"],
+            "description": "Monster Hunter Now 社群配裝、配裝模擬、魔物圖鑑、武器操作、技能一覽與漂流石期望值計算。"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://mhnice.pages.dev/#app",
+            "url": "https://mhnice.pages.dev/",
+            "name": "MHNice",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "inLanguage": ["zh-Hant", "en", "ja"],
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+            "featureList": [
+              "Monster Hunter Now community builds",
+              "Equipment set builder",
+              "Monster weaknesses and breakable parts",
+              "Weapon controls and style guide",
+              "Skill list",
+              "Driftstone melding odds calculator"
+            ]
+          }
+        ]
+      }
+    </script>
     <meta name="theme-color" content="#0b0e0f" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,6 +83,24 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>MHNice｜Monster Hunter Now 社群配裝與配裝模擬器</h1>
+        <p>
+          MHNice 收錄台灣玩家 Monster Hunter Now 實戰配裝，每日更新並可一鍵套用；同時提供配裝模擬、魔物圖鑑、武器操作、技能一覽與漂流石期望值計算。請啟用
+          JavaScript 使用完整功能。
+        </p>
+        <nav aria-label="MHNice">
+          <a href="./">社群配裝</a>
+          <a href="./?view=builder">配裝模擬</a>
+          <a href="./?view=monsters">魔物圖鑑</a>
+          <a href="./?view=weapon-guide">武器操作</a>
+          <a href="./?view=skills">技能一覽</a>
+          <a href="./?view=driftstones">漂流石</a>
+          <a href="./?view=about">資料來源</a>
+        </nav>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

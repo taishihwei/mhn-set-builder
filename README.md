@@ -1,8 +1,8 @@
-# MHNice — MHN 配裝模擬器
+# MHNice — Monster Hunter Now 社群配裝與配裝模擬器
 
 線上版本：<https://mhnice.pages.dev>（鏡像：<https://taishihwei.github.io/mhn-set-builder/>）
 
-以《Monster Hunter Now》官方攻略站的魔物、武器、防具、技能資料為基礎的配裝模擬器，手機優先設計。開啟網站預設進入「社群配裝」，重新載入會回到最後停留的頁籤；別人分享的 `#b=` 配裝連結則直接開啟配裝模擬。
+收錄台灣玩家《Monster Hunter Now》實戰配裝並提供配裝模擬、魔物圖鑑、武器操作、技能一覽與漂流石期望值計算，手機優先設計。開啟網站預設進入「社群配裝」，重新載入會回到最後停留的頁籤；別人分享的 `#b=` 配裝連結則直接開啟配裝模擬，各頁籤也有可分享的 `?view=` 網址。
 
 頁籤順序：社群配裝／配裝模擬／魔物圖鑑／武器操作／技能一覽／漂流石／資料來源。
 
@@ -20,6 +20,7 @@
 - **資料來源**：資料概況（武器／防具／技能／魔物／漂流石數量）、資料來源連結與資料更新日期。
 - **多語系**：繁體中文／English／日本語 介面切換（標題列右側下拉，支援 `?lang=en`／`?lang=ja`，選擇會記住）；英文／日文裝備／技能／魔物名稱取自官方攻略站的名稱對照表（`public/data/locale-en.json`／`locale-ja.json`，活動裝備日文名全數查證、英文少數無官方名者 fallback 繁中），搜尋可同時用該語言或繁中名稱。
 - **加入主畫面**：支援加到手機主畫面（名稱 MHNice、專屬圖示、獨立視窗開啟）。
+- **SEO 與流量量測**：三語頁籤各自有 canonical／hreflang／社群預覽 metadata、robots 與 sitemap；Cloudflare Web Analytics 量測流量，站內關鍵動作另以不含個資的每日彙總事件記錄。設定與檢視方式見 [docs/seo-analytics.md](docs/seo-analytics.md)。
 
 ## 資料來源與更新
 
@@ -40,7 +41,7 @@ python3 scripts/build_locale.py  # 產生 public/data/locale-en.json／locale-ja
 ```bash
 pnpm install
 pnpm dev        # http://localhost:3000
-pnpm test       # 核心邏輯與資料完整性測試（Vitest，88 項）
+pnpm test       # 核心邏輯與資料完整性測試（Vitest，103 項）
 pnpm build      # 產生 dist/（含主畫面圖示產生）
 pnpm preview    # 預覽正式建置
 ```

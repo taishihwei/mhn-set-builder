@@ -45,6 +45,18 @@ describe("resolveInitialView", () => {
     ).toBe("monsters");
   });
 
+  it("lets an explicit deep link win over the stored tab", () => {
+    expect(
+      resolveInitialView({
+        hasSharedBuild: true,
+        hash: "#b=my-own-build",
+        ownHash: "#b=my-own-build",
+        storedView: "community",
+        requestedView: "monsters",
+      }),
+    ).toBe("monsters");
+  });
+
   it("falls back to community for an unknown stored view", () => {
     expect(
       resolveInitialView({

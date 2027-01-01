@@ -1,6 +1,6 @@
 {
   "background_color": "#0b0e0f",
-  "description": "Monster Hunter Now 配裝模擬器：組合武器與五部位防具，即時計算技能總等級，查詢魔物弱點與重點部位。",
+  "description": "MHNice：Monster Hunter Now 社群配裝、配裝模擬、魔物圖鑑、武器操作、技能一覽與漂流石期望值計算。",
   "display": "standalone",
   "icons": [
     {

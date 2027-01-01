@@ -29,6 +29,16 @@ declare module "*functions/_lib/validate.js" {
   export function isRateLimited(recentCount: number): boolean;
 }
 
+declare module "*functions/_lib/analytics.js" {
+  export function normalizeAnalyticsSource(value: unknown): string;
+  export function validateAnalyticsEvent(body: unknown): {
+    value?: { event: string; view: string; locale: string; source: string };
+    error?: string;
+  };
+  export function analyticsDay(date?: Date): string;
+  export function parseAnalyticsDays(searchParams: URLSearchParams): number;
+}
+
 declare module "*functions/_lib/http.js" {
   export function publicBuild(row: Record<string, unknown>): {
     id: string;

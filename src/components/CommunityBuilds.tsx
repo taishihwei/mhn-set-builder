@@ -4,6 +4,7 @@ import SkillDetailSheet from "./SkillDetailSheet";
 import { computeStats, decodeBuild, indexData, PARTS, sortSkillTotals, type SkillTotal } from "../lib/game";
 import { styleName } from "../lib/styles";
 import { useI18n } from "../lib/i18n";
+import { trackEvent } from "../lib/analytics";
 import { seriesIcon, thumb } from "../lib/ui";
 import {
   adminDeleteCommunityBuild,
@@ -171,6 +172,7 @@ export default function CommunityBuilds({ data, highlightId, onApply, notify }: 
     if (liked.includes(entry.id)) return;
     try {
       const result = await likeCommunityBuild(entry.id);
+      if (result.liked) trackEvent("like_build", "community", locale);
       saveLikedId(entry.id);
       setLiked(loadLikedIds());
       setBuilds((previous) =>

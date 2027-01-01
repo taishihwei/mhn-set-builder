@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mhnice.pages.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=builder</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=builder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=builder&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=builder&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=builder" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=builder&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=builder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=builder&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=builder&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=builder" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=builder&amp;lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=builder" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=builder&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=builder&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=builder" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=monsters</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=monsters" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=monsters&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=monsters&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=monsters" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=monsters&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=monsters" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=monsters&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=monsters&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=monsters" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=monsters&amp;lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=monsters" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=monsters&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=monsters&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=monsters" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=weapon-guide</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=weapon-guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=weapon-guide&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=weapon-guide&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=weapon-guide" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=weapon-guide&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=weapon-guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=weapon-guide&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=weapon-guide&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=weapon-guide" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=weapon-guide&amp;lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=weapon-guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=weapon-guide&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=weapon-guide&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=weapon-guide" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=skills</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=skills" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=skills&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=skills&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=skills" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=skills&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=skills" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=skills&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=skills&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=skills" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=skills&amp;lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=skills" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=skills&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=skills&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=skills" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=driftstones</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=driftstones" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=driftstones&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=driftstones&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=driftstones" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=driftstones&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=driftstones" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=driftstones&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=driftstones&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=driftstones" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=driftstones&amp;lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=driftstones" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=driftstones&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=driftstones&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=driftstones" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=about</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=about&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=about&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=about" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=about&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=about&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=about&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=about" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mhnice.pages.dev/?view=about&amp;lang=ja</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://mhnice.pages.dev/?view=about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mhnice.pages.dev/?view=about&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://mhnice.pages.dev/?view=about&amp;lang=ja" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mhnice.pages.dev/?view=about" />
+    <lastmod>2027-01-01</lastmod>
+  </url>
+</urlset>

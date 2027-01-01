@@ -105,6 +105,8 @@ a {
   background: none;
   border: 0;
   padding: 0;
+  color: inherit;
+  text-decoration: none;
 }
 
 .brand-mark {
@@ -152,21 +154,24 @@ a {
   flex-wrap: wrap;
 }
 
-.nav button {
+.nav :is(button, a) {
+  display: inline-flex;
+  align-items: center;
   background: none;
   border: 1px solid transparent;
   color: var(--muted);
   padding: 8px 14px;
   letter-spacing: 0.08em;
   font-size: 13px;
+  text-decoration: none;
   transition: all 0.18s ease;
 }
 
-.nav button:hover {
+.nav :is(button, a):hover {
   color: var(--text);
 }
 
-.nav button.active {
+.nav :is(button, a).active {
   color: var(--gold-bright);
   border-color: var(--line-strong);
   background: rgba(214, 178, 98, 0.07);
@@ -194,7 +199,7 @@ a {
   font-size: 13px;
 }
 
-html[lang="en"] .nav button {
+html[lang="en"] .nav :is(button, a) {
   letter-spacing: 0.02em;
 }
 
@@ -1416,7 +1421,7 @@ html[lang="en"] .nav button {
   .nav::-webkit-scrollbar {
     display: none;
   }
-  .nav button {
+  .nav :is(button, a) {
     min-height: 44px;
     padding: 9px 14px;
     flex: 0 0 auto;
@@ -2608,7 +2613,7 @@ body {
     gap: 2px;
   }
 
-  .nav button {
+  .nav :is(button, a) {
     padding-inline: 12px;
   }
 
@@ -2727,13 +2732,13 @@ select {
   .armor-card:hover,
   .monster-card:hover,
   .pick-item:hover,
-  .nav button:hover {
+  .nav :is(button, a):hover {
     transform: none;
   }
 
   .btn:active,
   .pick-item:active,
-  .nav button:active {
+  .nav :is(button, a):active {
     transform: scale(0.98);
   }
 
@@ -3519,7 +3524,7 @@ select {
 }
 
 @media (max-width: 720px) {
-  .nav button {
+  .nav :is(button, a) {
     padding: 9px 7px;
     font-size: 12px;
     letter-spacing: 0.02em;
@@ -3598,7 +3603,7 @@ select {
 
 @media (max-width: 720px) {
   /* Six nav tabs: shrink so they fit one row on phones, scroll as fallback. */
-  .nav button { padding: 9px 5px; font-size: 11.5px; letter-spacing: 0; }
+  .nav :is(button, a) { padding: 9px 5px; font-size: 11.5px; letter-spacing: 0; }
   .community-armor-item { font-size: 10px; }
   .community-action-label { display: none; }
 }

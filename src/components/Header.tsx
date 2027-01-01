@@ -1,5 +1,6 @@
 import type { View } from "../App";
 import { LOCALES, useI18n, type Locale, type MessageKey } from "../lib/i18n";
+import { viewHref } from "../lib/seo";
 
 const NAV: { id: View; labelKey: MessageKey }[] = [
   { id: "community", labelKey: "nav.community" },
@@ -18,9 +19,24 @@ interface Props {
 
 export default function Header({ view, onChange }: Props) {
   const { locale, t, setLocale } = useI18n();
+  const navigate = (event: React.MouseEvent<HTMLAnchorElement>, next: View) => {
+    // Keep real hrefs for crawlers / open-in-new-tab, but preserve the
+    // single-page app state for an ordinary click.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    onChange(next);
+  };
+
   return (
     <header className="site-header">
-      <button className="brand" onClick={() => onChange("community")} aria-label={t("nav.brandAria")}>
+      <a
+        className="brand"
+        href={viewHref("community", locale)}
+        onClick={(event) => navigate(event, "community")}
+        aria-label={t("nav.brandAria")}
+      >
         <span className="brand-mark">
           <span>MHN</span>
         </span>
@@ -28,17 +44,19 @@ export default function Header({ view, onChange }: Props) {
           <strong>{t("nav.brand")}</strong>
           <small>MONSTER HUNTER NOW</small>
         </span>
-      </button>
+      </a>
 
       <nav className="nav" aria-label={t("nav.aria")}>
         {NAV.map((item) => (
-          <button
+          <a
             key={item.id}
+            href={viewHref(item.id, locale)}
             className={view === item.id ? "active" : ""}
-            onClick={() => onChange(item.id)}
+            aria-current={view === item.id ? "page" : undefined}
+            onClick={(event) => navigate(event, item.id)}
           >
             {t(item.labelKey)}
-          </button>
+          </a>
         ))}
       </nav>
 
