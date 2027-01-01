@@ -114,6 +114,49 @@ function ActionInputs({ tokens, tick }: { tokens: InputToken[]; tick: number }) 
   );
 }
 
+
+/** Renders description lines, turning "| a | b |" line groups into a table. */
+function DescText({ text }: { text: string }) {
+  const blocks: (string | string[][])[] = [];
+  for (const line of text.split("\n")) {
+    if (line.trim().startsWith("|")) {
+      const cells = line.split("|").map((cell) => cell.trim()).filter(Boolean);
+      const last = blocks[blocks.length - 1];
+      if (Array.isArray(last)) last.push(cells);
+      else blocks.push([cells]);
+    } else if (line.trim()) {
+      blocks.push(line);
+    }
+  }
+  return (
+    <>
+      {blocks.map((block, index) =>
+        Array.isArray(block) ? (
+          <table key={index} className="weapon-desc-table">
+            <tbody>
+              {block.map((row, rowIndex) => (
+                <tr key={rowIndex}>
+                  {row.map((cell, cellIndex) =>
+                    rowIndex === 0 || cellIndex === 0 ? (
+                      <th key={cellIndex}>{cell}</th>
+                    ) : (
+                      <td key={cellIndex}>{cell}</td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <span key={index} className="weapon-desc-line">
+            {block}
+          </span>
+        ),
+      )}
+    </>
+  );
+}
+
 function VideoEmbed({ videoId, title }: { videoId: string; title: string }) {
   const { t } = useI18n();
   const [playing, setPlaying] = useState(false);
@@ -280,12 +323,7 @@ export default function WeaponGuide({ data }: Props) {
                       <div className="weapon-action-text">
                         <dt>{action.name}</dt>
                         <dd>
-                          {shownDesc.split("\n").map((line, lineIndex) => (
-                            <span key={lineIndex}>
-                              {line}
-                              {lineIndex < shownDesc.split("\n").length - 1 && <br />}
-                            </span>
-                          ))}
+                          <DescText text={shownDesc} />
                         </dd>
                         {concise !== action.desc && (
                           <button
