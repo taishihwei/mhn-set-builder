@@ -3603,7 +3603,7 @@ select {
 .community-card { padding: 14px; }
 .community-card.highlight { outline: 2px solid var(--gold); }
 .community-card-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.community-card-head strong { font-size: 17px; overflow-wrap: anywhere; }
+.community-card-head strong { font-size: 17px; overflow-wrap: break-word; hyphens: auto; }
 .community-meta { color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
 .community-source-link { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
 .community-weapon { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
@@ -3939,8 +3939,11 @@ select {
   .input-symbol, .input-finger, .input-finger::after, .input-stages i, .input-evade, .input-sp { animation: none !important; }
 }
 .weapon-desc-line { display: block; }
+.weapon-guide-intro { margin: 10px 0; line-height: 1.65; }
+.weapon-action-heading { color: var(--gold-bright); font-weight: 700; font-size: 15px; margin: 14px 0 2px; padding-bottom: 4px; border-bottom: 1px solid var(--line-strong); }
 .weapon-desc-table { border-collapse: collapse; margin: 8px 0; font-size: 12.5px; width: 100%; table-layout: fixed; }
-.weapon-desc-table th, .weapon-desc-table td { border: 1px solid var(--line-strong); padding: 5px 3px; text-align: center; overflow-wrap: anywhere; }
+.weapon-desc-table th, .weapon-desc-table td { border: 1px solid var(--line-strong); padding: 5px 3px; text-align: center; overflow-wrap: break-word; hyphens: auto; }
+.weapon-desc-table th:first-child { width: 27%; }
 .weapon-desc-table th { color: var(--gold-bright); background: rgba(214, 178, 98, 0.1); font-weight: 700; }
 .weapon-desc-table td { color: var(--text); }
 .weapon-action-expand { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--gold-bright); font-size: 13px; cursor: pointer; }

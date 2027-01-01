@@ -291,13 +291,23 @@ export default function WeaponGuide({ data }: Props) {
           {videos.map((videoId) => (
             <VideoEmbed key={videoId} videoId={videoId} title={`${typeName} ${tabTitle}`} />
           ))}
-          {section.intro &&
-            section.intro.split("\n").map((line, index) => <p key={index}>{line}</p>)}
+          {section.intro && (
+            <div className="weapon-guide-intro">
+              <DescText text={section.intro} />
+            </div>
+          )}
           {section.actions.length > 0 && (
             <>
               <h3>{t("weapons.actions")}</h3>
               <dl className="weapon-actions">
                 {section.actions.map((action, index) => {
+                  if (!action.desc.trim()) {
+                    return (
+                      <div key={index} className="weapon-action-heading">
+                        {action.name}
+                      </div>
+                    );
+                  }
                   const tokens = action.inputs ?? parseActionInputs(action.name, action.desc);
                   const concise = conciseActionDesc(action.desc, locale);
                   const expandKey = `${weaponType}-${tab}-${index}`;
