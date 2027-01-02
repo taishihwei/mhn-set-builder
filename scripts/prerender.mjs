@@ -173,7 +173,7 @@ ${altLinks}
 </head>
 <body>
 <main>
-<p><a class="brand" href="/${localePrefix(locale)}${locale === "zh" ? "" : `?lang=${locale}`}">MHNice</a></p>
+<p><a class="brand" href="/${locale === "zh" ? "" : `?lang=${locale}`}">MHNice</a></p>
 ${body}
 <footer><a href="/${locale === "zh" ? "" : `?lang=${locale}`}">${esc(COPY[locale].home)}</a></footer>
 </main>

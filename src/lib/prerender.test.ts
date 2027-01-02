@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, existsSync } from "node:fs";
+import { mkdtempSync, readFileSync, existsSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -77,6 +77,28 @@ describe("prerender landing pages", () => {
     const en = readFileSync(join(outDir, "en/driftstones/MYSTERIOUS_X/index.html"), "utf8");
     expect(en).toContain('class="cta" href="/?view=driftstones&stone=MYSTERIOUS_X&lang=en"');
     expect(en).toContain('<a href="/?view=driftstones&amp;lang=en">All Driftstones</a>');
+  });
+
+  it("every internal link resolves to a generated page, the SPA root, or a public asset", () => {
+    const broken: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const path = join(dir, entry.name);
+        if (entry.isDirectory()) walk(path);
+        else if (entry.name === "index.html") {
+          const html = readFileSync(path, "utf8");
+          for (const match of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+            const target = match[1].split("?")[0].split("#")[0];
+            if (target === "/") continue;
+            const generated = join(outDir, target, "index.html");
+            const asset = join(root, "public", target);
+            if (!existsSync(generated) && !existsSync(asset)) broken.push(`${path}: ${match[1]}`);
+          }
+        }
+      }
+    };
+    walk(outDir);
+    expect(broken).toEqual([]);
   });
 
   it("parses all weapon styles and slugs", () => {
