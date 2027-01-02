@@ -80,6 +80,13 @@ describe("prerender landing pages", () => {
   });
 
   it("every internal link resolves to a generated page, the SPA root, or a public asset", () => {
+    // public/icons/* are decoded from base64 by scripts/generate-icons.mjs at
+    // build time and are not in the repo, so they do not exist when tests run
+    // before the build (as in CI). Treat the script's icon names as assets.
+    const iconScript = readFileSync(join(root, "scripts/generate-icons.mjs"), "utf8");
+    const generatedIcons = new Set(
+      [...iconScript.matchAll(/"([\w-]+\.png)":/g)].map((m) => `/icons/${m[1]}`),
+    );
     const broken: string[] = [];
     const walk = (dir: string) => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -92,7 +99,8 @@ describe("prerender landing pages", () => {
             if (target === "/") continue;
             const generated = join(outDir, target, "index.html");
             const asset = join(root, "public", target);
-            if (!existsSync(generated) && !existsSync(asset)) broken.push(`${path}: ${match[1]}`);
+            if (!existsSync(generated) && !existsSync(asset) && !generatedIcons.has(target))
+              broken.push(`${path}: ${match[1]}`);
           }
         }
       }
