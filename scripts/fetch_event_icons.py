@@ -5,8 +5,12 @@ Official guide data has no event gear, so those rows fell back to generic
 weapon-type/armor-part icons. Each manifest entry with a "gamewith" URL has a
 per-item page whose main equipment image is the item icon; this records its
 URL as "image" in scripts/event_gear.json so build_data.py keeps it through
-official-data updates (hotlinked like the official lh3 gear art). Entries without a GameWith page
-(Carnival 2026, Guardian, Snow Shovel, ...) keep the generic icon for now.
+official-data updates (hotlinked like the official lh3 gear art). Entries without a GameWith page keep the generic icon, except the five
+single items whose official announcement art is recorded by hand in the
+manifest (Snow Shovel, Twin Wreathes, Wrapping Bow, Tropical Cannon,
+Scarecrow Legs); this script never touches entries without a GameWith URL,
+so those hand-recorded lh3 URLs survive. Remaining generic-icon entries:
+Carnival 2026 weapons/armor (19) and Guardian armor (5).
 """
 import json
 import re

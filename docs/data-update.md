@@ -51,6 +51,11 @@ python3 scripts/scrape_gamewith.py
 #    新增有 GameWith 逐件頁的活動裝備時，同步抓單品圖示 URL
 #    （寫回 event_gear.json 的 image，與官方裝備圖一樣外連）：
 #    python3 scripts/fetch_event_icons.py
+#    無 GameWith 逐件頁的單件活動裝備，改從官方新聞公告圖取單品圖 URL
+#    手動寫入 image（雪鏟／花環雙劍／禮物包裝弓／熱帶加農砲／稻草人腳部
+#    已如此補齊，來源為各活動官方公告的 512px 透明單品圖，lh3 外連）；
+#    Carnival 2026（19 件）與守護者防具（5 件）官方只有全身圖，
+#    尚無單品圖，維持通用圖示，不要用全身圖硬裁充數
 
 # 4. 轉換成網站資料 public/data/game.json（官方＋活動裝備合併）
 python3 scripts/build_data.py
