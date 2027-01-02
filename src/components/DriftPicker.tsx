@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import Modal from "./Modal";
-import { thumb, weightPercent } from "../lib/ui";
+import { formatPercent, meldableSkillMatches, meldableSkills } from "../lib/drift";
 import type { ArmorPiece, GameData } from "../types";
 import { useI18n } from "../lib/i18n";
 
@@ -13,18 +13,30 @@ interface Props {
   onClose: () => void;
 }
 
+const CATEGORY_ORDER = ["ATTACK_BOOST", "ELEMENT_BOOST", "BATTLE_ACTION", "DEFENCE_BOOST", "OTHERS"];
+
 export default function DriftPicker({ data, piece, slotIndex, currentSkill, onSelect, onClose }: Props) {
-  const { t } = useI18n();
-  const initialStone = useMemo(() => {
-    const owner = data.driftstones.find((stone) => stone.skills.some(([id]) => id === currentSkill));
-    return owner?.id ?? data.driftstones[0]?.id ?? "";
-  }, [currentSkill, data.driftstones]);
-  const [stoneId, setStoneId] = useState(initialStone);
+  const { t, locale } = useI18n();
+  const [query, setQuery] = useState("");
 
-  const stone = data.driftstones.find((entry) => entry.id === stoneId);
-  const totalWeight = stone?.skills.reduce((sum, [, , weight]) => sum + weight, 0) ?? 0;
-
-  const skillInfo = (id: string) => data.skills.find((entry) => entry.id === id);
+  const rows = useMemo(() => {
+    const skillById = new Map(data.skills.map((skill) => [skill.id, skill]));
+    const collator = locale === "en" ? "en" : locale === "ja" ? "ja" : "zh-Hant";
+    return meldableSkills(data.driftstones)
+      .map((entry) => ({ entry, skill: skillById.get(entry.skillId) }))
+      .filter(({ entry, skill }) =>
+        meldableSkillMatches(entry, skill?.name ?? entry.skillId, skill?.aliases, query),
+      )
+      .sort((a, b) => {
+        if ((a.entry.skillId === currentSkill) !== (b.entry.skillId === currentSkill)) {
+          return a.entry.skillId === currentSkill ? -1 : 1;
+        }
+        const category =
+          CATEGORY_ORDER.indexOf(a.skill?.category ?? "") - CATEGORY_ORDER.indexOf(b.skill?.category ?? "");
+        if (category !== 0) return category;
+        return (a.skill?.name ?? a.entry.skillId).localeCompare(b.skill?.name ?? b.entry.skillId, collator);
+      });
+  }, [currentSkill, data.driftstones, data.skills, locale, query]);
 
   return (
     <Modal
@@ -38,49 +50,47 @@ export default function DriftPicker({ data, piece, slotIndex, currentSkill, onSe
         ) : undefined
       }
     >
-      <p className="prose" style={{ marginTop: 0 }}>
-        {t("driftPicker.intro")}
-      </p>
+      <input
+        className="search-input drift-picker-search"
+        type="search"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder={t("driftPicker.searchPlaceholder")}
+        aria-label={t("driftPicker.searchPlaceholder")}
+      />
 
-      <div className="stone-grid">
-        {data.driftstones.map((entry) => (
+      <div className="result-count" style={{ marginTop: 10 }}>
+        {t("driftPicker.skillCount", { count: rows.length })}
+      </div>
+
+      <div className="drift-skill-list">
+        {rows.map(({ entry, skill }) => (
           <button
-            key={entry.id}
-            className={`stone-chip ${entry.id === stoneId ? "active" : ""}`}
-            onClick={() => setStoneId(entry.id)}
+            key={entry.skillId}
+            className={`pick-item drift-skill-item ${currentSkill === entry.skillId ? "selected" : ""}`}
+            onClick={() => onSelect(entry.skillId)}
           >
-            {entry.image && <img src={thumb(entry.image, 60)} alt="" loading="lazy" />}
-            <span>{entry.name}</span>
+            <span style={{ minWidth: 0 }}>
+              <span className="pick-name">
+                {skill?.name ?? entry.skillId} Lv{entry.level}
+                {currentSkill === entry.skillId && (
+                  <span className="chip skill" style={{ marginLeft: 8 }}>
+                    {t("driftPicker.current")}
+                  </span>
+                )}
+              </span>
+              <span className="pick-meta drift-skill-sources">
+                {entry.sources.map((source) => (
+                  <span key={source.stoneId}>
+                    {source.stoneName}{" "}
+                    <b>{source.probability === null ? t("drift.weightUnknown") : formatPercent(source.probability)}</b>
+                  </span>
+                ))}
+              </span>
+            </span>
           </button>
         ))}
-      </div>
-
-      <div className="result-count">
-        {stone?.weightUnknown ? t("drift.weightUnknownNote") : t("driftPicker.meldableCount", { count: stone?.skills.length ?? 0 })}
-      </div>
-
-      <div className="pick-grid">
-        {stone?.skills.map(([id, level, weight]) => {
-          const info = skillInfo(id);
-          return (
-            <button
-              key={`${id}-${level}`}
-              className={`pick-item ${currentSkill === id ? "selected" : ""}`}
-              onClick={() => onSelect(id)}
-            >
-              <span style={{ minWidth: 0 }}>
-                <span className="pick-name">{info?.name ?? id}</span>
-                <span className="pick-meta">
-                  <span className="chip skill">Lv{level}</span>
-                  <span className="chip muted">{stone?.weightUnknown ? t("drift.weightUnknown") : t("driftPicker.chance", { percent: weightPercent(weight, totalWeight) })}</span>
-                </span>
-                <span className="pick-meta" style={{ color: "var(--muted)", lineHeight: 1.5 }}>
-                  {info?.levels.find((entry) => entry.lv === level)?.desc}
-                </span>
-              </span>
-            </button>
-          );
-        })}
+        {rows.length === 0 && <p className="prose">{t("driftPicker.noResults")}</p>}
       </div>
     </Modal>
   );

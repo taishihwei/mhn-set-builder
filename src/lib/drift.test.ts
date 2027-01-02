@@ -5,6 +5,8 @@ import {
   expectedAttempts,
   formatAttempts,
   formatPercent,
+  meldableSkillMatches,
+  meldableSkills,
   stoneTotalWeight,
   targetProbability,
 } from "./drift";
@@ -85,5 +87,43 @@ describe("formatting", () => {
     expect(formatAttempts(33.333)).toBe("33.3");
     expect(formatAttempts(20)).toBe("20");
     expect(formatAttempts(1)).toBe("1");
+  });
+});
+
+describe("meldableSkills (skill-first picker)", () => {
+  const mysterious: Driftstone = {
+    id: "x1",
+    name: "神秘漂流石【X】",
+    aliases: "Mysterious Driftstone X",
+    points: 1,
+    image: "",
+    weightUnknown: true,
+    skills: [["FIGHTING_SPIRIT", 1, 0]],
+  };
+
+  it("aggregates sources with pure stone first, then probability, unknown last", () => {
+    const skills = meldableSkills([colored, mysterious, pure]);
+    const spirit = skills.find((entry) => entry.skillId === "FIGHTING_SPIRIT");
+    expect(spirit?.level).toBe(1);
+    expect(spirit?.sources.map((source) => source.stoneName)).toEqual([
+      "漂流純石【鬥氣活性】",
+      "漂流石【白】",
+      "神秘漂流石【X】",
+    ]);
+    expect(spirit?.sources[0].probability).toBe(1);
+    expect(spirit?.sources[1].probability).toBeCloseTo(0.03);
+    expect(spirit?.sources[2].probability).toBeNull();
+  });
+
+  it("matches by skill name, skill alias, stone name and stone alias", () => {
+    const [spirit] = meldableSkills([colored, mysterious, pure]).filter(
+      (entry) => entry.skillId === "FIGHTING_SPIRIT",
+    );
+    expect(meldableSkillMatches(spirit, "鬥氣活性", "Fighting Spirit", "鬥氣")).toBe(true);
+    expect(meldableSkillMatches(spirit, "鬥氣活性", "Fighting Spirit", "fighting")).toBe(true);
+    expect(meldableSkillMatches(spirit, "鬥氣活性", undefined, "漂流石【白】")).toBe(true);
+    expect(meldableSkillMatches(spirit, "鬥氣活性", undefined, "mysterious")).toBe(true);
+    expect(meldableSkillMatches(spirit, "鬥氣活性", undefined, "看破")).toBe(false);
+    expect(meldableSkillMatches(spirit, "鬥氣活性", undefined, "  ")).toBe(true);
   });
 });

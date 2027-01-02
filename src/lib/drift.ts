@@ -57,3 +57,64 @@ export function formatAttempts(attempts: number): string {
   const text = attempts >= 100 ? attempts.toFixed(0) : attempts.toFixed(1);
   return text.replace(/\.0$/, "");
 }
+
+export interface DriftSkillSource {
+  stoneId: string;
+  stoneName: string;
+  stoneAliases?: string;
+  /** Meld probability from this stone; null when unpublished (mysterious stones). */
+  probability: number | null;
+}
+
+export interface MeldableSkill {
+  skillId: string;
+  level: number;
+  sources: DriftSkillSource[];
+}
+
+/**
+ * Invert the stone -> skills data into skill -> sources for the skill-first
+ * picker. Sources sort guaranteed (pure stone, 100%) first, then by
+ * probability descending, unpublished-probability stones last.
+ */
+export function meldableSkills(stones: readonly Driftstone[]): MeldableSkill[] {
+  const bySkill = new Map<string, MeldableSkill>();
+  for (const stone of stones) {
+    const total = stoneTotalWeight(stone);
+    for (const [skillId, level, weight] of stone.skills) {
+      let entry = bySkill.get(skillId);
+      if (!entry) {
+        entry = { skillId, level, sources: [] };
+        bySkill.set(skillId, entry);
+      }
+      entry.sources.push({
+        stoneId: stone.id,
+        stoneName: stone.name,
+        stoneAliases: stone.aliases,
+        probability: stone.weightUnknown || !total ? null : weight / total,
+      });
+    }
+  }
+  for (const entry of bySkill.values()) {
+    entry.sources.sort((a, b) => (b.probability ?? -1) - (a.probability ?? -1));
+  }
+  return [...bySkill.values()];
+}
+
+/** Match a picker query against the skill name/aliases or any source stone name/aliases. */
+export function meldableSkillMatches(
+  entry: MeldableSkill,
+  skillName: string,
+  skillAliases: string | undefined,
+  query: string,
+): boolean {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return true;
+  if (skillName.toLowerCase().includes(needle)) return true;
+  if ((skillAliases ?? "").toLowerCase().includes(needle)) return true;
+  return entry.sources.some(
+    (source) =>
+      source.stoneName.toLowerCase().includes(needle) ||
+      (source.stoneAliases ?? "").toLowerCase().includes(needle),
+  );
+}
