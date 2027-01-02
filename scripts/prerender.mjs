@@ -366,7 +366,7 @@ ${relatedNav(c.relatedWeapons, [[`/?view=weapon-guide${langParam(locale)}`, c.ba
 <dt>${esc(c.category)}</dt><dd>${esc(category)}</dd>
 <dt>${esc(c.maxLevel)}</dt><dd>Lv${skill.max}</dd>
 </dl>
-<a class="cta" href="/?view=skills${langParam(locale)}">${esc(c.ctaSkill)}</a>
+<a class="cta" href="/?view=skills&skill=${encodeURIComponent(skill.id)}${langParam(locale)}">${esc(c.ctaSkill)}</a>
 <table><thead><tr><th>${esc(c.level)}</th><th>${esc(c.effect)}</th></tr></thead><tbody>
 ${skill.levels.map((lv) => `<tr><td>Lv${lv.lv}</td><td>${esc(ov?.levels?.[String(lv.lv)] ?? lv.desc)}</td></tr>`).join("\n")}
 </tbody></table>
@@ -405,7 +405,7 @@ ${relatedNav(c.relatedSkills, [[`/?view=skills${langParam(locale)}`, c.backSkill
 <h1>${esc(name)}</h1>
 ${stone.image ? `<p><img src="${esc(stone.image)}" alt="${esc(name)}" width="96" height="96" /></p>` : ""}
 <dl><dt>${esc(c.points)}</dt><dd>${stone.points}</dd></dl>
-<a class="cta" href="/?view=driftstones${langParam(locale)}">${esc(c.ctaDrift)}</a>
+<a class="cta" href="/?view=driftstones&stone=${encodeURIComponent(stone.id)}${langParam(locale)}">${esc(c.ctaDrift)}</a>
 <h2>${esc(c.driftSkills)}</h2>
 ${stone.weightUnknown ? `<p>${esc(c.unknownNote)}</p>` : ""}
 <table><thead><tr><th>${esc(c.driftSkills)}</th><th>${esc(c.probability)}</th></tr></thead><tbody>

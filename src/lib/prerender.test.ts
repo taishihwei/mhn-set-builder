@@ -55,10 +55,28 @@ describe("prerender landing pages", () => {
     expect(existsSync(join(outDir, "skills/attack_boost/index.html"))).toBe(true);
   });
 
+  it("skill page CTA deep-links with the skill param, back link stays a tab link", () => {
+    const zh = readFileSync(join(outDir, "skills/attack_boost/index.html"), "utf8");
+    expect(zh).toContain('class="cta" href="/?view=skills&skill=ATTACK_BOOST"');
+    expect(zh).toContain('<a href="/?view=skills">技能一覽列表</a>');
+    const ja = readFileSync(join(outDir, "ja/skills/attack_boost/index.html"), "utf8");
+    expect(ja).toContain('class="cta" href="/?view=skills&skill=ATTACK_BOOST&lang=ja"');
+    expect(ja).toContain('<a href="/?view=skills&amp;lang=ja">スキル一覧</a>');
+  });
+
   it("mysterious driftstone states undisclosed probability", () => {
     const html = readFileSync(join(outDir, "driftstones/MYSTERIOUS_X/index.html"), "utf8");
     expect(html).toContain("機率未公開");
     expect(html).toContain("重盾擊");
+  });
+
+  it("driftstone page CTA deep-links with the stone param, back link stays a tab link", () => {
+    const zh = readFileSync(join(outDir, "driftstones/MYSTERIOUS_X/index.html"), "utf8");
+    expect(zh).toContain('class="cta" href="/?view=driftstones&stone=MYSTERIOUS_X"');
+    expect(zh).toContain('<a href="/?view=driftstones">漂流石列表</a>');
+    const en = readFileSync(join(outDir, "en/driftstones/MYSTERIOUS_X/index.html"), "utf8");
+    expect(en).toContain('class="cta" href="/?view=driftstones&stone=MYSTERIOUS_X&lang=en"');
+    expect(en).toContain('<a href="/?view=driftstones&amp;lang=en">All Driftstones</a>');
   });
 
   it("parses all weapon styles and slugs", () => {

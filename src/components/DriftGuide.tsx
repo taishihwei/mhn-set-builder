@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   attemptsForConfidence,
   cumulativeProbability,
@@ -11,6 +11,7 @@ import {
 import { thumb } from "../lib/ui";
 import type { Driftstone, GameData } from "../types";
 import { useI18n } from "../lib/i18n";
+import { clearEntityParam, parseEntityParam } from "../lib/deepLink";
 
 interface Props {
   data: GameData;
@@ -40,8 +41,31 @@ export default function DriftGuide({ data }: Props) {
   const [attempts, setAttempts] = useState(20);
   const [category, setCategory] = useState<StoneCategory>("ALL");
   const [stoneQuery, setStoneQuery] = useState("");
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  // Landing-page deep link (?stone=<id>): expand + highlight that stone.
+  // Category/query start at ALL/"" so it is always in the visible list;
+  // the calculator's default target above is untouched.
+  const [highlightId, setHighlightId] = useState<string | null>(() =>
+    parseEntityParam(
+      window.location.search,
+      "stone",
+      data.driftstones.map((stone) => stone.id),
+    ),
+  );
+  const [expandedId, setExpandedId] = useState<string | null>(highlightId);
+  const highlightRef = useRef<HTMLElement | null>(null);
   const calculatorRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (highlightId) highlightRef.current?.scrollIntoView({ block: "start" });
+    // Only on arrival; clearing the highlight must not scroll again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const clearHighlight = () => {
+    if (!highlightId) return;
+    setHighlightId(null);
+    clearEntityParam("stone");
+  };
 
   const matchingSkills = useMemo(() => {
     const needle = skillQuery.trim().toLowerCase();
@@ -257,21 +281,24 @@ export default function DriftGuide({ data }: Props) {
           enterKeyHint="search"
           placeholder={t("drift.stonePlaceholder")}
           value={stoneQuery}
-          onChange={(event) => setStoneQuery(event.target.value)}
+          onChange={(event) => {
+            clearHighlight();
+            setStoneQuery(event.target.value);
+          }}
         />
       </div>
 
       <div className="tabs">
-        <button className={category === "ALL" ? "active" : ""} onClick={() => setCategory("ALL")}>
+        <button className={category === "ALL" ? "active" : ""} onClick={() => { clearHighlight(); setCategory("ALL"); }}>
           {t("drift.allCount", { count: data.driftstones.length })}
         </button>
-        <button className={category === "COLORED" ? "active" : ""} onClick={() => setCategory("COLORED")}>
+        <button className={category === "COLORED" ? "active" : ""} onClick={() => { clearHighlight(); setCategory("COLORED"); }}>
           {t("drift.coloredCount", { count: coloredCount })}
         </button>
-        <button className={category === "PURE" ? "active" : ""} onClick={() => setCategory("PURE")}>
+        <button className={category === "PURE" ? "active" : ""} onClick={() => { clearHighlight(); setCategory("PURE"); }}>
           {t("drift.pureCount", { count: pureCount })}
         </button>
-        <button className={category === "MYSTERIOUS" ? "active" : ""} onClick={() => setCategory("MYSTERIOUS")}>
+        <button className={category === "MYSTERIOUS" ? "active" : ""} onClick={() => { clearHighlight(); setCategory("MYSTERIOUS"); }}>
           {t("drift.mysteriousCount", { count: mysteriousCount })}
         </button>
       </div>
@@ -295,7 +322,11 @@ export default function DriftGuide({ data }: Props) {
               })
             : [];
           return (
-            <article key={stone.id} className="card drift-card">
+            <article
+              key={stone.id}
+              ref={stone.id === highlightId ? highlightRef : undefined}
+              className={`card drift-card${stone.id === highlightId ? " deep-link-highlight" : ""}`}
+            >
               <div className="drift-card-head">
                 {stone.image && <img src={thumb(stone.image, 80)} alt="" loading="lazy" />}
                 <h3>{stone.name}</h3>
@@ -326,7 +357,10 @@ export default function DriftGuide({ data }: Props) {
                   )}
                   <button
                     className="btn btn-ghost btn-sm drift-expand"
-                    onClick={() => setExpandedId(expanded ? null : stone.id)}
+                    onClick={() => {
+                      clearHighlight();
+                      setExpandedId(expanded ? null : stone.id);
+                    }}
                     aria-expanded={expanded}
                   >
                     {expanded ? t("drift.collapsePool") : t("drift.expandPool", { count: stone.skills.length })}

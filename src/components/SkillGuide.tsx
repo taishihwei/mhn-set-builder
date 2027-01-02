@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { GameData } from "../types";
 import { useI18n } from "../lib/i18n";
+import { clearEntityParam, parseEntityParam, pinFirst } from "../lib/deepLink";
 
 interface Props {
   data: GameData;
@@ -10,6 +11,28 @@ export default function SkillGuide({ data }: Props) {
   const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("ALL");
+  // Landing-page deep link (?skill=<id>): pin + highlight that skill until
+  // the visitor searches or switches category themselves.
+  const [highlightId, setHighlightId] = useState<string | null>(() =>
+    parseEntityParam(
+      window.location.search,
+      "skill",
+      data.skills.map((skill) => skill.id),
+    ),
+  );
+  const highlightRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (highlightId) highlightRef.current?.scrollIntoView({ block: "start" });
+    // Only on arrival; clearing the highlight must not scroll again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const clearHighlight = () => {
+    if (!highlightId) return;
+    setHighlightId(null);
+    clearEntityParam("skill");
+  };
 
   const sources = useMemo(() => {
     const map = new Map<string, { armor: string[]; weapons: number }>();
@@ -42,7 +65,7 @@ export default function SkillGuide({ data }: Props) {
 
   const results = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return data.skills.filter((skill) => {
+    const filtered = data.skills.filter((skill) => {
       if (category !== "ALL" && skill.category !== category) return false;
       if (!needle) return true;
       return (
@@ -51,7 +74,8 @@ export default function SkillGuide({ data }: Props) {
         skill.levels.some((level) => level.desc.toLowerCase().includes(needle))
       );
     });
-  }, [category, data.skills, query]);
+    return pinFirst(filtered, highlightId);
+  }, [category, data.skills, highlightId, query]);
 
   return (
     <div>
@@ -68,16 +92,32 @@ export default function SkillGuide({ data }: Props) {
           enterKeyHint="search"
           placeholder={t("skills.placeholder")}
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            clearHighlight();
+            setQuery(event.target.value);
+          }}
         />
       </div>
 
       <div className="tabs">
-        <button className={category === "ALL" ? "active" : ""} onClick={() => setCategory("ALL")}>
+        <button
+          className={category === "ALL" ? "active" : ""}
+          onClick={() => {
+            clearHighlight();
+            setCategory("ALL");
+          }}
+        >
           {t("common.all")}
         </button>
         {data.skillCategories.map((entry) => (
-          <button key={entry.id} className={category === entry.id ? "active" : ""} onClick={() => setCategory(entry.id)}>
+          <button
+            key={entry.id}
+            className={category === entry.id ? "active" : ""}
+            onClick={() => {
+              clearHighlight();
+              setCategory(entry.id);
+            }}
+          >
             {entry.name}
           </button>
         ))}
@@ -90,7 +130,11 @@ export default function SkillGuide({ data }: Props) {
           const source = sources.get(skill.id);
           const armor = source?.armor ?? [];
           return (
-            <article key={skill.id} className="card skill-card">
+            <article
+              key={skill.id}
+              ref={skill.id === highlightId ? highlightRef : undefined}
+              className={`card skill-card${skill.id === highlightId ? " deep-link-highlight" : ""}`}
+            >
               <div className="skill-card-head">
                 <h3>{skill.name}</h3>
                 <span className="chip muted">{t("skills.maxLevel", { max: skill.max })}</span>

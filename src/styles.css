@@ -312,6 +312,15 @@ html[lang="en"] .nav :is(button, a) {
   border-right: 1px solid var(--gold);
 }
 
+/* Card arrived at via a landing-page deep link (?skill= / ?stone=). */
+.deep-link-highlight {
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 1px var(--gold),
+    var(--shadow);
+  scroll-margin-top: 84px;
+}
+
 .panel {
   background: rgba(17, 21, 22, 0.82);
   border: 1px solid var(--line);
